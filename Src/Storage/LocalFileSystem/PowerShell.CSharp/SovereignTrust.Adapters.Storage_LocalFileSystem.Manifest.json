@@ -1,0 +1,47 @@
+{
+    "Identity": {
+        "Name": "SovereignTrust.Adapters.Storage.LocalFileSystem",
+        "EID": 3114,
+        "ECode": [
+            "🌇"
+        ],
+        "ELineage": [
+            [
+                "🌌"
+            ]
+        ],
+        "ID": 1001809,
+        "Code": "EMmN",
+        "Lineage": "SDA"
+    },
+    "Lineage": {
+        "Publisher": {
+            "Level": "Publisher",
+            "Code": "EMmM",
+            "Name": "SDA",
+            "ECode": [
+                "🌌"
+            ],
+            "Entry": 1
+        }
+    },
+    "Classes": [
+        {
+            "Name": "Storage_LocalFileSystem",
+            "Source": "Storage_LocalFileSystem.ps1"
+        }
+    ],
+    "Dependencies": {
+        "DotNet": [
+            {
+                "Name": "System.Memory.Data",
+                "Version": "6.0.1",
+                "TargetFramework": "netstandard2.0"
+            }
+        ]
+    },
+    "HydrationAdapters": [
+        {
+        }
+    ]
+}
