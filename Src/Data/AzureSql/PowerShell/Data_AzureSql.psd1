@@ -1,5 +1,6 @@
 @{
     RootModule = 'Data_AzureSql.psm1'
+    ScriptsToProcess = @('../../../Bootstrap/Initialize-STFoundation.ps1')
     ModuleVersion = '1.1.0'
     CompatiblePSEditions = @('Core')
     GUID = '64270e37-29cb-47be-887f-62488436e69e'
@@ -8,7 +9,7 @@
     Copyright = '(c) Silicon Dream Artists. Current copyright holder: BDDB LLC.'
     Description = 'Azure SQL mapped data adapter with packaged Microsoft.Data.SqlClient dependencies and Write, Query, and Delete operations.'
     PowerShellVersion = '7.4'
-    RequiredModules = @('SignalGraph')
+    RequiredModules = @() # dependency is validated/imported by ScriptsToProcess before root parsing
     FunctionsToExport = @('Resolve-Data_AzureSql', 'ConvertTo-AzureSqlJsonResult')
     CmdletsToExport = @()
     VariablesToExport = @()

@@ -2,11 +2,9 @@ using module SignalGraph
 
 . "$PSScriptRoot/Import-AzureSqlProvider.ps1"
 
-$foundationModuleName = 'SovereignTrust.Foundation'
-if (-not (Get-Module -Name $foundationModuleName)) {
-    $foundationPath = Join-Path $PSScriptRoot '../../../../../SovereignTrust.Foundation/Src/PowerShell/SovereignTrust.Foundation.psd1'
-    Import-Module (Resolve-Path $foundationPath).ProviderPath -Force
-}
+# Validate exact origin even when a same-name Foundation module is loaded.
+. (Join-Path $PSScriptRoot '../../../Bootstrap/Initialize-STFoundation.ps1')
+Import-STSelectedFoundation -Selection $stSelection
 
 . "$PSScriptRoot/ConvertTo-AzureSqlJsonResult.ps1"
 . "$PSScriptRoot/Resolve-AzureSqlWriteInput.ps1"

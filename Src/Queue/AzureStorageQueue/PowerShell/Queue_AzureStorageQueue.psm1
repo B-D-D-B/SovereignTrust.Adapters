@@ -12,11 +12,9 @@ Examples:
     EnrollMe[Name="ABC Project", Type=Json]
 #>
 
-$stModuleName = 'SovereignTrust.Foundation'
-if (-not (Get-Module -Name $stModuleName)) {
-    $stPath = Join-Path $PSScriptRoot "../../../../../SovereignTrust.Foundation/Src/PowerShell/SovereignTrust.Foundation.psd1"
-    Import-Module (Resolve-Path $stPath).ProviderPath -Force
-}
+# Validate exact origin even when a same-name Foundation module is loaded.
+. (Join-Path $PSScriptRoot '../../../Bootstrap/Initialize-STFoundation.ps1')
+Import-STSelectedFoundation -Selection $stSelection
 
 # ---- Load queue functions (your existing REST surface) ----
 # Use your existing implementations here

@@ -1,7 +1,8 @@
 using module SignalGraph
 
-$foundation = Join-Path $PSScriptRoot '../../../../../SovereignTrust.Foundation/Src/PowerShell/SovereignTrust.Foundation.psd1'
-if (-not (Get-Module SovereignTrust.Foundation)) { Import-Module (Resolve-Path $foundation).ProviderPath -Force }
+# Validate exact origin even when a same-name Foundation module is loaded.
+. (Join-Path $PSScriptRoot '../../../Bootstrap/Initialize-STFoundation.ps1')
+Import-STSelectedFoundation -Selection $stSelection
 
 . "$PSScriptRoot/Invoke-OpenAIResponses.ps1"
 . "$PSScriptRoot/Resolve-OpenAIV2Settings.ps1"

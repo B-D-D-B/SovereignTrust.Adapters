@@ -1,9 +1,8 @@
 using module SignalGraph
 
-if (-not (Get-Module -Name 'SovereignTrust.Foundation')) {
-    $foundationPath = Join-Path $PSScriptRoot '../../../../../SovereignTrust.Foundation/Src/PowerShell/SovereignTrust.Foundation.psd1'
-    Import-Module (Resolve-Path $foundationPath).ProviderPath -ErrorAction Stop
-}
+# Validate exact origin even when a same-name Foundation module is loaded.
+. (Join-Path $PSScriptRoot '../../../Bootstrap/Initialize-STFoundation.ps1')
+Import-STSelectedFoundation -Selection $stSelection
 # =============================================================================
 # LocalFileSystem Storage Module (Signal Compliant)
 # SovereignTrust Adapters • SDA Standard Storage Adapter
