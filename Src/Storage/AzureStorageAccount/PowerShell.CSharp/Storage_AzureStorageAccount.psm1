@@ -313,22 +313,18 @@ class Storage_AzureStorageAccount {
                 }
 
                 "Write" {
-                    $contentSignal = Resolve-PathFromDictionary `
-                        -Dictionary $Plan `
-                        -Path "Config.Content" |
-                    Select-Object -Last 1
-
-                    if (
-                        $opSignal.MergeSignalAndVerifyFailure(
-                            $contentSignal
-                        )
-                    ) {
-                        return $opSignal.LogCritical(
-                            "Could not resolve Config.Content for Azure Storage Account write."
-                        )
+                    $content = $null
+                    $config = $Plan.Config
+                    if ($config -is [System.Collections.IDictionary]) {
+                        if ($config.Contains('Content')) { $content = $config['Content'] }
                     }
-
-                    $content = $contentSignal.GetResult()
+                    elseif ($config -is [pscustomobject]) {
+                        $property = $config.PSObject.Properties['Content']
+                        if ($null -ne $property) { $content = $property.Value }
+                    }
+                    elseif ($null -ne $config) {
+                        return $opSignal.LogCritical('Config must be an object for Azure Storage Account write.')
+                    }
 
                     $callSignal = Invoke-AzureStorageAccount_WriteObject `
                         -ConductionSignal $ConductionSignal `

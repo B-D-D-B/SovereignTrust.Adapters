@@ -46,21 +46,6 @@ function Invoke-AzureStorageAccount_WriteObject {
             -SignalLevel "Warning" |
         Select-Object -Last 1
 
-        $sourcePathSignal = Resolve-PathFromDictionary `
-            -Dictionary $Plan `
-            -Path "Config.SourcePath" `
-            -SignalLevel "Warning" |
-        Select-Object -Last 1
-
-        # Temporary compatibility with the misspelled property name.
-        if (-not $sourcePathSignal.HasResult()) {
-            $sourcePathSignal = Resolve-PathFromDictionary `
-                -Dictionary $Plan `
-                -Path "Config.SourthPath" `
-                -SignalLevel "Warning" |
-            Select-Object -Last 1
-        }
-
         $pathSuffix = if ($pathSuffixSignal.HasResult()) {
             [string]$pathSuffixSignal.GetResult()
         }
@@ -75,11 +60,17 @@ function Invoke-AzureStorageAccount_WriteObject {
             $null
         }
 
-        $sourcePath = if ($sourcePathSignal.HasResult()) {
-            [string]$sourcePathSignal.GetResult()
-        }
-        else {
-            $null
+        $sourcePath = $null
+        if ($null -eq $Content) {
+            $sourcePathSignal = Resolve-PathFromDictionary -Dictionary $Plan -Path 'Config.SourcePath' -Default $null | Select-Object -Last 1
+            if ($opSignal.MergeSignalAndVerifyFailure($sourcePathSignal)) { return $opSignal }
+            $sourcePath = $sourcePathSignal.GetResult()
+            if ($null -eq $sourcePath) {
+                $sourcePathSignal = Resolve-PathFromDictionary -Dictionary $Plan -Path 'Config.SourthPath' -Default $null | Select-Object -Last 1
+                if ($opSignal.MergeSignalAndVerifyFailure($sourcePathSignal)) { return $opSignal }
+                $sourcePath = $sourcePathSignal.GetResult()
+            }
+            if ($null -ne $sourcePath -and $sourcePath -isnot [string]) { return $opSignal.LogCritical('Config.SourcePath must be a local file path string.') }
         }
 
         # ░▒▓█ NORMALIZE FILE EXTENSION █▓▒░
@@ -108,6 +99,7 @@ function Invoke-AzureStorageAccount_WriteObject {
         $requestBody = $null
         $requestContentType = $contentType
         $uploadSource = $null
+        $sourceMode = $null
 
         if ($null -ne $Content) {
             if ($Content -is [byte[]]) {
@@ -160,17 +152,17 @@ function Invoke-AzureStorageAccount_WriteObject {
                 }
             }
 
-            $uploadSource = "provided content"
+            $sourceMode = 'Content'
         }
         elseif (
             -not [string]::IsNullOrWhiteSpace($sourcePath)
         ) {
             # Resolve-Path throws when the source does not exist.
-            $resolvedSourcePath = (
-                Resolve-Path `
+            $resolved = Resolve-Path `
                     -LiteralPath $sourcePath `
                     -ErrorAction Stop
-            ).ProviderPath
+            $resolvedSourcePath = $resolved.ProviderPath
+            if ($resolved.Provider.Name -ine 'FileSystem' -or $resolvedSourcePath.StartsWith('\\') -or -not [IO.Path]::IsPathFullyQualified($resolvedSourcePath)) { return $opSignal.LogCritical('Config.SourcePath must resolve to a local filesystem file.') }
 
             if (
                 -not [System.IO.File]::Exists(
@@ -181,13 +173,8 @@ function Invoke-AzureStorageAccount_WriteObject {
                     "Source file does not exist: '$resolvedSourcePath'."
                 )
             }
-            <#
-            # Always read SourcePath as raw bytes. This supports images,
-            # videos, archives, PDFs, and other binary formats.
-            $requestBody = [System.IO.File]::ReadAllBytes(
-                $resolvedSourcePath
-            )
-#>
+            $readProbe = [IO.File]::Open($resolvedSourcePath, [IO.FileMode]::Open, [IO.FileAccess]::Read, ([IO.FileShare]::ReadWrite -bor [IO.FileShare]::Delete))
+            $readProbe.Dispose()
             if (
                 [string]::IsNullOrWhiteSpace(
                     $requestContentType
@@ -197,19 +184,13 @@ function Invoke-AzureStorageAccount_WriteObject {
             }
 
             $uploadSource = $resolvedSourcePath
+            $sourceMode = 'File'
         }
         else {
             return $opSignal.LogCritical(
                 "Azure blob write requires either Config.Content or Config.SourcePath."
             )
         }
-        <#
-        if ($null -eq $requestBody) {
-            return $opSignal.LogCritical(
-                "The Azure blob request body could not be resolved."
-            )
-        }
-#>
         # ░▒▓█ WRITE TO FIRST SUCCESSFUL ADDRESS █▓▒░
 
         foreach ($address in @($Addresses)) {
@@ -224,11 +205,15 @@ function Invoke-AzureStorageAccount_WriteObject {
             $hostAddress = ([string]$address).TrimEnd('/')
             $blobUri = "$hostAddress/$resource/$blobPath"
 
-            $headers = @{
-                "x-ms-blob-type" = "BlockBlob"
-                "x-ms-version"   = "2023-11-03"
-                "Content-Type"   = $requestContentType
-            }
+            $headers = @{}
+            $headerSignal = Resolve-PathFromDictionary -Dictionary $Plan -Path 'Config.Headers' -Default $null | Select-Object -Last 1
+            if ($opSignal.MergeSignalAndVerifyFailure($headerSignal)) { return $opSignal }
+            $suppliedHeaders = $headerSignal.GetResult()
+            if ($suppliedHeaders -is [Collections.IDictionary]) { foreach ($key in $suppliedHeaders.Keys) { $headers[$key] = $suppliedHeaders[$key] } }
+            elseif ($suppliedHeaders -is [pscustomobject]) { foreach ($property in $suppliedHeaders.PSObject.Properties) { $headers[$property.Name] = $property.Value } }
+            $headers['x-ms-blob-type'] = 'BlockBlob'
+            $headers['x-ms-version'] = '2023-11-03'
+            $headers['Content-Type'] = $requestContentType
 
             # Clone the incoming plan so existing REST adapter
             # configuration and pipeline context are preserved.
@@ -245,10 +230,13 @@ function Invoke-AzureStorageAccount_WriteObject {
             }
 
             $restPlan = $restPlanSignal.GetResult()
-
-            if (
-                -not [string]::IsNullOrWhiteSpace($sourcePath)
-            ) {
+            Copy-STFailureNodeOwnership $Plan $restPlan
+            if ($null -eq $restPlan.Config) { $restPlan | Add-Member -NotePropertyName Config -NotePropertyValue ([pscustomobject]@{}) -Force }
+            foreach ($key in @('SourcePath','SourthPath','Body','Content','JsonBody','Form')) {
+                if ($restPlan.Config -is [Collections.IDictionary]) { $null = $restPlan.Config.Remove($key) }
+                else { $restPlan.Config.PSObject.Properties.Remove($key) }
+            }
+            if ($sourceMode -ceq 'File') {
                 $null = Add-PathToDictionary `
                     -Dictionary $restPlan `
                     -Path "Config.SourcePath" `
@@ -270,7 +258,7 @@ function Invoke-AzureStorageAccount_WriteObject {
                 -Path "Config.Method" `
                 -Value "Put"
 
-            if (-not [string]::IsNullOrWhiteSpace($requestBody)) {
+            if ($sourceMode -ceq 'Content') {
                 $null = Add-PathToDictionary `
                     -Dictionary $restPlan `
                     -Path "Config.Body" `
