@@ -1,0 +1,137 @@
+{
+  "Limit": "Native source body, not full PS backend/provider parity; Satellite5 andQueue consumingPeek/Deferwarning quirks remain",
+  "SourceBusiness": [
+    {
+      "Sha256": "AEE096A540CBAA69527C2A4460D8589899519B4B557EEEEB0588F2F2DB7B12BA",
+      "Length": 10553,
+      "Path": "C:/GitHub/SiliconDreamArtists/SovereignTrust.Foundation/.tmp/ADAPT-CONVERT-01/w4-consumer-rebind01/proposal02/run01/candidate-final/SovereignTrust.Adapters/Src/CSharp/Storage/AzureKeyVaultAdapter.cs"
+    },
+    {
+      "Sha256": "9894E657621E0533E8BC1426D38C92F7811885918AC4ED737FA16DD36B18836B",
+      "Length": 16529,
+      "Path": "C:/GitHub/SiliconDreamArtists/SovereignTrust.Foundation/.tmp/ADAPT-CONVERT-01/w4-consumer-rebind01/proposal02/run01/candidate-final/SovereignTrust.Adapters/Src/CSharp/Storage/AzureStorageAccountAdapter.cs"
+    },
+    {
+      "Sha256": "C5D06E8A2D9E0166CBC3E5E576CA02CD0470D14F9457C817AE6CF9943954B73C",
+      "Length": 5146,
+      "Path": "C:/GitHub/SiliconDreamArtists/SovereignTrust.Foundation/.tmp/ADAPT-CONVERT-01/w4-consumer-rebind01/proposal02/run01/candidate-final/SovereignTrust.Adapters/Src/CSharp/Storage/LocalFileSystemAdapter.cs"
+    },
+    {
+      "Sha256": "8101E9E6810B9DBD56FA91D12E0ECF6907FBD30B7D5527BFFE774FAE17CF9A56",
+      "Length": 6971,
+      "Path": "C:/GitHub/SiliconDreamArtists/SovereignTrust.Foundation/.tmp/ADAPT-CONVERT-01/w4-consumer-rebind01/proposal02/run01/candidate-final/SovereignTrust.Adapters/Src/CSharp/Storage/MappedStorageInvocation.cs"
+    },
+    {
+      "Sha256": "1C321F30F9644102A821949ACD2A2C5A83CE4566FCFEF39BA2152AD2E8EA6B9C",
+      "Length": 3866,
+      "Path": "C:/GitHub/SiliconDreamArtists/SovereignTrust.Foundation/.tmp/ADAPT-CONVERT-01/w4-consumer-rebind01/proposal02/run01/candidate-final/SovereignTrust.Adapters/Src/CSharp/Storage/StorageResourceRoutes.cs"
+    },
+    {
+      "Sha256": "405F9D9C33FF94504FA46DA089A23E6FDD3728F1DDFF278103BEEB96CB2FA5EE",
+      "Length": 5779,
+      "Path": "C:/GitHub/SiliconDreamArtists/SovereignTrust.Foundation/.tmp/ADAPT-CONVERT-01/w4-consumer-rebind01/proposal02/run01/candidate-final/SovereignTrust.Adapters/Src/CSharp/Data/AdxContracts.cs"
+    },
+    {
+      "Sha256": "9B1D577D7A3253409E2BD18510DE89958D1040977B0A954D322CF80B10A50424",
+      "Length": 7008,
+      "Path": "C:/GitHub/SiliconDreamArtists/SovereignTrust.Foundation/.tmp/ADAPT-CONVERT-01/w4-consumer-rebind01/proposal02/run01/candidate-final/SovereignTrust.Adapters/Src/CSharp/Data/AzureDataExplorerAdapter.cs"
+    },
+    {
+      "Sha256": "871BAD73EFD9AE7C3E1339DC67CF786816D35D83F1B827A6026CF4DA94D87E21",
+      "Length": 3296,
+      "Path": "C:/GitHub/SiliconDreamArtists/SovereignTrust.Foundation/.tmp/ADAPT-CONVERT-01/w4-consumer-rebind01/proposal02/run01/candidate-final/SovereignTrust.Adapters/Src/CSharp/Data/AzureSqlAdapter.cs"
+    },
+    {
+      "Sha256": "786F7AD4B0DF1E4704CC955DF8355DAEB64FC363F4F29ADB291371749699D8F2",
+      "Length": 12875,
+      "Path": "C:/GitHub/SiliconDreamArtists/SovereignTrust.Foundation/.tmp/ADAPT-CONVERT-01/w4-consumer-rebind01/proposal02/run01/candidate-final/SovereignTrust.Adapters/Src/CSharp/Data/AzureSqlJsonResult.cs"
+    },
+    {
+      "Sha256": "39EBF526460AF9697546FDFC4BB72D1192406D6BF1CBB5D0D222B6003DAC3A32",
+      "Length": 428,
+      "Path": "C:/GitHub/SiliconDreamArtists/SovereignTrust.Foundation/.tmp/ADAPT-CONVERT-01/w4-consumer-rebind01/proposal02/run01/candidate-final/SovereignTrust.Adapters/Src/CSharp/Data/DataHostContracts.cs"
+    },
+    {
+      "Sha256": "E858DE1653E90D4B4507ADADCBC3B4D74093C431A4A7BADA0407EB725FAFC4D0",
+      "Length": 2743,
+      "Path": "C:/GitHub/SiliconDreamArtists/SovereignTrust.Foundation/.tmp/ADAPT-CONVERT-01/w4-consumer-rebind01/proposal02/run01/candidate-final/SovereignTrust.Adapters/Src/CSharp/Data/DataResourceRoutes.cs"
+    },
+    {
+      "Sha256": "249DD4E9CEFB728637977F1377F0CDF7BE76F9590982678F74D63D9C6BBA1A1C",
+      "Length": 1903,
+      "Path": "C:/GitHub/SiliconDreamArtists/SovereignTrust.Foundation/.tmp/ADAPT-CONVERT-01/w4-consumer-rebind01/proposal02/run01/candidate-final/SovereignTrust.Adapters/Src/CSharp/Data/DataValues.cs"
+    },
+    {
+      "Sha256": "7FB5A3985DDB2C065D7C9FA33AAB4507AA26B1F4E876C0AC09A60D4437DCE83E",
+      "Length": 6149,
+      "Path": "C:/GitHub/SiliconDreamArtists/SovereignTrust.Foundation/.tmp/ADAPT-CONVERT-01/w4-consumer-rebind01/proposal02/run01/candidate-final/SovereignTrust.Adapters/Src/CSharp/Data/SqlExecution.cs"
+    },
+    {
+      "Sha256": "1A469BB8A94F22B06EC9F5F6CB222B71CF1F413D4B214016D34090A5C464B940",
+      "Length": 10971,
+      "Path": "C:/GitHub/SiliconDreamArtists/SovereignTrust.Foundation/.tmp/ADAPT-CONVERT-01/w4-consumer-rebind01/proposal02/run01/candidate-final/SovereignTrust.Adapters/Src/CSharp/Data/SqlInput.cs"
+    },
+    {
+      "Sha256": "5AF57AC61319185F378A23CEA9C26EF33E98A2142004EC8AF30189489DB5904E",
+      "Length": 6525,
+      "Path": "C:/GitHub/SiliconDreamArtists/SovereignTrust.Foundation/.tmp/ADAPT-CONVERT-01/w4-consumer-rebind01/proposal02/run01/candidate-final/SovereignTrust.Adapters/Src/CSharp/Data/SqlResults.cs"
+    },
+    {
+      "Sha256": "39A2A6A0F4296122A13B840B3F1A73962C926A3E5AA321ED00458CB66E8C0695",
+      "Length": 7483,
+      "Path": "C:/GitHub/SiliconDreamArtists/SovereignTrust.Foundation/.tmp/ADAPT-CONVERT-01/w4-consumer-rebind01/proposal02/run01/candidate-final/SovereignTrust.Adapters/Src/CSharp/Transport/ApplicationInsightsAdapter.cs"
+    },
+    {
+      "Sha256": "B78A439246180755C02A47061B8E75A52D6D274FC151B75B64241861A7F46898",
+      "Length": 5024,
+      "Path": "C:/GitHub/SiliconDreamArtists/SovereignTrust.Foundation/.tmp/ADAPT-CONVERT-01/w4-consumer-rebind01/proposal02/run01/candidate-final/SovereignTrust.Adapters/Src/CSharp/Transport/DiscordBotAdapter.cs"
+    },
+    {
+      "Sha256": "EB96F2D614144B3C1EFF4FE8F9CBE47ACE45C5FDFC5133F8BBC3F11DB464D8E1",
+      "Length": 16120,
+      "Path": "C:/GitHub/SiliconDreamArtists/SovereignTrust.Foundation/.tmp/ADAPT-CONVERT-01/w4-consumer-rebind01/proposal02/run01/candidate-final/SovereignTrust.Adapters/Src/CSharp/Transport/StorageQueueAdapter.cs"
+    },
+    {
+      "Sha256": "920CF369CC40705F54B49238B2F8328B4DE95E9B59C5B965E0393DBC912399F6",
+      "Length": 2968,
+      "Path": "C:/GitHub/SiliconDreamArtists/SovereignTrust.Foundation/.tmp/ADAPT-CONVERT-01/w4-consumer-rebind01/proposal02/run01/candidate-final/SovereignTrust.Adapters/Src/CSharp/Transport/TransportInvocation.cs"
+    },
+    {
+      "Sha256": "12A4E945CEA3119F18981748D2F2AA531F67C9AA2ACE81EBB0D8FF05E5D93DA8",
+      "Length": 3004,
+      "Path": "C:/GitHub/SiliconDreamArtists/SovereignTrust.Foundation/.tmp/ADAPT-CONVERT-01/w4-consumer-rebind01/proposal02/run01/candidate-final/SovereignTrust.Adapters/Src/CSharp/Transport/TransportResourceRoutes.cs"
+    }
+  ],
+  "SourceOracles": [
+    {
+      "Sha256": "19AE5BE75C0998C1EFF0EEDD5C4DAE74690FEB09A25B792726D453AF25414652",
+      "Length": 14679,
+      "Path": "C:/GitHub/SiliconDreamArtists/SovereignTrust.Foundation/.tmp/ADAPT-CONVERT-01/w4-consumer-rebind01/proposal02/run01/candidate-final/SovereignTrust.Adapters/Tests/CSharp/Transport/SourceOracle/Network_DiscordBot.psm1"
+    },
+    {
+      "Sha256": "59105C548168A71A6B9963DE402B5110B7510F6FCDE0C953A77502150BB8947A",
+      "Length": 44237,
+      "Path": "C:/GitHub/SiliconDreamArtists/SovereignTrust.Foundation/.tmp/ADAPT-CONVERT-01/w4-consumer-rebind01/proposal02/run01/candidate-final/SovereignTrust.Adapters/Tests/CSharp/Transport/SourceOracle/Queue_AzureStorageQueue.psm1"
+    },
+    {
+      "Sha256": "04D0E44B3D596CE4AEE3D2568139C21FCB45C92862CBC385B97BCBB4A0490662",
+      "Length": 2879,
+      "Path": "C:/GitHub/SiliconDreamArtists/SovereignTrust.Foundation/.tmp/ADAPT-CONVERT-01/w4-consumer-rebind01/proposal02/run01/candidate-final/SovereignTrust.Adapters/Tests/CSharp/Transport/SourceOracle/QueueHandle.fixture.json"
+    },
+    {
+      "Sha256": "1D46AFE2D47C4BCCC1C1A4A21E121B0EFC4692482A3080C11B95775D1A3677AD",
+      "Length": 18670,
+      "Path": "C:/GitHub/SiliconDreamArtists/SovereignTrust.Foundation/.tmp/ADAPT-CONVERT-01/w4-consumer-rebind01/proposal02/run01/candidate-final/SovereignTrust.Adapters/Tests/CSharp/Transport/SourceOracle/Satellite_AzureApplicationInsights.psm1"
+    }
+  ],
+  "Accepted": {
+    "Sha256": "4B715AFB92AF8C1A584970A77AB9253B63F3F9EE765466FD912061DFF86500DA",
+    "Length": 6953,
+    "Path": "C:/GitHub/SiliconDreamArtists/SovereignTrust.Foundation/.tmp/ADAPT-CONVERT-01/w4-consumer-rebind01/proposal02/run01/final-result02/result-manifest.json"
+  },
+  "Reuse": {
+    "Meaning": "Source14/16/15 andwrapped12 are qualified old source-body-on-native observations with SAME source/test/fixture/inputs/Core021E/SG6D65/deps; not freshsource execution. Fresh thin comparison uses exact frozen source role root; synthetic same recorded RunId, only owned fresh outputs, no provider state.",
+    "ReceiptRoot": "C:/GitHub/SiliconDreamArtists/SovereignTrust.Foundation/.tmp/ADAPT-CONVERT-01/w4-consumer-rebind01/proposal02/run01/roles",
+    "RunId": "725b5d65f89446bc959f6bcb41c15e60"
+  }
+}

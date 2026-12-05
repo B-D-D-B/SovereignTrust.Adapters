@@ -1,0 +1,51 @@
+param([ValidateSet('ColdProviderFirst','FixtureCheck')][string]$Mode,[Parameter(Mandatory)][string]$RepositoryRoot,[Parameter(Mandatory)][string]$SelectionPacket,[Parameter(Mandatory)][string]$ResourceRoot,[Parameter(Mandatory)][string]$OutputRoot,[string]$OnlyCase,[string]$AdapterPackageManifest)
+$AdapterLayoutRepositoryRoot=[IO.Path]::GetFullPath((Join-Path $PSScriptRoot '../../../'))
+$AdapterLayoutBuildRoot=if($env:ST_ADAPTER_LAYOUT_BUILD_ROOT){[IO.Path]::GetFullPath($env:ST_ADAPTER_LAYOUT_BUILD_ROOT)}else{Join-Path $AdapterLayoutRepositoryRoot '.artifacts/adapter-layout/Release'}
+. (Join-Path $AdapterLayoutRepositoryRoot 'Tests/CSharp/Layout/AdapterSelection.ps1') -AdapterPackageManifest $AdapterPackageManifest
+$ErrorActionPreference='Stop';[void][IO.Directory]::CreateDirectory($OutputRoot);[void][IO.Directory]::CreateDirectory($ResourceRoot);$checks=[Collections.Generic.List[object]]::new();$facts=[Collections.Generic.List[object]]::new()
+function Need($x,$why){if(!$x){throw $why}}
+function Check($id,[scriptblock]$body){if($OnlyCase -and $id -cne $OnlyCase){return};try{&$body|Out-Null;$checks.Add(@{Id=$id;Pass=$true})}catch{$checks.Add(@{Id=$id;Pass=$false;Error=$_.Exception.ToString();Stack=$_.ScriptStackTrace})};$checks|ConvertTo-Json -Depth 20|Set-Content -LiteralPath "$OutputRoot/checks.json"}
+if($Mode -eq 'ColdProviderFirst'){Check 'NoAdapterOrTestPreload' {Need (-not ('SovereignTrust.Adapters.Intelligence.OpenAIAdapter'-as[type])) 'Adapter preload forbidden';Need (-not ('IntelligenceFixtures.Cases'-as[type])) 'Test preload forbidden'}}
+$s=Get-Content -LiteralPath $SelectionPacket -Raw|ConvertFrom-Json -Depth 100;. (Join-Path $s.Foundation.Root 'Bootstrap/STFoundationSelection.ps1');$selection=Read-STSelectionPacket $SelectionPacket ((Get-FileHash -LiteralPath $SelectionPacket).Hash);$env:ST_FOUNDATION_MANIFEST=$selection.Foundation.Manifest;$env:ST_FOUNDATION_SELECTION_PACKET=$SelectionPacket;$env:ST_FOUNDATION_SELECTION_SHA256=(Get-FileHash -LiteralPath $SelectionPacket).Hash;$env:PSModulePath=Get-STSelectedDiscoveryPath $selection;Import-STSelectedFoundation $selection;Assert-STFoundationSelection $selection -RequireLoaded
+if($Mode -eq 'ColdProviderFirst'){
+ Check 'Actual11PublicImportsAndNativeIdentity' {
+  foreach($entry in $s.AdapterModules){Import-Module -Name (Join-Path $entry.Root $entry.EntryPoints[0]) -Global -ErrorAction Stop}
+  $assembly=('SovereignTrust.Adapters.Intelligence.OpenAIAdapter'-as[type]).Assembly;$sha=(Get-FileHash -LiteralPath $assembly.Location).Hash
+  foreach($entry in $s.AdapterModules){$selected=Get-LayoutEntry $entry.Kind $entry.Provider;Need ((Get-FileHash -LiteralPath (Join-Path $entry.Root ('lib/'+$selected.AssemblyName+'.dll'))).Hash-ceq$selected.Sha256) 'All13 actual split assets';Assert-LayoutAdapter $entry.Kind $entry.Provider|Out-Null}
+  foreach($name in @('SovereignTrust.Adapters.Shared','SovereignTrust.Foundation','SignalGraph')+@($script:LayoutPackage.Adapters.AssemblyName)){$items=@([AppDomain]::CurrentDomain.GetAssemblies()|Where-Object {$_.GetName().Name -eq $name});Need ($items.Count -eq 1) 'One native family';Need ([Runtime.Loader.AssemblyLoadContext]::GetLoadContext($items[0]) -eq [Runtime.Loader.AssemblyLoadContext]::Default) 'DefaultALC'}
+  Need ((Get-FileHash -LiteralPath ('SignalGraph.Signal'-as[type]).Assembly.Location).Hash -ceq $s.SignalGraph.Assembly.Sha256) 'Fixed selected SG';Need ([SovereignTrust.Adapters.Storage.LocalFileSystemAdapter]::GetVirtualFilePath('/owned/','tiny.json') -ceq 'owned/tiny.json') 'Old pure ABI'
+ }
+ Check 'ActualPublicDefaultFormat' {
+  $content=Join-Path $ResourceRoot 'content';[void][IO.Directory]::CreateDirectory($content);$definition=[pscustomobject]@{Name='IntelligenceDelivery';Config=[pscustomobject]@{ContentRootPath=$content;SupportParallelism=$false};Steps=@()}
+  $foundation=Get-Module SovereignTrust.Foundation;$initialized=&$foundation {param($definition)Initialize-STEnvironment -Environment $definition|Select-Object -Last 1} $definition;Need (!$initialized.Failure() -and $initialized.HasResult()) 'Actual normal native initialization';$runtime=$initialized.GetResult();Need ($runtime.CreationOwner -ceq 'NativeEnvironmentInitializer') 'Native runtime owner';Need ($runtime.Conductor.GetFamily('Condenser').Graph.Grid['FormatCondenser'].GetResult().GetType().FullName -ceq 'SovereignTrust.Foundation.Classes.Adapters.Condenser.FormatCondenser') 'Actual native Format'
+  $o=Resolve-Intelligence_OpenAI;$cfg=@{ApiKind='OpenAIResponses';DefaultModelKey='default';Profiles=@(@{ModelKey='default';Model='fixture';MaxOutputTokens=256});Resource=@('synthetic');Addresses=@('https://api.openai.com/v1/responses')};Need (!$o.Construct($cfg).Failure()) 'Public Construct'
+  $marker=[object]::new();$item=[SignalGraph.Signal]::Start('Delivery.Item');$graph=$item.CreateGraph();$graph.RegisterResultAsSignal('Message',$marker)|Out-Null;$result=$o.Invoke('AI','HandleMessage',$runtime.ConductionSignal,@{Path='*.#.Message.@';Format='Text'},$item)
+  Need (!$result.Failure() -and $result.HasResult() -and [object]::ReferenceEquals($result.GetResult(),$marker) -and [object]::ReferenceEquals($item.GetPointer(),$graph)) 'Actual module-qualified Format/result identity'
+  $facts.Add(@{Id='Format';Failure=$result.Failure();HasResult=$result.HasResult();ResultType=$result.GetResult().GetType().FullName})
+ }
+ Check 'CorrectedCodexConstructStateAndReimport' {
+  $o=Resolve-Intelligence_CodexCLI;$cfg=@{};$r=$o.Construct($cfg);Need (!$r.Failure() -and $r.HasResult() -and [object]::ReferenceEquals($r.GetResult(),$o) -and [object]::ReferenceEquals($o.Native.Configuration,$cfg) -and [object]::ReferenceEquals($o.Signal,$o.Native.Signal)) 'Source-supported empty/self/live state'
+  $before=$o.Native.GetType().Assembly;Import-Module -Name "$RepositoryRoot/Src/Intelligence/CodexCLI/PowerShell.CSharp/Intelligence_CodexCLI.psd1" -Global -Force;Need ([object]::ReferenceEquals($before,('SovereignTrust.Adapters.Intelligence.CodexCLIAdapter'-as[type]).Assembly)) 'Same assembly reimport'
+ }
+}else{
+ Check 'MaintainedEntriesParseAndRelativeClosure' {
+  $tokens=$null;$errors=$null;$paths=@(Get-ChildItem -LiteralPath $PSScriptRoot -File -Filter '*.ps1')+@(Get-ChildItem -LiteralPath "$PSScriptRoot/SourceCases" -File -Filter '*.ps1')+@(Get-ChildItem -LiteralPath "$PSScriptRoot/SourceOracle" -File -Recurse -Include '*.ps1','*.psm1')
+  foreach($file in $paths){$null=[Management.Automation.Language.Parser]::ParseFile($file.FullName,[ref]$tokens,[ref]$errors);Need (!$errors) "Parse $($file.Name)";Need (-not ([IO.File]::ReadAllText($file.FullName).Contains(('C:/GitHub/'+'.st-w5b-')))) 'Private path dependency forbidden'}
+  foreach($provider in 'OpenAI','AzureFoundry','CodexCLI'){Need (Test-Path -LiteralPath "$PSScriptRoot/SourceOracle/$provider/Intelligence_$provider.psm1") 'Actual source .psm1 closure'}
+  $focused=[Management.Automation.Language.Parser]::ParseFile("$PSScriptRoot/Focused.Source.Tests.ps1",[ref]$tokens,[ref]$errors);Need (@($focused.FindAll({param($n)$n -is [Management.Automation.Language.VariableExpressionAst] -and $n.VariablePath.UserPath -ieq 'home'},$true)).Count -eq 0) 'Reserved HOME binding removed'
+  $normal=Get-Content -LiteralPath "$PSScriptRoot/NormalCold.Intelligence.Tests.ps1" -Raw;Need ($normal.Contains('Codex Construct retains live configuration and facade identity; Send validates prerequisites')) 'Corrected Construct predicate retained'
+  $source=Get-Content -LiteralPath "$PSScriptRoot/SourceCases/OpenAIResponses.Tests.ps1" -Raw;Need ($source.Contains('Assert ($emptyHandled.Failure() -and -not $emptyHandled.HasResult())')) 'Source5774 empty Critical/noresult predicate'
+ }
+ Check 'ExplicitFixtureAssemblyLoadingOnly' {
+  Import-Module -Name "$RepositoryRoot/Src/Intelligence/OpenAI/PowerShell.CSharp/Intelligence_OpenAI.psd1" -Global
+  Add-Type -Path "$PSScriptRoot/bin/Release/net10.0/Intelligence.Tests.dll";Add-Type -Path "$PSScriptRoot/bin/Release/net10.0/Focused.dll"
+  Need ($null -ne ('IntelligenceFixtures.FixtureContext'-as[type])) 'Explicit fixture type binding';Need ($null -ne ('FocusedIntelligence.Focused'-as[type]).GetMethod('Run')) 'Built source-relative focused API';Need ([object]::ReferenceEquals(('IntelligenceFixtures.FixtureContext'-as[type]).Assembly,[Reflection.Assembly]::LoadFrom("$PSScriptRoot/bin/Release/net10.0/Intelligence.Tests.dll"))) 'Actual built fixture identity'
+  $thin=Get-Content -LiteralPath "$PSScriptRoot/Focused.Thin.Tests.ps1" -Raw;Need ($thin.Contains('Add-Type -Path "$RepositoryRoot/Tests/CSharp/Intelligence/bin/Release/net10.0/Intelligence.Tests.dll"')) 'Maintained explicit preload path'
+ }
+ Check 'SourceReporterRetainsFailure' {
+  . "$PSScriptRoot/Initialize-IntelligenceTestFoundation.ps1" -SelectionPacket $SelectionPacket -OutputRoot "$OutputRoot/reporter" -ResourceRoot "$ResourceRoot/reporter"
+  Invoke-SourceAssert $true 'delivery-reporter-positive';$caught=$false;try{Invoke-SourceAssert $false 'delivery-reporter-deliberate-negative'}catch{$caught=$true};Need ($caught -and $global:W5bSourceChecks.Count -eq 2 -and @($global:W5bSourceChecks|Where-Object {!$_.Pass}).Count -eq 1) 'False assertion must remain recorded and throw';$facts.Add(@{Id='Reporter';ExpectedNegativeRetained=$true;Caught=$caught;Checks=$global:W5bSourceChecks.Count})
+ }
+}
+$origins=@([AppDomain]::CurrentDomain.GetAssemblies()|Where-Object {$_.GetName().Name -in @('SovereignTrust.Adapters','SovereignTrust.Foundation','SignalGraph','JsonSchema.Net','JsonPointer.Net','Json.More','Intelligence.Tests','Focused')}|ForEach-Object {@{Identity=$_.FullName;Path=$_.Location;Sha256=(Get-FileHash -LiteralPath $_.Location).Hash;ALC=[Runtime.Loader.AssemblyLoadContext]::GetLoadContext($_).Name}})
+$bad=@($checks|Where-Object {!$_.Pass}).Count;@{Mode=$Mode;Pass=$checks.Count-$bad;Fail=$bad;Total=$checks.Count;Checks=$checks;Facts=$facts;Origins=$origins;ProviderCalls=0;CliRuns=0;OldBusinessSuitesRun=0}|ConvertTo-Json -Depth 25|Set-Content -LiteralPath "$OutputRoot/result.json";exit ([int]($bad -gt 0))

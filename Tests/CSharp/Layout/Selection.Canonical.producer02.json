@@ -1,0 +1,2933 @@
+{
+  "Schema": "ST.Foundation.NativeSelection/2",
+  "Foundation": {
+    "Root": "C:\\GitHub\\SiliconDreamArtists\\SovereignTrust.Adapters\\Dependencies\\AdapterLayout\\Foundation.Selected\\3.0.1-idict.1\\PowerShell.CSharp",
+    "Manifest": "C:\\GitHub\\SiliconDreamArtists\\SovereignTrust.Adapters\\Dependencies\\AdapterLayout\\Foundation.Selected\\3.0.1-idict.1\\PowerShell.CSharp\\SovereignTrust.Foundation.psd1",
+    "Files": [
+      {
+        "Sha256": "16607592D697BF780DC82672599D0E1CEC2152B9DA47023946D19946F20A7658",
+        "Length": 694,
+        "Path": "Bootstrap/Initialize-STFoundationManifest.ps1"
+      },
+      {
+        "Sha256": "379489FD17064DC1BD242B395DF2C9E8F77D18FA331B1D675A28E946B77C6B35",
+        "Length": 995,
+        "Path": "Bootstrap/STFoundationSelection.ps1"
+      },
+      {
+        "Sha256": "A4B02B12A0088BDE3432AA85E452B55742D651A767D7F13B58B469D05ACA03F4",
+        "Length": 615,
+        "Path": "Bootstrap/STFoundationWorker.ps1"
+      },
+      {
+        "Sha256": "CC40CFCD512F4169146A902D3097E576D84F48A6E418BC5B7308C4EC9E5E6C3E",
+        "Length": 6026,
+        "Path": "Bootstrap/STNativeAdapterModules.ps1"
+      },
+      {
+        "Sha256": "92E0FD46215BD630E95C3D273C51A35F519D2F66F3D498EFFA5A92A5AFECBAF1",
+        "Length": 1518,
+        "Path": "Bootstrap/STNativeBusinessInterop.ps1"
+      },
+      {
+        "Sha256": "7C461F501B0C0D4F8C28D4433BDA546ACD520BF3C5A80E8FB47D4868FD7AC76E",
+        "Length": 20166,
+        "Path": "Bootstrap/STNativeFoundationRuntime.ps1"
+      },
+      {
+        "Sha256": "776A7391737D700A070E4EB777C59234835FD06EE82213D4CED93459AC5E8700",
+        "Length": 11433,
+        "Path": "Bootstrap/STNativeSelection.ps1"
+      },
+      {
+        "Sha256": "0146EB30C3447246DDE578AA29B67BCECA86541D3F838FC4B7ABAFBE8CFAFCF3",
+        "Length": 10606,
+        "Path": "Bootstrap/STNativeSignalCompatibility.ps1"
+      },
+      {
+        "Sha256": "C79C6A36870E738AD3A20B9541C0026D4597DD5082AD033BB08D4D9FECB36974",
+        "Length": 533,
+        "Path": "Classes/Adapters/BaseAdapter.ps1"
+      },
+      {
+        "Sha256": "97ACA4111DD911493520090AA6108D1FC4BF7689F27CE7D7B133A24F04B1C846",
+        "Length": 7821,
+        "Path": "Classes/Adapters/Catalog/Condensers/ConductionCondenser-troubleshooting-invoke.json"
+      },
+      {
+        "Sha256": "56B5658D468FEB3B4092DA6C24F3A2F4EE1417C697CB9DFBA7CFF3DE52123DE9",
+        "Length": 7801,
+        "Path": "Classes/Adapters/Catalog/Condensers/ConductionCondenser-troubleshooting.json"
+      },
+      {
+        "Sha256": "60980DF98E339CAF2083D0EEC92623A1C79190A0714E8201479D7F58956A9FFE",
+        "Length": 2580,
+        "Path": "Classes/Adapters/Catalog/Condensers/ConductionCondenser.json"
+      },
+      {
+        "Sha256": "3B3477DF92E34C157A2DFDAE6C43DBEDCA9F009A1098EFE42FC2F879B3EB2FAE",
+        "Length": 25629,
+        "Path": "Classes/Adapters/Catalog/Condensers/ConduitCondenser-troubleshooting-invoke.json"
+      },
+      {
+        "Sha256": "9315ABF381A4256312432B1347A49086BA131396EEE2D0A74E99028E8CFDA2FA",
+        "Length": 25609,
+        "Path": "Classes/Adapters/Catalog/Condensers/ConduitCondenser-troubleshooting.json"
+      },
+      {
+        "Sha256": "CB649568783F00584EA9AECBFF775E8850956B36ED5B2AB8D0A4CC726856B229",
+        "Length": 8249,
+        "Path": "Classes/Adapters/Catalog/Condensers/ConduitCondenser.json"
+      },
+      {
+        "Sha256": "66143649F9779EEF23381BC761F8EFED79A45971D0639B3FA039BEECA84B360E",
+        "Length": 2367,
+        "Path": "Classes/Adapters/Catalog/Condensers/ExecutionCondenser-troubleshooting-invoke.json"
+      },
+      {
+        "Sha256": "2411E7714EB5BB07D56C14634D4AE253A2C08E0C68D4737CE98A054549A474D5",
+        "Length": 2346,
+        "Path": "Classes/Adapters/Catalog/Condensers/ExecutionCondenser-troubleshooting.json"
+      },
+      {
+        "Sha256": "3E64B6261F51C7BA1AC0562DAA83451B25041281A301AB95243B772F395E090A",
+        "Length": 12110,
+        "Path": "Classes/Adapters/Catalog/Condensers/ExecutionCondenser.json"
+      },
+      {
+        "Sha256": "2C51BD1F8ACB5A0BEAA385DA7A31D1B5149FB6ABDFD0957495EA73D7490FEC01",
+        "Length": 40225,
+        "Path": "Classes/Adapters/Catalog/Condensers/FabCondenser-troubleshooting-invoke.json"
+      },
+      {
+        "Sha256": "8886291FD99D1172BAA70E0962EDED215035D8E8B740408DE17755793E530835",
+        "Length": 47291,
+        "Path": "Classes/Adapters/Catalog/Condensers/FabCondenser-troubleshooting.json"
+      },
+      {
+        "Sha256": "20008A3D9D772BB2B8C05965A66FEA88C19B3866108BD28DC23C32C27AB1BF31",
+        "Length": 6287,
+        "Path": "Classes/Adapters/Catalog/Condensers/FabCondenser.json"
+      },
+      {
+        "Sha256": "D95B6EDA6AE7AE5746EAA252010907828A85E7F2CD747142971D92E80D97B0CD",
+        "Length": 6277,
+        "Path": "Classes/Adapters/Catalog/Condensers/FormatCondenser-troubleshooting-invoke.json"
+      },
+      {
+        "Sha256": "1068438F1496C8E3929824352A8EAD8A467D4E1DB9780A846A8275C00267C2CD",
+        "Length": 7247,
+        "Path": "Classes/Adapters/Catalog/Condensers/FormatCondenser-troubleshooting.json"
+      },
+      {
+        "Sha256": "BA5F7F9F7DA29E1D253F5C54A39248429FCECEF070C0E49AE0D56997F2863F52",
+        "Length": 5740,
+        "Path": "Classes/Adapters/Catalog/Condensers/FormatCondenser.json"
+      },
+      {
+        "Sha256": "A93EFBE7068B0F778D306460D82E3ECBE0339D2DE10966EB549C2C1FABA9B2F8",
+        "Length": 399,
+        "Path": "Classes/Adapters/Catalog/Condensers/GraphCondenser.json"
+      },
+      {
+        "Sha256": "C6913F37A9E832AF3BBFF3954817704B9F4230CB95C2D46430F95479155CA992",
+        "Length": 2045,
+        "Path": "Classes/Adapters/Catalog/Condensers/HydrationCondenser-troubleshooting.json"
+      },
+      {
+        "Sha256": "230A0CF154992AA78E991C14C827531D76958852D37E48CBC50BBE2E1287C089",
+        "Length": 1642,
+        "Path": "Classes/Adapters/Catalog/Condensers/HydrationCondenser.json"
+      },
+      {
+        "Sha256": "39BDECC72EB5C7D0F013C92A31CF32114F23B2F3C427DDB26F107DED5FD93361",
+        "Length": 26191,
+        "Path": "Classes/Adapters/Catalog/Condensers/MapCondenser-troubleshooting-invoke.json"
+      },
+      {
+        "Sha256": "F4F7E48FFC3C79B197179703F09BA1117C6EC267FCC716A2ED245808ECC3F099",
+        "Length": 29594,
+        "Path": "Classes/Adapters/Catalog/Condensers/MapCondenser-troubleshooting.json"
+      },
+      {
+        "Sha256": "4404152792C08C372F895500633B29A1B48671052AB6D470E3ABF20E3D1E652C",
+        "Length": 9575,
+        "Path": "Classes/Adapters/Catalog/Condensers/MapCondenser.json"
+      },
+      {
+        "Sha256": "D746F84B0A7A2BAF441D8B4304D01782E020F33AAD038E9ECAC72B3AA94F4980",
+        "Length": 13757,
+        "Path": "Classes/Adapters/Catalog/Condensers/MemoryCondenser-troubleshooting-invoke.json"
+      },
+      {
+        "Sha256": "0D7DEEA67B1A769EB613B0DD67CDB84C5F9528954CD4E2C36C81BB454C98CCD9",
+        "Length": 15272,
+        "Path": "Classes/Adapters/Catalog/Condensers/MemoryCondenser-troubleshooting.json"
+      },
+      {
+        "Sha256": "24D4EEA43A0890D051CD1E97A68967C2989BE0179B2632C089AECF27EF7AB0ED",
+        "Length": 17095,
+        "Path": "Classes/Adapters/Catalog/Condensers/MemoryCondenser.json"
+      },
+      {
+        "Sha256": "CE3280DC80DD80BFD10E331354A3FD3CEF614D6E589DF0C90D5A78451EDD38D8",
+        "Length": 7670,
+        "Path": "Classes/Adapters/Catalog/Condensers/MergeCondenser-troubleshooting-invoke.json"
+      },
+      {
+        "Sha256": "191040DD06DC2B9D5AB43B87B73EAE3CE856494C3EDD5A9EA84A27005A6AF0C7",
+        "Length": 8966,
+        "Path": "Classes/Adapters/Catalog/Condensers/MergeCondenser-troubleshooting.json"
+      },
+      {
+        "Sha256": "5CD183BD7A3D3C4BDC74802647E492C6A6AE84B71707EE589C45FCA63B7E725D",
+        "Length": 2300,
+        "Path": "Classes/Adapters/Catalog/Condensers/MergeCondenser.json"
+      },
+      {
+        "Sha256": "48EF05EF51748E96ECD791FF0966D6B48AF6CAC056671615BA112CC75022ED43",
+        "Length": 94370,
+        "Path": "Classes/Adapters/Catalog/Condensers/PlanCondenser-troubleshooting-invoke.json"
+      },
+      {
+        "Sha256": "098ACED4636C6205C6209624F881F4E0997FFD46054CCCFE6011585E62E68226",
+        "Length": 97896,
+        "Path": "Classes/Adapters/Catalog/Condensers/PlanCondenser-troubleshooting.json"
+      },
+      {
+        "Sha256": "3AC502FF804F8E0B775F907DFFC152C1E7DD98B8434AFEAA4A6F7B943F65EB77",
+        "Length": 64217,
+        "Path": "Classes/Adapters/Catalog/Condensers/PlanCondenser.json"
+      },
+      {
+        "Sha256": "EC38FA170CE23293A6A55BEB3447CC525984E6A983621F5C3A446C6EB1E9933B",
+        "Length": 1452,
+        "Path": "Classes/Adapters/Catalog/Condensers/ProcessCondenser-troubleshooting.json"
+      },
+      {
+        "Sha256": "423A2C08DAF4B1C892DC680D03EF35A2BE7FA14ABC8995C3446318E4C160555E",
+        "Length": 2609,
+        "Path": "Classes/Adapters/Catalog/Condensers/ProcessCondenser.json"
+      },
+      {
+        "Sha256": "18AB3681302D86AD80D8038280CB530395E6345CCEED96DF5F76484F71B98FA0",
+        "Length": 47098,
+        "Path": "Classes/Adapters/Catalog/Condensers/RestCondenser-troubleshooting-invoke.json"
+      },
+      {
+        "Sha256": "ECAA4E5CAA0453AA5891818C45F775C29BA29FCCE492E4E8D897952E0A7FA118",
+        "Length": 49358,
+        "Path": "Classes/Adapters/Catalog/Condensers/RestCondenser-troubleshooting.json"
+      },
+      {
+        "Sha256": "A3A35E942D8BC8DABD6AE76BDB5DBB9490BC720D7B7D65C2DBA1868F5FE59988",
+        "Length": 113049,
+        "Path": "Classes/Adapters/Catalog/Condensers/RestCondenser.json"
+      },
+      {
+        "Sha256": "6D97325F7990B722CCBF81070DC2659457DAC9837CC28591753AA6351F05A341",
+        "Length": 2305,
+        "Path": "Classes/Adapters/Catalog/Condensers/SignalCondenser-troubleshooting.json"
+      },
+      {
+        "Sha256": "43712A73BFCB8E1B76561568187725973314574C9A4E1F38E3FAC57CD4F5AA06",
+        "Length": 3921,
+        "Path": "Classes/Adapters/Catalog/Condensers/SignalCondenser.json"
+      },
+      {
+        "Sha256": "DC7D732036A761497CA4C78F84DDD2C9B5F5DDBC6034342581FEACC36EE500BE",
+        "Length": 1134,
+        "Path": "Classes/Adapters/Catalog/Condensers/TokenCondenser.json"
+      },
+      {
+        "Sha256": "ED76B44E557C4B59906B7F92A72B5B750B70CEF6706237C703A96E528EBBE02F",
+        "Length": 49615,
+        "Path": "Classes/Adapters/Catalog/Condensers/TransformCondenser-troubleshooting-invoke.json"
+      },
+      {
+        "Sha256": "17D8BB4F14F474246D4F46D1EAC17FD3DBB50389FBE39FFF479AD5E03C0D82D8",
+        "Length": 53670,
+        "Path": "Classes/Adapters/Catalog/Condensers/TransformCondenser-troubleshooting.json"
+      },
+      {
+        "Sha256": "4AC46A3C0C8F178945B78DD0C5DE64413E8B24BFF5D0AB76D5B395E1DFBAB776",
+        "Length": 15480,
+        "Path": "Classes/Adapters/Catalog/Condensers/TransformCondenser.json"
+      },
+      {
+        "Sha256": "ED74A0F73AFE757F8C1FF8E17371B490BF5ED456199B2A5FF53E9D03D2921408",
+        "Length": 297737,
+        "Path": "Classes/Adapters/Catalog/index-troubleshooting.json"
+      },
+      {
+        "Sha256": "78ED745234292AB85DF188E762AA98A584CB1447C445E1D79E748FCCDC0F8E3B",
+        "Length": 25431,
+        "Path": "Classes/Adapters/Catalog/index-troubleshooting.md"
+      },
+      {
+        "Sha256": "B73B442D676B2D801E44E3A304AE7A50C2B317F547C91D6A83D44911DBC08854",
+        "Length": 11788,
+        "Path": "Classes/Adapters/Catalog/index.json"
+      },
+      {
+        "Sha256": "2841B6A54814AB32E436D27D934CA269E8D881F28C3A8446525C522E417942A6",
+        "Length": 10038,
+        "Path": "Classes/Adapters/Catalog/index.md"
+      },
+      {
+        "Sha256": "AA2169287F6043E08A3B4671BF4A7BC86649DA8DA3D09FE14B49B14ADFE7C263",
+        "Length": 13999,
+        "Path": "Classes/Adapters/Catalog/Mapped/MappedCondenserAdapter-troubleshooting-constructor.json"
+      },
+      {
+        "Sha256": "5D66FCCE5D3F877C5C7CA1E78E185C0281962B7464444B06730BF829FBF41A7C",
+        "Length": 13974,
+        "Path": "Classes/Adapters/Catalog/Mapped/MappedCondenserAdapter-troubleshooting.json"
+      },
+      {
+        "Sha256": "26E7CAB6022F2DFB16A7A2D9BD573D69E73C7E77D3EC13794FD5AC01E3D49532",
+        "Length": 1908,
+        "Path": "Classes/Adapters/Catalog/Mapped/MappedCondenserAdapter.json"
+      },
+      {
+        "Sha256": "E7FD75A4104DBCF5B691C21EFABC414C149F72C521CEC33A122FA183A3A01860",
+        "Length": 18465,
+        "Path": "Classes/Adapters/Catalog/Mapped/MappedConductionAdapter-troubleshooting-Conduction_SDA.json"
+      },
+      {
+        "Sha256": "D53C561C9ED05CF892EB7D3E9AEB2A6DD65A53409CC897023A20F14553CA957A",
+        "Length": 7894,
+        "Path": "Classes/Adapters/Catalog/Mapped/MappedConductionAdapter-troubleshooting-Conduction_ST.json"
+      },
+      {
+        "Sha256": "4BCC01698211E69A4449479A0938E2C450936E65655FC53BF52768249CBEB4DD",
+        "Length": 4019,
+        "Path": "Classes/Adapters/Catalog/Mapped/MappedConductionAdapter-troubleshooting-constructor.json"
+      },
+      {
+        "Sha256": "EA4918F2AD0E35640819CE8DF5E8813AC5267A5194690C1059F73277A77D0B9B",
+        "Length": 8371,
+        "Path": "Classes/Adapters/Catalog/Mapped/MappedConductionAdapter-troubleshooting-invoke.json"
+      },
+      {
+        "Sha256": "799CF5F75109EF148BC11561212AD4FC18C02517BFC90BA8EC1DF9D0A8F91363",
+        "Length": 42803,
+        "Path": "Classes/Adapters/Catalog/Mapped/MappedConductionAdapter-troubleshooting.json"
+      },
+      {
+        "Sha256": "125EE1ED1369910141D234F5EFC6DB0CD7BA62A2BCF82D8B707B3AAD63204BB6",
+        "Length": 32706,
+        "Path": "Classes/Adapters/Catalog/Mapped/MappedConductionAdapter.json"
+      },
+      {
+        "Sha256": "2CB0EBE8A85FF931E4E0C8FEB111292A0CE431172715A25E1DB23AEFB80A0C1F",
+        "Length": 3932,
+        "Path": "Classes/Adapters/Catalog/Mapped/MappedConduitAdapter-troubleshooting-constructor.json"
+      },
+      {
+        "Sha256": "B1222EEAE86524751BF16E4F144E3CCCD37F042279E6DE1247EA28A23F87D72A",
+        "Length": 4992,
+        "Path": "Classes/Adapters/Catalog/Mapped/MappedConduitAdapter-troubleshooting.json"
+      },
+      {
+        "Sha256": "DC3A48B64BBE7C1B9393D0384FDD581C845AB95B3B81DD272C93F34DD8F1050D",
+        "Length": 310,
+        "Path": "Classes/Adapters/Catalog/Mapped/MappedConduitAdapter.json"
+      },
+      {
+        "Sha256": "48A973A294CA86B23000D10DB57A66ABB936B13658222EA8DB7451EAD547FFB8",
+        "Length": 3904,
+        "Path": "Classes/Adapters/Catalog/Mapped/MappedDataAdapter-troubleshooting-constructor.json"
+      },
+      {
+        "Sha256": "B867E1C5E737C6E7E8C80680A8C9647F6B84DD4DE0DB8F8917E72879088D0CF6",
+        "Length": 87883,
+        "Path": "Classes/Adapters/Catalog/Mapped/MappedDataAdapter-troubleshooting-Data_AzureDataExplorer.json"
+      },
+      {
+        "Sha256": "37933ADA98CDF0EAC709FDAFCB66BC7E7D9732A4B0DB12DE81F9FC1238AE2807",
+        "Length": 23005,
+        "Path": "Classes/Adapters/Catalog/Mapped/MappedDataAdapter-troubleshooting-Data_AzureSql.json"
+      },
+      {
+        "Sha256": "AD48F2040749709E7768570EA82B74F0A597352950CE4E4CB54611B64C901F58",
+        "Length": 8430,
+        "Path": "Classes/Adapters/Catalog/Mapped/MappedDataAdapter-troubleshooting-invoke.json"
+      },
+      {
+        "Sha256": "46198C250D9C37FF1476B703896822D2923771E7ACB305C7A193F6E734941AEA",
+        "Length": 126610,
+        "Path": "Classes/Adapters/Catalog/Mapped/MappedDataAdapter-troubleshooting.json"
+      },
+      {
+        "Sha256": "2AFEE83CA6ED9756B92D5F526F1D23624818BE77E9D696650E8C1F2C1FAA9053",
+        "Length": 144152,
+        "Path": "Classes/Adapters/Catalog/Mapped/MappedDataAdapter.json"
+      },
+      {
+        "Sha256": "CB6C5E69646051C0E4F248CE1ACC74BD383E5119051331AB78E1DAFCA37D72F0",
+        "Length": 3899,
+        "Path": "Classes/Adapters/Catalog/Mapped/MappedIntelligenceAdapter-troubleshooting-constructor.json"
+      },
+      {
+        "Sha256": "D96999C36EFFFCDC87904EA5296AF9FA47FF08157DDF45DC830B5D27E54EA21C",
+        "Length": 55460,
+        "Path": "Classes/Adapters/Catalog/Mapped/MappedIntelligenceAdapter-troubleshooting-Intelligence_AzureFoundry.json"
+      },
+      {
+        "Sha256": "4D97EAA73A9FB39C017248EDEDD1D37F3040788F69AAB5EAD7E0FACF166F7AE5",
+        "Length": 224322,
+        "Path": "Classes/Adapters/Catalog/Mapped/MappedIntelligenceAdapter-troubleshooting-Intelligence_CodexCLI.json"
+      },
+      {
+        "Sha256": "8821745265AB75CB1A789B257729567306014309D6D5C5DA2AD2A4C2485886F4",
+        "Length": 283606,
+        "Path": "Classes/Adapters/Catalog/Mapped/MappedIntelligenceAdapter-troubleshooting.json"
+      },
+      {
+        "Sha256": "2344B8B465468AC44424CB963969700A3C314595A2D3013F6D13857690D9EFF7",
+        "Length": 21277,
+        "Path": "Classes/Adapters/Catalog/Mapped/MappedIntelligenceAdapter.json"
+      },
+      {
+        "Sha256": "F1F460E12F452CD37A9D40ECDC752B937BC53805FF256B44F2FCBA1397524D92",
+        "Length": 3876,
+        "Path": "Classes/Adapters/Catalog/Mapped/MappedNetworkAdapter-troubleshooting-constructor.json"
+      },
+      {
+        "Sha256": "53AE09D57940B024F39214D4EAC2670C232CA7F0AEEA362A609D0FF92C330AA2",
+        "Length": 8210,
+        "Path": "Classes/Adapters/Catalog/Mapped/MappedNetworkAdapter-troubleshooting-invoke.json"
+      },
+      {
+        "Sha256": "A07AC987DD7833EAE76A5C89606D996934DE4083E0EF526388205F50EB71C544",
+        "Length": 7580,
+        "Path": "Classes/Adapters/Catalog/Mapped/MappedNetworkAdapter-troubleshooting-Network_DiscordBot.json"
+      },
+      {
+        "Sha256": "D72B5E1ED9EBECB761B492351903761B10C6E9E68CF7C1FEDA58B63393095B87",
+        "Length": 23379,
+        "Path": "Classes/Adapters/Catalog/Mapped/MappedNetworkAdapter-troubleshooting.json"
+      },
+      {
+        "Sha256": "F55B15CF48BCA607A756CC7A528859DD7A4D420F9FF7E6B3CF5183DE351D2AA2",
+        "Length": 8784,
+        "Path": "Classes/Adapters/Catalog/Mapped/MappedNetworkAdapter.json"
+      },
+      {
+        "Sha256": "F26B9C7DE4B289C78196A400155CC3D8DCA6404A5A1708DAC867B483953D7E86",
+        "Length": 3778,
+        "Path": "Classes/Adapters/Catalog/Mapped/MappedQuantumAdapter-troubleshooting-constructor.json"
+      },
+      {
+        "Sha256": "ABADEBF9BEA6BAD5E0169F7E9BC1F7A7495085888E6799312654C367750F833E",
+        "Length": 4869,
+        "Path": "Classes/Adapters/Catalog/Mapped/MappedQuantumAdapter-troubleshooting.json"
+      },
+      {
+        "Sha256": "134F77D8BA4BAB7ED9BEF5B5CBEE5005BDB21EC1554ECED9AD15D0F6A5A5EE49",
+        "Length": 310,
+        "Path": "Classes/Adapters/Catalog/Mapped/MappedQuantumAdapter.json"
+      },
+      {
+        "Sha256": "67F04AC3952828C3F50CCAD184F1DB6ADAF95DD55253FB980B2D2F57DE105451",
+        "Length": 3917,
+        "Path": "Classes/Adapters/Catalog/Mapped/MappedQueueAdapter-troubleshooting-constructor.json"
+      },
+      {
+        "Sha256": "76B9B8EFC1C0835F3CDE81C08A7C9FCB0518D8CAE763E035C0E84ED3BBCBBB79",
+        "Length": 8352,
+        "Path": "Classes/Adapters/Catalog/Mapped/MappedQueueAdapter-troubleshooting-invoke.json"
+      },
+      {
+        "Sha256": "7D1CEDD711E1303E1521F8D2ABDCF0E67BA1D501272CAD7C408F4D0964E6C35B",
+        "Length": 98972,
+        "Path": "Classes/Adapters/Catalog/Mapped/MappedQueueAdapter-troubleshooting-Queue_AzureStorageQueue.json"
+      },
+      {
+        "Sha256": "5D334FC6E4E27C64FEF5F39D086BC67D1A06F28A8E733E56F597BF1CC5FBAF9C",
+        "Length": 114928,
+        "Path": "Classes/Adapters/Catalog/Mapped/MappedQueueAdapter-troubleshooting.json"
+      },
+      {
+        "Sha256": "0C4A9E31D14B4E160B760CBC167C8D628CD558561E948A765DC7F51ECF51F363",
+        "Length": 17374,
+        "Path": "Classes/Adapters/Catalog/Mapped/MappedQueueAdapter.json"
+      },
+      {
+        "Sha256": "3293B4D8095B5504A055A9D8A307085D89536E63B2FCB315267A9C23A71F9744",
+        "Length": 3942,
+        "Path": "Classes/Adapters/Catalog/Mapped/MappedSatelliteAdapter-troubleshooting-constructor.json"
+      },
+      {
+        "Sha256": "35067BC3FCD1301C517CEF3DAF0AAA9E7FBF18EEE45BD1B9479C1CC126D059BE",
+        "Length": 8306,
+        "Path": "Classes/Adapters/Catalog/Mapped/MappedSatelliteAdapter-troubleshooting-invoke.json"
+      },
+      {
+        "Sha256": "65CC2ACDE0A68092E328F563BBC9421DDDB86CE0B23ECAA389AF05CE4192DD3A",
+        "Length": 66362,
+        "Path": "Classes/Adapters/Catalog/Mapped/MappedSatelliteAdapter-troubleshooting-Satellite_AzureApplicationInsights.json"
+      },
+      {
+        "Sha256": "451EF90C19011F7AB4A9590C51C6CA9942F49831F3C252CEDD756FF0EBF73C99",
+        "Length": 83089,
+        "Path": "Classes/Adapters/Catalog/Mapped/MappedSatelliteAdapter-troubleshooting.json"
+      },
+      {
+        "Sha256": "96CAE18A88DABE5EF98DF5748E82133FCFAD32B80FE0DFB38E0AF460C958267A",
+        "Length": 11627,
+        "Path": "Classes/Adapters/Catalog/Mapped/MappedSatelliteAdapter.json"
+      },
+      {
+        "Sha256": "E8C40A32F465B198BBA2C84C72CDD44530F5AEE0A7AD0435DFC8238FADBD7A39",
+        "Length": 3831,
+        "Path": "Classes/Adapters/Catalog/Mapped/MappedSessionAdapter-troubleshooting-constructor.json"
+      },
+      {
+        "Sha256": "14C175C3353E07632FDE86130CE67928C4DBBE3EF9F7D7D44EA47CBBD151F6F3",
+        "Length": 7974,
+        "Path": "Classes/Adapters/Catalog/Mapped/MappedSessionAdapter-troubleshooting-invoke.json"
+      },
+      {
+        "Sha256": "34B3A775EDDC7EC1704F95930371CDD3AF14E876C49DC699044880FC6365BB29",
+        "Length": 3903,
+        "Path": "Classes/Adapters/Catalog/Mapped/MappedSessionAdapter-troubleshooting-Session_ST.json"
+      },
+      {
+        "Sha256": "9547FA1EA3B851F2D688D7C70F330326E14B162694BB0DBDABD363A93339F405",
+        "Length": 18272,
+        "Path": "Classes/Adapters/Catalog/Mapped/MappedSessionAdapter-troubleshooting.json"
+      },
+      {
+        "Sha256": "E42D5A5C66DA87E1578AA434DFB5296E664CA45454D002A9C21486DE0B67A280",
+        "Length": 2362,
+        "Path": "Classes/Adapters/Catalog/Mapped/MappedSessionAdapter.json"
+      },
+      {
+        "Sha256": "AD011775AC585AC78D88113A578B0234015CCAB0F3E8E23A695DD856C22E289E",
+        "Length": 2910,
+        "Path": "Classes/Adapters/Catalog/Mapped/MappedStorageAdapter-KeyVault.md"
+      },
+      {
+        "Sha256": "D8C10D9B2A114EE9DA429BBF1D780CF9F9BB45756EF0D0FC0786B2FCD3A1AEEF",
+        "Length": 3944,
+        "Path": "Classes/Adapters/Catalog/Mapped/MappedStorageAdapter-troubleshooting-constructor.json"
+      },
+      {
+        "Sha256": "C8D91D5507F8CA99ACA9FE756AB9609D4E2E1F2CDB05A528CABED7DC977326BA",
+        "Length": 4118,
+        "Path": "Classes/Adapters/Catalog/Mapped/MappedStorageAdapter-troubleshooting-invoke.json"
+      },
+      {
+        "Sha256": "277EB40514664E6A429C5456884E971F5445F23773B1DDB750EA9B4DB325EA43",
+        "Length": 41789,
+        "Path": "Classes/Adapters/Catalog/Mapped/MappedStorageAdapter-troubleshooting-Storage_AzureKeyVault.json"
+      },
+      {
+        "Sha256": "73A87E0BACBF7DD3FC15AF880EE85D3E9A1201D007B7CEBD99A46385CC052BFD",
+        "Length": 132659,
+        "Path": "Classes/Adapters/Catalog/Mapped/MappedStorageAdapter-troubleshooting-Storage_AzureStorageAccount.json"
+      },
+      {
+        "Sha256": "17BDE7C993A5EF85D39F378C35F8CFB44823E0D9FD0F1B68F07F2D5600C354F4",
+        "Length": 53174,
+        "Path": "Classes/Adapters/Catalog/Mapped/MappedStorageAdapter-troubleshooting-Storage_EmbeddedFileSystem.json"
+      },
+      {
+        "Sha256": "4FABC2A4033E1F82C181595DC2CB7BFC48B354337EAFE25EE5DB7E8A8DAE22D5",
+        "Length": 4051,
+        "Path": "Classes/Adapters/Catalog/Mapped/MappedStorageAdapter-troubleshooting-Storage_LocalFileSystem.json"
+      },
+      {
+        "Sha256": "91633C181C78F88011687EA12BE15A5F131F28D71345C973AD46875D85E3F954",
+        "Length": 243491,
+        "Path": "Classes/Adapters/Catalog/Mapped/MappedStorageAdapter-troubleshooting.json"
+      },
+      {
+        "Sha256": "614B778AC0A6860E66AE561041A797FB57F0BF04FE84D6885F204D183D47A963",
+        "Length": 53156,
+        "Path": "Classes/Adapters/Catalog/Mapped/MappedStorageAdapter.json"
+      },
+      {
+        "Sha256": "A4BAD8B308A3B7253100FBD54DCEFE3B85D226EF3519A9D71EB0D84F748A8611",
+        "Length": 3894,
+        "Path": "Classes/Adapters/Catalog/Mapped/MappedTokenAdapter-troubleshooting-constructor.json"
+      },
+      {
+        "Sha256": "642EFF0BB24D2698E8273BD0A464325798944B33D7410FF50612EDE14BF775FA",
+        "Length": 15768,
+        "Path": "Classes/Adapters/Catalog/Mapped/MappedTokenAdapter-troubleshooting-invoke.json"
+      },
+      {
+        "Sha256": "29D5DB0900C4754FAD1F53E0A17CE74DE2FAC8FB122803841E7F3AB405A9AF60",
+        "Length": 4118,
+        "Path": "Classes/Adapters/Catalog/Mapped/MappedTokenAdapter-troubleshooting-Token_Conduction.json"
+      },
+      {
+        "Sha256": "CFE9DFE4C619613C2A720D993BA1B990681EA60FCA2BB02866EE26BBB610C1EA",
+        "Length": 4068,
+        "Path": "Classes/Adapters/Catalog/Mapped/MappedTokenAdapter-troubleshooting-Token_Dynamic.json"
+      },
+      {
+        "Sha256": "B8CBF161531D5C7AC22CE1EBCF7697024787DD4DA968B011EB6086902FE39AA9",
+        "Length": 8268,
+        "Path": "Classes/Adapters/Catalog/Mapped/MappedTokenAdapter-troubleshooting-Token_Environment.json"
+      },
+      {
+        "Sha256": "9BC0694D9D7090F4E05E9356EB7DE6AF4844508AFEFFD1E217135CDB0B63A228",
+        "Length": 11693,
+        "Path": "Classes/Adapters/Catalog/Mapped/MappedTokenAdapter-troubleshooting-Token_Formatter.json"
+      },
+      {
+        "Sha256": "5D8BFA4894A7C581C7BE4457AA6CF2209953AE4CAA5DC89C8771D9EC537B26FE",
+        "Length": 4103,
+        "Path": "Classes/Adapters/Catalog/Mapped/MappedTokenAdapter-troubleshooting-Token_Generator.json"
+      },
+      {
+        "Sha256": "1815218B1EAA9C95D877F853384B80B34D70DFE53F8EE9EA3BB2602F37AC1528",
+        "Length": 8000,
+        "Path": "Classes/Adapters/Catalog/Mapped/MappedTokenAdapter-troubleshooting-Token_Memory.json"
+      },
+      {
+        "Sha256": "A9D54505012947DC71822E86C3BCA7063F4FE60571DB3493B846318A6B0C7A03",
+        "Length": 4103,
+        "Path": "Classes/Adapters/Catalog/Mapped/MappedTokenAdapter-troubleshooting-Token_Navigator.json"
+      },
+      {
+        "Sha256": "640EC9FD907BB9AE4FAB71DF8E7B443CBBCE22FE9FBFC7AA1FB3EE53EB261C9A",
+        "Length": 11318,
+        "Path": "Classes/Adapters/Catalog/Mapped/MappedTokenAdapter-troubleshooting-Token_SDA.json"
+      },
+      {
+        "Sha256": "4DE12AE9C701423449AD9D21E07EDE56D479B39D69C5E61804D19329084025BC",
+        "Length": 11652,
+        "Path": "Classes/Adapters/Catalog/Mapped/MappedTokenAdapter-troubleshooting-Token_Storage.json"
+      },
+      {
+        "Sha256": "5732EB12CBD8EB15159D25D327297C624B975D3BB37E042F59C3586F355CF406",
+        "Length": 8062,
+        "Path": "Classes/Adapters/Catalog/Mapped/MappedTokenAdapter-troubleshooting-Token_System.json"
+      },
+      {
+        "Sha256": "56B1DFE382D8CAB08E82EF0ADAE4F63D29901A4E8EE7C7E6B739A5063C3EDC65",
+        "Length": 98284,
+        "Path": "Classes/Adapters/Catalog/Mapped/MappedTokenAdapter-troubleshooting.json"
+      },
+      {
+        "Sha256": "7EC71A5C8ABEF6BB7D9C86772BE9D22A3A79E7F751F5DD7DC943FEE3DD324FC1",
+        "Length": 24762,
+        "Path": "Classes/Adapters/Catalog/Mapped/MappedTokenAdapter.json"
+      },
+      {
+        "Sha256": "3F5E7BF5A634753E1C461302BCB9C55C9CF15C27845FDAE353F309A33D8352C7",
+        "Length": 3909,
+        "Path": "Classes/Adapters/Catalog/Mapped/MappedUtilityAdapter-troubleshooting-constructor.json"
+      },
+      {
+        "Sha256": "CD3139FA6A4F17DCFEFD5554FFE5BEBDE9C72373D04E1AB8A8DB112AA3C69417",
+        "Length": 4269,
+        "Path": "Classes/Adapters/Catalog/Mapped/MappedUtilityAdapter-troubleshooting-invoke.json"
+      },
+      {
+        "Sha256": "099D89773333ED55A876363DD26E044AE09364335AF7AA8D60972A59D35C6D28",
+        "Length": 152906,
+        "Path": "Classes/Adapters/Catalog/Mapped/MappedUtilityAdapter-troubleshooting-Utility_Media.json"
+      },
+      {
+        "Sha256": "465B2E3E245EE02F17EE165D60D77653A34A50801F264C680290B98A47692268",
+        "Length": 164189,
+        "Path": "Classes/Adapters/Catalog/Mapped/MappedUtilityAdapter-troubleshooting.json"
+      },
+      {
+        "Sha256": "3B30AA5C90125D94996501B18AA914A9BFAE147BF5E5F8125B49EE2AF6588E23",
+        "Length": 23243,
+        "Path": "Classes/Adapters/Catalog/Mapped/MappedUtilityAdapter.json"
+      },
+      {
+        "Sha256": "97470CD69129622B5E4033003382FBDF4625DDBA3BA4139425F425E4F122C28F",
+        "Length": 6256,
+        "Path": "Classes/Adapters/Condenser/ConductionCondenser.ps1"
+      },
+      {
+        "Sha256": "938B31BD0EB67CD114901776F791552D3FC11DECF7B36EF4077FE81FA6F85337",
+        "Length": 9195,
+        "Path": "Classes/Adapters/Condenser/ConduitCondenser.ps1"
+      },
+      {
+        "Sha256": "D5F0B925141F64DB0278FB95E730AFBDF2F931C95225EB85AEE31512491675FF",
+        "Length": 1087,
+        "Path": "Classes/Adapters/Condenser/ExecutionCondenser.ps1"
+      },
+      {
+        "Sha256": "AD00924A4A411460F5F7B9725D80B9405FA83E28FAC3B5EB94ABC13184A0DA33",
+        "Length": 15261,
+        "Path": "Classes/Adapters/Condenser/FabCondenser.ps1"
+      },
+      {
+        "Sha256": "4072C05F7AFF64B13F71BC946A3DD1D0324CADAB164ED47E4CCE1EA26DD2FC3D",
+        "Length": 8490,
+        "Path": "Classes/Adapters/Condenser/FormatCondenser.ps1"
+      },
+      {
+        "Sha256": "40A6D3138A50DCBE23ECB99EB9B8F7FAF6C26E0304CA4763251EA81017133B9A",
+        "Length": 7089,
+        "Path": "Classes/Adapters/Condenser/GraphCondenser.ps1"
+      },
+      {
+        "Sha256": "40F75FB17823E9676A20C24FB9068DBE43100B6E888B3611E22556E747F855FD",
+        "Length": 2576,
+        "Path": "Classes/Adapters/Condenser/HydrationCondenser.ps1"
+      },
+      {
+        "Sha256": "8138BF1BF40EAB67DD6AA378040DABDC1A7EB58B7A099CC2DFC6651B8E9B4397",
+        "Length": 10570,
+        "Path": "Classes/Adapters/Condenser/MapCondenser.ps1"
+      },
+      {
+        "Sha256": "71D48BDEDB42B08217354E666E2A54F33ED724CA3AE393CA6D9972004F3B6990",
+        "Length": 27916,
+        "Path": "Classes/Adapters/Condenser/MemoryCondenser.ps1"
+      },
+      {
+        "Sha256": "5023563C0711C25722170018083E63A5BD47DB74F76ED24FA88855DD4E5E7310",
+        "Length": 6926,
+        "Path": "Classes/Adapters/Condenser/MergeCondenser.ps1"
+      },
+      {
+        "Sha256": "7DBFD64D61FB0FF31DFF9B72C6CEC9FC7B69939BA2F2B14D494757A48DA23F09",
+        "Length": 8419,
+        "Path": "Classes/Adapters/Condenser/Obsolete/GlobalCondenser.ps1"
+      },
+      {
+        "Sha256": "8F43437891FD78F2761192A33199EDA8A5F9FA87C4775288F9011F77144F08E4",
+        "Length": 4611,
+        "Path": "Classes/Adapters/Condenser/Obsolete/GraphCondenser.Old.ps1"
+      },
+      {
+        "Sha256": "582F2269A22A068E2D668B2B913D49860DD70E3FDCF81287C485371C33E6F867",
+        "Length": 10494,
+        "Path": "Classes/Adapters/Condenser/Obsolete/GridCondenser.ps1"
+      },
+      {
+        "Sha256": "250CEB2B80DEB34787786BF86B2F4540245066C35867F30CC2AA6ABA956EAEE0",
+        "Length": 59423,
+        "Path": "Classes/Adapters/Condenser/PlanCondenser.ps1"
+      },
+      {
+        "Sha256": "F4C4E48C8A322C9FF61F1BDBCE8DCB06006C021EFCA0038689119AD7840D947F",
+        "Length": 1410,
+        "Path": "Classes/Adapters/Condenser/ProcessCondenser.ps1"
+      },
+      {
+        "Sha256": "3C95416C2422C3C9B044C5194CC14E302C4A14F0D0DFE10C0C7F4F6C990544BE",
+        "Length": 14078,
+        "Path": "Classes/Adapters/Condenser/RestCondenser.ps1"
+      },
+      {
+        "Sha256": "82CCF56A33C5E987668B82B81DF156AA8639F9021DEC97D7828BC9D0F4C96C9F",
+        "Length": 7175,
+        "Path": "Classes/Adapters/Condenser/SignalCondenser.ps1"
+      },
+      {
+        "Sha256": "A0DEB3B039A5E68BFE8EEE0911D0F2CEF2B5AF519D82B996DDEF4039967CAAC1",
+        "Length": 9859,
+        "Path": "Classes/Adapters/Condenser/TokenCondenser.ps1"
+      },
+      {
+        "Sha256": "54BE7E6E4C7D4A5C9B1CA5215D37C78C6D38A1E193B6EBC9160DC3FC78E31878",
+        "Length": 21339,
+        "Path": "Classes/Adapters/Condenser/TransformCondenser.ps1"
+      },
+      {
+        "Sha256": "7AC1BB7A7D23BCD0665451B53CCAAC310682CCF82DF0831ACCB13716C8770D34",
+        "Length": 5309,
+        "Path": "Classes/Adapters/MappedAdapterTemplate.ps1"
+      },
+      {
+        "Sha256": "EF4EF9F5ECFD28E449F90817C061D6AF01788F5077FD43C6F6A5ED5B32C56BC0",
+        "Length": 6232,
+        "Path": "Classes/Adapters/MappedCondenserAdapter.ps1"
+      },
+      {
+        "Sha256": "C4E55F56D2FE143F95D11FDCB9077E5DE9DDFF7E0CF850EF70072C23AD8E92BE",
+        "Length": 3737,
+        "Path": "Classes/Adapters/MappedConductionAdapter.ps1"
+      },
+      {
+        "Sha256": "E01735A1D9F1107F05AA547DC7EE5D077D4221B5114FEB3C972CF28816CDCEC8",
+        "Length": 4178,
+        "Path": "Classes/Adapters/MappedConduitAdapter.ps1"
+      },
+      {
+        "Sha256": "BF6291ABA6F8E4E3A15ADFCCE0540398EBC7D8F9ABF0C425F5857A56F0039C6D",
+        "Length": 5729,
+        "Path": "Classes/Adapters/MappedDataAdapter.ps1"
+      },
+      {
+        "Sha256": "79A35C0F24A6FD54834B4D2E537C09320ED544C07FAFFC1127B5C98BC731BFEE",
+        "Length": 4081,
+        "Path": "Classes/Adapters/MappedIntelligenceAdapter.ps1"
+      },
+      {
+        "Sha256": "919BF15A04FEFDD55D25E563A33268206C60D5E18F3DC1B7781EA46A3E0769A2",
+        "Length": 4252,
+        "Path": "Classes/Adapters/MappedNetworkAdapter.ps1"
+      },
+      {
+        "Sha256": "0063F7F4757B678378CEF0530E48CEAEDF76507B8BA3B67A3672A740300C613C",
+        "Length": 8391,
+        "Path": "Classes/Adapters/MappedQuantumAdapter.ps1"
+      },
+      {
+        "Sha256": "3A63BFE22FFA5794B444E6A264AF18E2D119E4E1C62099F1073492FF49899B09",
+        "Length": 3949,
+        "Path": "Classes/Adapters/MappedQueueAdapter.ps1"
+      },
+      {
+        "Sha256": "B92C1017ED092736AF6EB021458AD77206E82F591F69B7C721F927E29DC897EA",
+        "Length": 4521,
+        "Path": "Classes/Adapters/MappedSatelliteAdapter.ps1"
+      },
+      {
+        "Sha256": "A74B15C4BE60AFEFC28C19D536C60AE7D86774741B2DC6F8A87E6BFD35B6422B",
+        "Length": 3646,
+        "Path": "Classes/Adapters/MappedSessionAdapter.ps1"
+      },
+      {
+        "Sha256": "C12CBD24FE1C1C293DC9AA6FEA1BEEA513F392523366549EB02405F0846CA4AB",
+        "Length": 6063,
+        "Path": "Classes/Adapters/MappedStorageAdapter.ps1"
+      },
+      {
+        "Sha256": "BC4DC86BC89A625863D49F98F5F040739C4CE99DF94EF3BDF743FB7BE9CC7B2A",
+        "Length": 8861,
+        "Path": "Classes/Adapters/MappedTokenAdapter.ps1"
+      },
+      {
+        "Sha256": "6473184A69DC30FF3F987D81155755AA0E852261F7C37D1ECB322ADB09FD1435",
+        "Length": 9938,
+        "Path": "Classes/Adapters/MappedUtilityAdapter.ps1"
+      },
+      {
+        "Sha256": "1D94C1F35F45F43B0D7720C45B1501C53BC312ACC7B1D9F33BA7C07AE2351233",
+        "Length": 5171,
+        "Path": "Classes/Adapters/ResultContracts/Condensers/ConductionCondenser.json"
+      },
+      {
+        "Sha256": "56B6ABCD3A28D1477A86F8691E8B915BA8E16D0CA2FC1787F670D144CAE96C5E",
+        "Length": 7011,
+        "Path": "Classes/Adapters/ResultContracts/Condensers/ConduitCondenser.json"
+      },
+      {
+        "Sha256": "B32D4C8AE542A554425121485A481B4A5E3F7EFF962AD548B9F6B01A576BEEA3",
+        "Length": 4632,
+        "Path": "Classes/Adapters/ResultContracts/Condensers/ExecutionCondenser.json"
+      },
+      {
+        "Sha256": "834A50E875579C1C009B95E5C0BD918F7723B94C8ACB77F7543AC63B01A09C7B",
+        "Length": 5837,
+        "Path": "Classes/Adapters/ResultContracts/Condensers/FabCondenser.json"
+      },
+      {
+        "Sha256": "65DA76E7B37BE2213C23A4862D48FB7B24A2F6F00379DD9509BA92AE75C13E4B",
+        "Length": 10745,
+        "Path": "Classes/Adapters/ResultContracts/Condensers/FormatCondenser.json"
+      },
+      {
+        "Sha256": "E6BE40E7BD6FCC70326CF1C504857D36D049574399E42BC178B92E8C372A37A1",
+        "Length": 233,
+        "Path": "Classes/Adapters/ResultContracts/Condensers/GraphCondenser.json"
+      },
+      {
+        "Sha256": "0A895DBB244D64C16B83E96B82FE4E1680353597B3EA76ED511E2FEA4C798A45",
+        "Length": 2750,
+        "Path": "Classes/Adapters/ResultContracts/Condensers/HydrationCondenser.json"
+      },
+      {
+        "Sha256": "B4FD64548A65AB08336AF9EB0830DB04A7720922F624D34EEE35E45AA62D3DB2",
+        "Length": 6509,
+        "Path": "Classes/Adapters/ResultContracts/Condensers/MapCondenser.json"
+      },
+      {
+        "Sha256": "972C5E0E7C775354A1D64A3CA47156BC2D63967066378439ECE8BE3F9E1B8FF1",
+        "Length": 6342,
+        "Path": "Classes/Adapters/ResultContracts/Condensers/MemoryCondenser.json"
+      },
+      {
+        "Sha256": "E30BD0B6555A5E98A92CBA163E2763E86D701020442226F6C8816B601C4B43C7",
+        "Length": 2160,
+        "Path": "Classes/Adapters/ResultContracts/Condensers/MergeCondenser.json"
+      },
+      {
+        "Sha256": "145B34131E87182EBBBA773908C56275DB39B8CA84BBD89E56BF892E80ECFB86",
+        "Length": 38151,
+        "Path": "Classes/Adapters/ResultContracts/Condensers/PlanCondenser.json"
+      },
+      {
+        "Sha256": "FF7DC4BA7FC75C4CBB1D12464780A066B249A0134A95AA76D0F4E61951BCDA14",
+        "Length": 2252,
+        "Path": "Classes/Adapters/ResultContracts/Condensers/ProcessCondenser.json"
+      },
+      {
+        "Sha256": "029768B3D957229C5D97E8FF514CDF24B1C82ED829FB4A384E9DBA0ABF2D7D5A",
+        "Length": 36852,
+        "Path": "Classes/Adapters/ResultContracts/Condensers/RestCondenser.json"
+      },
+      {
+        "Sha256": "3688A1E0973373D25B90EE798C134BA6C69D95EA8DDD85CC7879F8994BFA79C5",
+        "Length": 3051,
+        "Path": "Classes/Adapters/ResultContracts/Condensers/SignalCondenser.json"
+      },
+      {
+        "Sha256": "101630CBE7D0014798DFCE30F35D5CDFE378BDF25C3F990F57924F1D043D0B2C",
+        "Length": 2751,
+        "Path": "Classes/Adapters/ResultContracts/Condensers/TokenCondenser.json"
+      },
+      {
+        "Sha256": "9B9FC2C830F5BADA29FEC43E0F3994F93D0FC0C68E4AC805F45DC0CBB8B3E477",
+        "Length": 13479,
+        "Path": "Classes/Adapters/ResultContracts/Condensers/TransformCondenser.json"
+      },
+      {
+        "Sha256": "8CFD39405A5B1E24E6EDFA4857C485F0825E1E7488C0A5B3F051EAE0B58827A2",
+        "Length": 436,
+        "Path": "Classes/Adapters/ResultContracts/Mapped/MappedCondenserAdapter.json"
+      },
+      {
+        "Sha256": "C0FD87E19ED15FFBC4D3C3C62A28C241F3281659BA6D4132C9CA9698187E8DF3",
+        "Length": 9691,
+        "Path": "Classes/Adapters/ResultContracts/Mapped/MappedConductionAdapter.json"
+      },
+      {
+        "Sha256": "650D7827BB11913FE2B32326A7CB31139F46B23525DDCB702A628C022E532EB8",
+        "Length": 239,
+        "Path": "Classes/Adapters/ResultContracts/Mapped/MappedConduitAdapter.json"
+      },
+      {
+        "Sha256": "634C2C6BB54E0A0E6FA00D490A70398A168F7759537DBD869884E31441DB09F7",
+        "Length": 133895,
+        "Path": "Classes/Adapters/ResultContracts/Mapped/MappedDataAdapter.json"
+      },
+      {
+        "Sha256": "F73DBD491517BF85BA9656B6964287A8A1E44435A790F33DB077AE99EC861651",
+        "Length": 15113,
+        "Path": "Classes/Adapters/ResultContracts/Mapped/MappedIntelligenceAdapter.json"
+      },
+      {
+        "Sha256": "E3F43FBD4CD149597FD342041C2E346566EE89BD7352A6F2A221642641E5D5F6",
+        "Length": 7360,
+        "Path": "Classes/Adapters/ResultContracts/Mapped/MappedNetworkAdapter.json"
+      },
+      {
+        "Sha256": "384141711B33F76B6BF619B1A865C201FECC4209CBB6E9DB03F7B8CF58154CAC",
+        "Length": 239,
+        "Path": "Classes/Adapters/ResultContracts/Mapped/MappedQuantumAdapter.json"
+      },
+      {
+        "Sha256": "68348BEE8E19D4C5EFD6CB935AD3D5C5CDFBFC7B893927EC69B6B859B040ECF2",
+        "Length": 12975,
+        "Path": "Classes/Adapters/ResultContracts/Mapped/MappedQueueAdapter.json"
+      },
+      {
+        "Sha256": "13D7C997EECC244EF9616DEBDAF473B816A06E60FB02B6989E276D3C2FB0DE45",
+        "Length": 10316,
+        "Path": "Classes/Adapters/ResultContracts/Mapped/MappedSatelliteAdapter.json"
+      },
+      {
+        "Sha256": "6F55A921609D87DABAD08F7806961115C47C3CF6A972D184BCD0718CC5ABD734",
+        "Length": 2696,
+        "Path": "Classes/Adapters/ResultContracts/Mapped/MappedSessionAdapter.json"
+      },
+      {
+        "Sha256": "9B1DF85D5CE6C78A3A035F6062E6EE09150874D3F806CF8EDC42A47B03EABFE6",
+        "Length": 39227,
+        "Path": "Classes/Adapters/ResultContracts/Mapped/MappedStorageAdapter.json"
+      },
+      {
+        "Sha256": "A8C3AE81FA50A99832E57DB5EE6C0EE61C5455EEF15124BC0F9119A4217C6AFF",
+        "Length": 36607,
+        "Path": "Classes/Adapters/ResultContracts/Mapped/MappedTokenAdapter.json"
+      },
+      {
+        "Sha256": "8D03EA0034F37EB1C8E94DDD39A236AFF294D9352FCAAD908ECB2CA84835A569",
+        "Length": 15338,
+        "Path": "Classes/Adapters/ResultContracts/Mapped/MappedUtilityAdapter.json"
+      },
+      {
+        "Sha256": "7489E8F9A4286FF028C8E7B708A95E45E2D71975E1109A0E880145E710D339BB",
+        "Length": 13819,
+        "Path": "Classes/Adapters/Storage/Storage_EmbeddedFileSystem.ps1"
+      },
+      {
+        "Sha256": "6C5F389EFF49CEFAAE88D43C079AF8998679B17678DEEBF3F0846C7CA53A89E7",
+        "Length": 519,
+        "Path": "Classes/Adapters/Telemetry/ConsoleLogger.ps1"
+      },
+      {
+        "Sha256": "692774EB13A16A15510C786F02680E36510FCE6912E2410941A6CA97B3831C1B",
+        "Length": 688,
+        "Path": "Classes/Adapters/Telemetry/SignalTelemeter.ps1"
+      },
+      {
+        "Sha256": "9B7F71DB60002401E28A13AFEDFDAC2B2D4401BE434D5CF44291BFF5EDA9A04D",
+        "Length": 537,
+        "Path": "Classes/Adapters/Telemetry/TelemetryLogger.ps1"
+      },
+      {
+        "Sha256": "BBBCC6EC13937B06BE41823B33761278DD44F086E439157AC9C79F713EEB6ECA",
+        "Length": 2777,
+        "Path": "Classes/Adapters/Token/Token_Conduction.ps1"
+      },
+      {
+        "Sha256": "6E66D1C2E29D59C7DAFCDAC287834065D0D2C030114D766AB5D95BED440BD36A",
+        "Length": 2834,
+        "Path": "Classes/Adapters/Token/Token_Dynamic.ps1"
+      },
+      {
+        "Sha256": "F5091E5B1F68852BE81F790F9601C2215BB3E9E1C27F9F25446A043A4A6B3921",
+        "Length": 2774,
+        "Path": "Classes/Adapters/Token/Token_Environment.ps1"
+      },
+      {
+        "Sha256": "A1C535A71CB7C1A984E2E6A87D52E92132FD98B945FBD0ABF3D1920B7D8F35CD",
+        "Length": 2823,
+        "Path": "Classes/Adapters/Token/Token_Formatter.ps1"
+      },
+      {
+        "Sha256": "58CDE79A0B4E79FBC30990DC15B77EDD7172F158032D7EDAC13ED5F54442CC6E",
+        "Length": 2821,
+        "Path": "Classes/Adapters/Token/Token_Generator.ps1"
+      },
+      {
+        "Sha256": "D92997629CCB96A8D3953431E1A4E9CD0C65C03A13361114B1B2E1BDD62257C8",
+        "Length": 2836,
+        "Path": "Classes/Adapters/Token/Token_Memory.ps1"
+      },
+      {
+        "Sha256": "F089CEC02968045816505C501097C692201F31588A686E1D5FD9045570299B0C",
+        "Length": 2750,
+        "Path": "Classes/Adapters/Token/Token_Navigator.ps1"
+      },
+      {
+        "Sha256": "ED69B2C414A1ECD9635223BF8761CDCADD906C4052A0412E114253CF8B8706B4",
+        "Length": 3375,
+        "Path": "Classes/Adapters/Token/Token_Storage.ps1"
+      },
+      {
+        "Sha256": "617486580160A3BA4C553C7419FD5B5E4C50A871164AA4413942E1736A68BBB9",
+        "Length": 2762,
+        "Path": "Classes/Adapters/Token/Token_System.ps1"
+      },
+      {
+        "Sha256": "7ABE886603D95CA2443FAE80C43DD8A9E629F3A66E10BABFCD7320DED9BA7B08",
+        "Length": 14035,
+        "Path": "Classes/Conduction/Conductor.ps1"
+      },
+      {
+        "Sha256": "CEC401F985415EB3FCD400BE17AD4C8E5382205525DD20C3E70BB1810F1950C2",
+        "Length": 1500,
+        "Path": "Classes/Conduction/Conduit.ps1"
+      },
+      {
+        "Sha256": "F32DF0E1370FAD23292D60E42762BC27C396408B0F5CED710E0D9CA919C8CEE3",
+        "Length": 855,
+        "Path": "New-ModuleManifest.ps1"
+      },
+      {
+        "Sha256": "E889AC20EF20E873752672BA749782709D8C4EA9458565870E113AD1955E6508",
+        "Length": 2991,
+        "Path": "SignalCoreCombinedIgnore.psm1"
+      },
+      {
+        "Sha256": "D908B6F73445E85EFAE114720378043FC71F59A64094757E27C29A335CCD8CE6",
+        "Length": 4628,
+        "Path": "SovereignTrust.Foundation.psd1"
+      },
+      {
+        "Sha256": "3904969E48055777742343E788C908E81CF9FF797FE0E61DB9736536F2EFD883",
+        "Length": 20198,
+        "Path": "SovereignTrust.Foundation.psm1"
+      },
+      {
+        "Sha256": "CDF5411CA8005F6076BBB7EF645D00C426C66A4DDF961593236A1AA167CB0BCF",
+        "Length": 3374,
+        "Path": "Utilities/Adapters/Condenser/Conduction/Invoke-ConductionCondenser.ps1"
+      },
+      {
+        "Sha256": "ADFE15AC862AF240885CF8FD42AFC1DD47E1AE9580603838B0183E26E50C114D",
+        "Length": 7470,
+        "Path": "Utilities/Adapters/Condenser/Conduction/Invoke-GraphConductionCondenser.ps1"
+      },
+      {
+        "Sha256": "5399C4E382DF6317687DBDCC260AF9911A50DD1DFD51A907AEC84CE5B288D71C",
+        "Length": 8721,
+        "Path": "Utilities/Adapters/Condenser/Conduit/Invoke-ConduitPool.ps1"
+      },
+      {
+        "Sha256": "7865F9ED2460A92C9CE783F42AEAC6602F715C48EAB00EA20C02C85E8858F607",
+        "Length": 11248,
+        "Path": "Utilities/Adapters/Condenser/Conduit/Invoke-ProcessConduitCondenser.ps1"
+      },
+      {
+        "Sha256": "9D8D85FB7D416BD571C56B5A50B84C85E07505DAEA039764AFBBF4D3F5A47707",
+        "Length": 8219,
+        "Path": "Utilities/Adapters/Condenser/Fab/Invoke-GraphFabCondenser.ps1"
+      },
+      {
+        "Sha256": "380F477E4765DA8D6EBA226506C705334AEB5508D8B2E483A3FB22F3C5865764",
+        "Length": 2604,
+        "Path": "Utilities/Adapters/Condenser/Fab/Resolve-ModuleFromAdapter.ps1"
+      },
+      {
+        "Sha256": "E1C903B2D01DBC05EBB2CDF833C3DA7B97A248D989058BEDD1D5CB13CB4EED55",
+        "Length": 1140,
+        "Path": "Utilities/Adapters/Condenser/Format/Invoke-FormatJson.ps1"
+      },
+      {
+        "Sha256": "8F31604BD0A5B9590BF8114EBF76F061ECD1612F9EBABE6B1282BC36D8EA3371",
+        "Length": 1703,
+        "Path": "Utilities/Adapters/Condenser/Format/Invoke-FormatXml.ps1"
+      },
+      {
+        "Sha256": "05BD3255BECFEBBBB54F972097441C1E1204C6E84AC8517404EC4130A8391A55",
+        "Length": 5553,
+        "Path": "Utilities/Adapters/Condenser/Global/Invoke-GlobalCondenser.ps1"
+      },
+      {
+        "Sha256": "4B5A6CE6EFB8840D986BA2B186ACF8EC761524404BF2F4B0169755588AE4A0DD",
+        "Length": 12647,
+        "Path": "Utilities/Adapters/Condenser/Global/Resolve-TokenForProperty.ps1"
+      },
+      {
+        "Sha256": "2D42B42CA6844900317E252E576881531F8C40DFBDC57948EA47EEEED3BBB27B",
+        "Length": 10584,
+        "Path": "Utilities/Adapters/Condenser/Graph/Invoke-GraphCondenser.ps1"
+      },
+      {
+        "Sha256": "E84A1FE04BB8636FFE6B7E30354C74BEDE2F43C3948643A7F67B8C623D776777",
+        "Length": 3855,
+        "Path": "Utilities/Adapters/Condenser/Grid/Invoke-GridCondenser.ps1"
+      },
+      {
+        "Sha256": "E80ECEFC744A181E7AF8B9F7A1B4EDDF91D989D3F1D0D6C63CAE5177E1D0AD77",
+        "Length": 966,
+        "Path": "Utilities/Adapters/Condenser/Hydration/Convert-VirtualPathToWirePath.ps1"
+      },
+      {
+        "Sha256": "EE5E1BB763A0CEB29ED94D0BB84C11A32E62716E559B877C0E02986CC47E49CC",
+        "Length": 3591,
+        "Path": "Utilities/Adapters/Condenser/Hydration/Invoke-ApplyHydrationCondenser.ps1"
+      },
+      {
+        "Sha256": "3E574486A10EFBEA6EBF0F00831985B244D0B8E4F0F6C5E5D8B614AD08CC4332",
+        "Length": 3148,
+        "Path": "Utilities/Adapters/Condenser/Hydration/Invoke-FormulaHydrationCondenser.ps1"
+      },
+      {
+        "Sha256": "53C5BEB4911BE34E9FEDCF0609B8159A453BC82C3A3CEE5C1579DF7B57BF5D8F",
+        "Length": 4986,
+        "Path": "Utilities/Adapters/Condenser/Hydration/Invoke-GraphHydrationCondenser.ps1"
+      },
+      {
+        "Sha256": "E1EF756A7EC636D37A35400D9D2D21AFF4A1D2826B51BF3DBD905F02DC9CB874",
+        "Length": 1448,
+        "Path": "Utilities/Adapters/Condenser/Hydration/Obsolete/Read-HydrationFile.ps1"
+      },
+      {
+        "Sha256": "01CE37E07CF205D8F2D734AA6A7A0A02BE03AE4F23C229081FF0061C28B590F8",
+        "Length": 1310,
+        "Path": "Utilities/Adapters/Condenser/Hydration/Resolve-GraphHydrationQueue.ps1"
+      },
+      {
+        "Sha256": "F03BBCAC62C074BB220AF1AD1F2540E313A1911957F81F64B35EF309DE0C4420",
+        "Length": 1453,
+        "Path": "Utilities/Adapters/Condenser/Hydration/Resolve-HydrationSourcePath.ps1"
+      },
+      {
+        "Sha256": "CFECB1B7BAF633C6F257F0CDB6F8A24AC3437574617435493838588208290267",
+        "Length": 1728,
+        "Path": "Utilities/Adapters/Condenser/Invoke-GridCondenserObsolete.ps1"
+      },
+      {
+        "Sha256": "3FA2C1C3442790582B52FCF561EA3ECC5C909CA4640202065B46277A01C836B9",
+        "Length": 3221,
+        "Path": "Utilities/Adapters/Condenser/Map/Invoke-DirectMapCondenser.ps1"
+      },
+      {
+        "Sha256": "32DA5DCEB8147A3992D1F1FF3EAA300B571C855976D2D76954691E8BD6C62860",
+        "Length": 1752,
+        "Path": "Utilities/Adapters/Condenser/Map/Invoke-MapCondenser.ps1"
+      },
+      {
+        "Sha256": "9499D82C39C57997359FD89B6E463B4C4AAD99541447AE090C2F868E52AF34BD",
+        "Length": 1534,
+        "Path": "Utilities/Adapters/Condenser/Map/Invoke-TemplateMapCondenser.ps1"
+      },
+      {
+        "Sha256": "C8814EA0D4660527F821CBA03EC206D24008C82140326675A42D77FBA8C94161",
+        "Length": 1854,
+        "Path": "Utilities/Adapters/Condenser/Map/MapCondenser.Shared.psm1"
+      },
+      {
+        "Sha256": "B101F1F2D3969B8020F60F85666DB29C36A85660C8C85EC1E7A703AD57D18B27",
+        "Length": 3300,
+        "Path": "Utilities/Adapters/Condenser/Memory/Invoke-HotPathResolution.ps1"
+      },
+      {
+        "Sha256": "2231473020698AB59AD451857A329B03CCD63DF0FEDDC819EBC1502927BA12FF",
+        "Length": 2655,
+        "Path": "Utilities/Adapters/Condenser/Memory/Invoke-MemoryCondenser.ps1"
+      },
+      {
+        "Sha256": "05BE81B246EDF8DC907FBF69089AEB13D9085EB3F621DC9B11840EF6E080AE92",
+        "Length": 1607,
+        "Path": "Utilities/Adapters/Condenser/Memory/Invoke-PathHydration.ps1"
+      },
+      {
+        "Sha256": "D6A8A2A6D9458CFE00F0A707A28227247739AFBE5BECA00F858054943CFC33AD",
+        "Length": 10639,
+        "Path": "Utilities/Adapters/Condenser/Merge/Merge-CondenserCore.ps1"
+      },
+      {
+        "Sha256": "69A4EF1342F799CFF4069B02502DAD1E10676BDFC2200F045D0BF8D230142A14",
+        "Length": 4798,
+        "Path": "Utilities/Adapters/Condenser/Plan/Complete-PlanIterationTasks.ps1"
+      },
+      {
+        "Sha256": "20264A8FDCBB970E72262953C7BE30516588225BA4D62BCB3CE8A01EC567F270",
+        "Length": 564,
+        "Path": "Utilities/Adapters/Condenser/Plan/Complete-PlanPhaseTask.ps1"
+      },
+      {
+        "Sha256": "7810CECB894F5E6EC10378401D0E7EA94BD9954492C657009D946760B0DE6175",
+        "Length": 17041,
+        "Path": "Utilities/Adapters/Condenser/Plan/Invoke-PlanFailureHandler.ps1"
+      },
+      {
+        "Sha256": "969736209C27CE250309F8ED55F639378E5F6001AE038E014C2842284A050A75",
+        "Length": 7834,
+        "Path": "Utilities/Adapters/Condenser/Plan/Invoke-PlanIteration.ps1"
+      },
+      {
+        "Sha256": "D446A2345C796C51BDB68BDAC552AD175D0CE8323535A79EC2B6203F2CD44C79",
+        "Length": 301,
+        "Path": "Utilities/Adapters/Condenser/Plan/Invoke-PlanIterationWorker.ps1"
+      },
+      {
+        "Sha256": "EF3CCA6EB9A6FAFC8D7934C3AD561667BE889F9D42C1AC2E8D6D3A4A2775E4BC",
+        "Length": 2492,
+        "Path": "Utilities/Adapters/Condenser/Plan/Invoke-PlanPhase.ps1"
+      },
+      {
+        "Sha256": "80807AB3082B0D8C4EDE7DE09CECF9738694882D838139D771B6282F54A62706",
+        "Length": 296,
+        "Path": "Utilities/Adapters/Condenser/Plan/Invoke-PlanPhaseWorker.ps1"
+      },
+      {
+        "Sha256": "03A6BDA20F484CF74CC44BF37352759F2F298FDE0E75B621DAB0E2375DF347B9",
+        "Length": 11101,
+        "Path": "Utilities/Adapters/Condenser/Plan/Invoke-STNativeSerialLifecycle.ps1"
+      },
+      {
+        "Sha256": "F3BF1F259086BD6BA4506CA29D095927A4739776A79A22FAEBDCD478AE340BB7",
+        "Length": 1865,
+        "Path": "Utilities/Adapters/Condenser/Plan/Resolve-ClonePlan.ps1"
+      },
+      {
+        "Sha256": "01F6768575A6C70CEA7BECC2893DA2DDEEACD9FFE5FA4CB74FA75D1FBEA9683E",
+        "Length": 5713,
+        "Path": "Utilities/Adapters/Condenser/Plan/Resolve-PlanIterationOutcome.ps1"
+      },
+      {
+        "Sha256": "EF8E19E783FAAC77F276C92842C4D4D44E4F4A5192AE6A108066E2AD3F9C5BE9",
+        "Length": 6698,
+        "Path": "Utilities/Adapters/Condenser/Process/Invoke-ProcessCondenserCore.ps1"
+      },
+      {
+        "Sha256": "9D11D62F72B42F7CA0D3AEC40565B4C9C3DAB75937CB3AD324ED2DA056184248",
+        "Length": 15303,
+        "Path": "Utilities/Adapters/Condenser/Rest/Invoke-RestCondenserCore.ps1"
+      },
+      {
+        "Sha256": "5133BC5847163A03AE477562143DA0B1578693C512BFE0979E5EE927B9C2EF17",
+        "Length": 1029,
+        "Path": "Utilities/Adapters/Condenser/Rest/Resolve-BearerToken.ps1"
+      },
+      {
+        "Sha256": "EF6BE5E18E9CA9EBEBAC8E5400623EC6DDC1ED487CC392746F446BECBF70781E",
+        "Length": 3864,
+        "Path": "Utilities/Adapters/Condenser/Token/Invoke-HydrateTokenCondenser.ps1"
+      },
+      {
+        "Sha256": "2233D1E11218A89E69B57E8B4E0C6D31FC2F7F7755D2A79A7654BF1970EE1282",
+        "Length": 18108,
+        "Path": "Utilities/Adapters/Condenser/Token/Invoke-JsonTokenCondenser.ps1"
+      },
+      {
+        "Sha256": "04C0908FF78335890CEC58BADBCE102ECA813933B1723CE93FFF1EDD57020C84",
+        "Length": 1932,
+        "Path": "Utilities/Adapters/Condenser/Transform/Invoke-TransformCondenserCore.ps1"
+      },
+      {
+        "Sha256": "9062039E5DD6BF5FBECAF5CA7268EC681185F292931C54F9029C331BB5097D79",
+        "Length": 6772,
+        "Path": "Utilities/Adapters/Condenser/Transform/Invoke-TransformInject.ps1"
+      },
+      {
+        "Sha256": "C02C3A092E0AEE2F8DEB869811B1B0AC6EBB410B94E3C7F8ABE54B52188FED9D",
+        "Length": 10818,
+        "Path": "Utilities/Adapters/Condenser/Transform/Invoke-TransformSelect.ps1"
+      },
+      {
+        "Sha256": "E52D885578BD45966BE5972BFB999A7A31C0B5D99098471F15C34A1CE445A91A",
+        "Length": 2357,
+        "Path": "Utilities/Adapters/Conduction/Invoke-ConductionAdapter.ps1"
+      },
+      {
+        "Sha256": "7B8DF878390881D1DE3CE775B449160BC379574EDC1587634A09198101C61F81",
+        "Length": 4759,
+        "Path": "Utilities/Adapters/Invoke-MappedAdapter.ps1"
+      },
+      {
+        "Sha256": "F343F113FD42E104BC65FD624B90EE0735F35A21B1283D1B9F3ACCBF69ED3969",
+        "Length": 2985,
+        "Path": "Utilities/Adapters/Invoke-MappedAdapterCore.ps1"
+      },
+      {
+        "Sha256": "BBE69B9922B9E975775262DC8ADAB049296B886E3E4223E30F3C4D79B380797E",
+        "Length": 4992,
+        "Path": "Utilities/Adapters/Network/Invoke-NetworkAdapter.ps1"
+      },
+      {
+        "Sha256": "85448AA9CDD90BC16123D3470C4F2E574CE58F075CE95B6D494F9F04AA28AAF4",
+        "Length": 956,
+        "Path": "Utilities/Adapters/New-AdapterRegistration.ps1"
+      },
+      {
+        "Sha256": "29B15C5ADCBFCB97EC47273B87777591A1D84B84030AFBC0BD6E7346297E1700",
+        "Length": 3387,
+        "Path": "Utilities/Adapters/New-MappedCondenserAdapterFromGraph.ps1"
+      },
+      {
+        "Sha256": "C54E798B5A283CE0ECE20BD251D64C361A9DC94A7C50D80FED9AC833EB67CC02",
+        "Length": 8325,
+        "Path": "Utilities/Adapters/Register-AdapterToMappedSlot.ps1"
+      },
+      {
+        "Sha256": "A345B138B2002F11D5871CDBB0FA15E989F328261C7A8BE0DEC9A755E8EBF240",
+        "Length": 2329,
+        "Path": "Utilities/Adapters/Register-MappedAdapter.ps1"
+      },
+      {
+        "Sha256": "3442863109E7140FA0175E349D7205562A20BFD5752BD1AC447C9A65D413753F",
+        "Length": 1122,
+        "Path": "Utilities/Adapters/Register-ModuleLoaded.ps1"
+      },
+      {
+        "Sha256": "896BD7E88A70848EADC7D72412734C7968F6DA6DC0DB5551ED62D0CCDCA01A50",
+        "Length": 13333,
+        "Path": "Utilities/Adapters/Resolve-AdaptersFromJacket.ps1"
+      },
+      {
+        "Sha256": "E0F62AD9ADBC7FBB81EE0DDCAB88F351457E6CA63D6986B7099CD1B69D77FFC4",
+        "Length": 4374,
+        "Path": "Utilities/Adapters/Resolve-ConductorAdapters.ps1"
+      },
+      {
+        "Sha256": "FC8078D1E19B35FAB32E57DD321B3D2FBD093FD6070C51050F99D7FFD64569F3",
+        "Length": 2914,
+        "Path": "Utilities/Adapters/Resolve-DependencyModuleFromGraph.ps1"
+      },
+      {
+        "Sha256": "B1EB6D418CDC82FC9D83628AD47F5AA8A6E774A3CDAB4E22FBD500E0328A8621",
+        "Length": 1144,
+        "Path": "Utilities/Adapters/Resolve-MappedAdapter.ps1"
+      },
+      {
+        "Sha256": "AF211B07EF5035710D283B6E8D57806329A72934CFBD6C6B05F582E105A578CB",
+        "Length": 3199,
+        "Path": "Utilities/Adapters/Resolve-RegisteredAdapter.ps1"
+      },
+      {
+        "Sha256": "8466618290AE2D998E9A0ED0EB1939A36735BCA0BE407F9FF4B1DF39CD29BC19",
+        "Length": 7949,
+        "Path": "Utilities/Adapters/Resolve-RemainingResourceRoutesJacket.ps1"
+      },
+      {
+        "Sha256": "0D1800A92F37621BCD6A5E4A92180F957B299A3FE928223C293640A5467D8891",
+        "Length": 1588,
+        "Path": "Utilities/Adapters/Storage/Invoke-EmbeddedFileSystem_DeleteObject.ps1"
+      },
+      {
+        "Sha256": "BB1CDDBE9C9A549F78059FDDC2B69B051F9D567A316D6A00F483A9C436ACB3CB",
+        "Length": 1397,
+        "Path": "Utilities/Adapters/Storage/Invoke-EmbeddedFileSystem_ExistsObject.ps1"
+      },
+      {
+        "Sha256": "4A9D58B0B144EF619813BCA0EF2FC9FD13ACE062A5BF9EBABE6C853F380C0DD8",
+        "Length": 4969,
+        "Path": "Utilities/Adapters/Storage/Invoke-EmbeddedFileSystem_ReadObject.ps1"
+      },
+      {
+        "Sha256": "6FEC4AB733D11C9B83C879957824805856881439EFD15B7B338C5E0863C72DE2",
+        "Length": 3515,
+        "Path": "Utilities/Adapters/Storage/Invoke-EmbeddedFileSystem_WriteObject.ps1"
+      },
+      {
+        "Sha256": "1B15087E516E1C0075AB1979472502C3FE5A60680B7676E2A5C9CFAF31ADE764",
+        "Length": 2686,
+        "Path": "Utilities/Adapters/Storage/Invoke-MappedStorageAdapter.ps1"
+      },
+      {
+        "Sha256": "3F4019B23DDACC584EAA18D6C8EDF21F4203890C6F95FC84A5C87F636F576F58",
+        "Length": 2436,
+        "Path": "Utilities/Adapters/Storage/Resolve-ModulePathFromAdapter.ps1"
+      },
+      {
+        "Sha256": "C9E10B02AB294550035B056EA3027CE1692ADF588CDEEDDB7477D61447A47F7E",
+        "Length": 1857,
+        "Path": "Utilities/Adapters/Storage/Resolve-PathWithExtensionFromPath.ps1"
+      },
+      {
+        "Sha256": "70C007EE5ACC8E7B3EE075AA50DD0C75A8A58DBBACB657074791AEE329C5096F",
+        "Length": 8750,
+        "Path": "Utilities/Adapters/Storage/Resolve-StorageResourceRoutesJacket.ps1"
+      },
+      {
+        "Sha256": "3E9DAE60292D10F79BB66F0CD9BB328BD2D7FA5CB1434537A82AFA50CFE60F2A",
+        "Length": 871,
+        "Path": "Utilities/Adapters/Test-ModuleLoaded.ps1"
+      },
+      {
+        "Sha256": "72276A5E6B75B8F80BE5D9686BCD884A9DEFA81C56A4F316DF80A1E88ACF160E",
+        "Length": 618,
+        "Path": "Utilities/Adapters/Token/Dynamic/Resolve-TokenDynamic.ps1"
+      },
+      {
+        "Sha256": "904166CA35A932E64B45C658A7290D21DA95C85D995D55FD5F68AB87D8D00368",
+        "Length": 4946,
+        "Path": "Utilities/Adapters/Token/Invoke-MappedTokenAdapter.ps1"
+      },
+      {
+        "Sha256": "7CA6AA36CE5B8465039C5D5F2477028FF1CF7007DEB27A140E8BF173C59733F7",
+        "Length": 2220,
+        "Path": "Utilities/Adapters/Token/Invoke-TokenConduction.ps1"
+      },
+      {
+        "Sha256": "5F6BA68D6B21FBD7B05CAFABE791B91F2F9BD2CC5A1D07590BFC8D562F9AF1D2",
+        "Length": 1873,
+        "Path": "Utilities/Adapters/Token/Invoke-TokenDynamic.ps1"
+      },
+      {
+        "Sha256": "C1F788D3AF1FB2621A62E8FF68DF3563839E8FA6F5329DB889EBBCE77CC53AE8",
+        "Length": 2365,
+        "Path": "Utilities/Adapters/Token/Invoke-TokenEnvironment.ps1"
+      },
+      {
+        "Sha256": "F243048B443CF00A54CB014EFC61B59B4668501E5DA6D8C9271FEB4B55932CDB",
+        "Length": 1916,
+        "Path": "Utilities/Adapters/Token/Invoke-TokenFormatter.ps1"
+      },
+      {
+        "Sha256": "35E1A3B9B511539B18F0428270B0060CD27AB9FAD9CDD91F14C450DA682E4D68",
+        "Length": 1632,
+        "Path": "Utilities/Adapters/Token/Invoke-TokenFormatterFilePath.ps1"
+      },
+      {
+        "Sha256": "D5303C0FE0BFAA4581128C284160FEC8FFEDC54CCDBC8E20AD998E8BAEE9C05A",
+        "Length": 711,
+        "Path": "Utilities/Adapters/Token/Invoke-TokenFormatterJson.ps1"
+      },
+      {
+        "Sha256": "8742010269951EC7761B300527882A1682C8D00EFA29880380178766C949C53C",
+        "Length": 721,
+        "Path": "Utilities/Adapters/Token/Invoke-TokenFormatterString.ps1"
+      },
+      {
+        "Sha256": "835731E89BCD149773E995D374EB271896D78CC1C4050DE68258AB8D8309530A",
+        "Length": 689,
+        "Path": "Utilities/Adapters/Token/Invoke-TokenFormatterVirtualFolder.ps1"
+      },
+      {
+        "Sha256": "9669BC4B1ECD5D2B6EF9B7D75DCFF3C452A2CBE6165BD22708D8B4E956F7BE5E",
+        "Length": 2224,
+        "Path": "Utilities/Adapters/Token/Invoke-TokenGenerator.ps1"
+      },
+      {
+        "Sha256": "B5981E3797BE2E0F2F38AA1ABDE003AE70D8F7D1CA97567C9EFBE1B2F84AF69F",
+        "Length": 2328,
+        "Path": "Utilities/Adapters/Token/Invoke-TokenJsonNavigator.ps1"
+      },
+      {
+        "Sha256": "3F01024E7512E1B9DDDF6D9CD0B4727BB00F835C45FF73A902FE6EDC3F071562",
+        "Length": 6156,
+        "Path": "Utilities/Adapters/Token/Invoke-TokenMemory.ps1"
+      },
+      {
+        "Sha256": "FB35B440E4C73BB597A041556DD06667C8E8AF7DEC9A112C5818AB74CBBC9BE1",
+        "Length": 2225,
+        "Path": "Utilities/Adapters/Token/Invoke-TokenNavigator.ps1"
+      },
+      {
+        "Sha256": "C4FECB9A61184F34FD547269718B0BA8ECD312A86D427B8A91C2CBCD4DC46055",
+        "Length": 2601,
+        "Path": "Utilities/Adapters/Token/Invoke-TokenStorage.ps1"
+      },
+      {
+        "Sha256": "3A4C0537399B292AD62FABB0C1B792A26F2697E3049D9A2D3C288AB972B00B83",
+        "Length": 2350,
+        "Path": "Utilities/Adapters/Token/Invoke-TokenSystem.ps1"
+      },
+      {
+        "Sha256": "FB35B440E4C73BB597A041556DD06667C8E8AF7DEC9A112C5818AB74CBBC9BE1",
+        "Length": 2225,
+        "Path": "Utilities/Adapters/Token/Invoke-TokenXmlNavigator.ps1"
+      },
+      {
+        "Sha256": "5C3A684163B5C5863EBB964AC99FA007AEEB372BA15C6CEF3434727C844B5464",
+        "Length": 764,
+        "Path": "Utilities/Conduction/Complete-Conduction.ps1"
+      },
+      {
+        "Sha256": "4B98D9E37EBFC08B840A05E438A34F45E1A8518B9AF95FC805CF38C9E13FEDDD",
+        "Length": 4589,
+        "Path": "Utilities/Conduction/ConductionCoreFunctions.ps1"
+      },
+      {
+        "Sha256": "E9CB813FF5A4B4BA7C104901EF20AF2B59F3888D591EC3BD413BC19A90B97B01",
+        "Length": 2395,
+        "Path": "Utilities/Conduction/ConductionPhaseFunctions.ps1"
+      },
+      {
+        "Sha256": "6A773E63C88D4467103CF0FD40A2C18A8158A83D5C4C6C3290927B53CA515508",
+        "Length": 4582,
+        "Path": "Utilities/Conduction/Convert-AgentAdaptersToConductor.ps1"
+      },
+      {
+        "Sha256": "5D1FA5B7B402AFCFC576ECB1C7D3A3D75E7128214679CFA6583FB67666C24207",
+        "Length": 1478,
+        "Path": "Utilities/Conduction/Get-AgentForConductor.ps1"
+      },
+      {
+        "Sha256": "E9F00036FB150D551512CD1DC7B9591C5EBC037AB11034507478DDAAD98F7657",
+        "Length": 6770,
+        "Path": "Utilities/Conduction/Initialize-STEnvironment.ps1"
+      },
+      {
+        "Sha256": "8D93840BA359A98AA2E207C9B907C0D48D4D9C34B6267EFD1391C6755BF441EF",
+        "Length": 655,
+        "Path": "Utilities/Conduction/Invoke-Conduction.ps1"
+      },
+      {
+        "Sha256": "156B7B004434870AC97E28DBD2759C2AC63AF088E724EBC5C46B175FFEAEC91C",
+        "Length": 3232,
+        "Path": "Utilities/Conduction/Resolve-Conductor.ps1"
+      },
+      {
+        "Sha256": "4C3FE8BD976F729CE4C37157D0FBFDF695C446CEC787015B051C51BF9B4AE6F2",
+        "Length": 7147,
+        "Path": "Utilities/Conduction/Resolve-Conduit.ps1"
+      },
+      {
+        "Sha256": "464453DB766FB5FC50214DFD35B90E2F8E695CAC4930991689EB7DE2BB06FECA",
+        "Length": 973,
+        "Path": "Utilities/Conduction/Resolve-RelativePathFromWirePath-na.ps1"
+      },
+      {
+        "Sha256": "79FD46CB4E545A89C461F7406AA59F5CE5ABBE09FEB65D521E4E54E8890F87EC",
+        "Length": 2038,
+        "Path": "Utilities/Conduction/Start-BondingConduction.ps1"
+      },
+      {
+        "Sha256": "FE9FA11DC062EC2E502A75AA6C703D80BFB4E4F349A3BBA0C160F067E3B78F60",
+        "Length": 1195,
+        "Path": "Utilities/Conduction/Start-Conduction.ps1"
+      },
+      {
+        "Sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855",
+        "Length": 0,
+        "Path": "Utilities/Conduction/Start-SovereignTrust.ps1"
+      },
+      {
+        "Sha256": "8C7DAB57BB4CF16EABD8C6A9DA931EFF71984E9BB5BE8C8F4F3ACAC1428F0C03",
+        "Length": 1213,
+        "Path": "Utilities/Graph/Convert-GraphToJson.ps1"
+      },
+      {
+        "Sha256": "F0B0108A777325B16B580BD010DD07421D9FA10D0466028F2E09B6299FB42A4C",
+        "Length": 1414,
+        "Path": "Utilities/Graph/Convert-JsonToGraph.ps1"
+      },
+      {
+        "Sha256": "61CD15DE1BD22AD9C6F4A4D30A8925376517F52F7CE0C307BFBEB991CF355922",
+        "Length": 244,
+        "Path": "Utilities/Graph/Export-STSignalGraphSnapshot.ps1"
+      },
+      {
+        "Sha256": "1EAE4ED5B8DAF4065D2F1378277AFA10EDDF0F20AD6E9964BD7861EF0297B501",
+        "Length": 320,
+        "Path": "Utilities/Graph/Import-STSignalGraphSnapshot.ps1"
+      },
+      {
+        "Sha256": "24DB84444D38A8E90BF5BE00712D5D89C4AABFEBFDDCF3B0428169E92ACC1D72",
+        "Length": 4601,
+        "Path": "Utilities/Graph/Resolve-ModulePathSignal.ps1"
+      },
+      {
+        "Sha256": "FE64D9B2188AF5098D0B202D5095844D1CB337617EEE797CAD9B27D7F81B6D23",
+        "Length": 2278,
+        "Path": "Utilities/Graph/Resolve-PathGraph.ps1"
+      },
+      {
+        "Sha256": "DFE62F2165982AA71373045CDF3C555E0DFABFAB562E7358F0AD3DC68F4891DC",
+        "Length": 3975,
+        "Path": "Utilities/Graph/Resolve-PathGraphCondenserAdapter.ps1"
+      },
+      {
+        "Sha256": "55F42AE40DF5BB3AE5C9552D596483AF98542F1B04A6C16943C07F7542B51EA4",
+        "Length": 2702,
+        "Path": "Utilities/Graph/Resolve-PathGraphForConduction.ps1"
+      },
+      {
+        "Sha256": "83ED629DA34DD5B9868F5E0E8B3A5834B84A7D5DB3B37E26353604E00487A22B",
+        "Length": 2096,
+        "Path": "Utilities/Graph/Resolve-PathGraphForPublisher.ps1"
+      },
+      {
+        "Sha256": "689FFC8A21A4E3496B8D0B7DBF72209A5807F4DD4EC0A0BD89DF8FDF7432D0B2",
+        "Length": 2937,
+        "Path": "Utilities/Graph/Resolve-PathGraphTokenAdapter.ps1"
+      },
+      {
+        "Sha256": "1269CD0D5C21BCC0B7BFE675F3E8FE7F0AF1CCF8BE4EA428900C6BFF64D701E0",
+        "Length": 16835,
+        "Path": "Utilities/Invoke-ST.ps1"
+      },
+      {
+        "Sha256": "CA81030CC7D5543EF078FBAEED69F6B5913E067DCFDB2107A60DB5E85F400F7A",
+        "Length": 916,
+        "Path": "Utilities/IO/LocalFileSystem/Read-JsonFileAsSignal.ps1"
+      },
+      {
+        "Sha256": "692FBE9AFEE7C97A751007168DF3C8FF4A22B8D4508CE7B16F4F8BB8F5FD70F9",
+        "Length": 1004,
+        "Path": "Utilities/IO/LocalFileSystem/Wait-ForFileUnlock.ps1"
+      },
+      {
+        "Sha256": "B940512F59B5AD80ABD1017249F4D976C5A9AA840B3BF7C6E1AA3A7F03AF315B",
+        "Length": 636,
+        "Path": "Utilities/Json/Convert-JsonToHashtable.ps1"
+      },
+      {
+        "Sha256": "0E877DB464E213D6A2D15B7E205B5F0F97BE5D722E46355C34EBB7B5D0C78995",
+        "Length": 459,
+        "Path": "Utilities/Json/Get-DictionaryValue.ps1"
+      },
+      {
+        "Sha256": "DE65127F9675D501CC19CB88BC258572E8058B9CA48873815762D4AD0DF4E7DB",
+        "Length": 1625,
+        "Path": "Utilities/Json/Get-JsonObjectFromFile.ps1"
+      },
+      {
+        "Sha256": "428C96CFE61F348CBC97D935343E11C22C9BBA6AE3DC34A493A1DC4005977256",
+        "Length": 1280,
+        "Path": "Utilities/Json/Get-VirtualValueFromJson.ps1"
+      },
+      {
+        "Sha256": "6C212B5EFFC2127705C368F2D778A2068289CCF4FB5E4A1E28AAE641A294D12C",
+        "Length": 1014,
+        "Path": "Utilities/Json/Invoke-CloneItem.ps1"
+      },
+      {
+        "Sha256": "4F89EC15EDB8B53003F7F6FA9EA272E7C957A12E9FA0FC2D523AB7BF20F40819",
+        "Length": 1367,
+        "Path": "Utilities/Json/Resolve-FilteredArrayItem.ps1"
+      },
+      {
+        "Sha256": "C53937A2F249730E3F7F70A9DF20FADD919AB849252BE27B248771590CD6C303",
+        "Length": 3500,
+        "Path": "Utilities/Json/Resolve-PathFromDictionaryNoSignal.ps1"
+      },
+      {
+        "Sha256": "3CD1E9CD2C589EFE0DC6FF13943638C2CBAA31A00D2BB3AE297F4169143DE0AF",
+        "Length": 1296,
+        "Path": "Utilities/Json/Resolve-RegexPlaceholders.ps1"
+      },
+      {
+        "Sha256": "AE3B300A05DB6514F24D203A659968FF5C534EBED5F903121803EBB70658493F",
+        "Length": 843,
+        "Path": "Utilities/Json/Set-DictionaryValue.ps1"
+      },
+      {
+        "Sha256": "EE8DCB60FB1E8FC501A93BC0358DFBEB0369CB35465F434175FA9264604F056E",
+        "Length": 1205,
+        "Path": "Utilities/Json/Test-Paths.ps1"
+      },
+      {
+        "Sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855",
+        "Length": 0,
+        "Path": "Utilities/New-Conductor.ps1"
+      },
+      {
+        "Sha256": "FA230130BF931E21843280DB257D42A0A5C2CF8A079DDBC1BDB7BEB363D01099",
+        "Length": 1189,
+        "Path": "Utilities/Resolve-SourcePathFromPlan.ps1"
+      },
+      {
+        "Sha256": "95135F4AC0321E32BC63DD450E73C4155B8B2D3376A610E92737ED718A777E2C",
+        "Length": 17635,
+        "Path": "Utilities/Threading/Invoke-STNativeWorkerBridge.ps1"
+      },
+      {
+        "Sha256": "DEB00D7AC85D1EC474DFF62DC052DF73F2FB40D62C4228A2ED1251607AE5DD32",
+        "Length": 699,
+        "Path": "Utilities/Threading/Invoke-STRunspacePool.ps1"
+      },
+      {
+        "Sha256": "C9CE47D9505931D5767C1B7C882983909EFA93A1FE13D153010BD7C22F6A10E5",
+        "Length": 3804,
+        "Path": "Utilities/Threading/STBackgroundTasks.ps1"
+      },
+      {
+        "Sha256": "FF8D84EF4BA00AD0BAEF83E4D62BF776AFEC0AB0E129E4828460AB406FA3C298",
+        "Length": 2217,
+        "Path": "Utilities/Tooling/Invoke-EvaluateAgainstDoctrine.ps1"
+      },
+      {
+        "Sha256": "55BDDF093EC21095C18CD0C38C35C9E9DD0BF24C86E9226B559957358E2CFFA4",
+        "Length": 2819,
+        "Path": "Utilities/Tooling/Invoke-TestGraph.ps1"
+      },
+      {
+        "Sha256": "59F6A11BD0A0836DAAD439A1985CFDC24A048630AA98CB0042C183BE80EFB388",
+        "Length": 6659,
+        "Path": "Utilities/Tooling/Invoke-TraceSignalTree.ps1"
+      },
+      {
+        "Sha256": "A6F3EC95CF80498B8696131A0E327A9E01EFDCFE2865E76CAC6ABAEB5C12BF11",
+        "Length": 2393,
+        "Path": "Utilities/Tooling/Invoke-VisualizeSignalTreeTrace.ps1"
+      },
+      {
+        "Sha256": "99EB9DC9327B16BFA9C3C8E447351D7319AF258448691E19DB576890992D78CB",
+        "Length": 2842,
+        "Path": "Utilities/Tooling/Resolve-DotNetLibraryFromNuget.ps1"
+      },
+      {
+        "Sha256": "E69636BC00EB0A7EF3ECECD038CE07C7C86C79367F708C21D588EA8DD6CDC72D",
+        "Length": 1749,
+        "Path": "Utilities/Tooling/SovereignTrust.Foundation.Diagrams.ps1"
+      },
+      {
+        "Sha256": "AE60D67C92E74D94817D412E01A4530D04519ABC71F238E512645A71A6655233",
+        "Length": 3007,
+        "Path": "Utilities/Tooling/Test-IsClassDefined.ps1"
+      },
+      {
+        "Sha256": "AC4A9144D0174130BE1AD81B4D673DB2D16E6ADDB29EAA5158A3D3FB0BC07CE7",
+        "Length": 3053,
+        "Path": "Wrappers/Adapters/Condenser/Invoke-ConductionCondenser.ps1"
+      },
+      {
+        "Sha256": "FA493F900AA7992600FB6BA614C22E882857701712BDD34E5582CEE31B33BE1A",
+        "Length": 1398,
+        "Path": "Wrappers/Adapters/Condenser/Invoke-FabCondenser.ps1"
+      },
+      {
+        "Sha256": "837612B927DE710D42FA36F0F2661B5020105423DA7F1830F5395FAF9ACA5067",
+        "Length": 1606,
+        "Path": "Wrappers/Adapters/Condenser/Invoke-HydrationCondenser.ps1"
+      },
+      {
+        "Sha256": "1B93B8A53057914EE8B8E56A06108DA2E20CE7A53D810480A66B493EC2CBF232",
+        "Length": 1631,
+        "Path": "Wrappers/Adapters/Condenser/Invoke-PlanCondenser.ps1"
+      },
+      {
+        "Sha256": "CA2005DEA5E33C2D1A9798DC7EF6DDA30A882749A92E6C2F51439E8305898B72",
+        "Length": 1593,
+        "Path": "Wrappers/Adapters/Condenser/Invoke-TokenCondenser.ps1"
+      },
+      {
+        "Sha256": "4284BF8F67D2F854ADB60C2643ECCF7664EEA9B0A27096EE7FF4F17492C4F00C",
+        "Length": 1861,
+        "Path": "Wrappers/Adapters/Condenser/Invoke-TransformCondenser.ps1"
+      },
+      {
+        "Sha256": "0EDA1B75E2ED4AE91BD2A9694588D6D3F5688DB43D062906B46EBA298C9E6359",
+        "Length": 10972,
+        "Path": "Wrappers/Adapters/Invoke-CondenserAdapter.ps1"
+      },
+      {
+        "Sha256": "723B8A9D4C84469646D942139E72F7488FBB3C30821E72F69313C19C7A46EB6B",
+        "Length": 4246,
+        "Path": "Wrappers/Adapters/Invoke-MappedAdapter.ps1"
+      },
+      {
+        "Sha256": "B0E5194BAC5B170CACA6ACF84F49E194191BF09D0FA2C614D58F16BA88AF4856",
+        "Length": 1587,
+        "Path": "Wrappers/Adapters/Storage/Invoke-MappedStorageAdapterWrapper.ps1"
+      }
+    ],
+    "Directories": [
+      "Bootstrap",
+      "Classes",
+      "Classes/Adapters",
+      "Classes/Adapters/Catalog",
+      "Classes/Adapters/Catalog/Condensers",
+      "Classes/Adapters/Catalog/Mapped",
+      "Classes/Adapters/Condenser",
+      "Classes/Adapters/Condenser/Obsolete",
+      "Classes/Adapters/ResultContracts",
+      "Classes/Adapters/ResultContracts/Condensers",
+      "Classes/Adapters/ResultContracts/Mapped",
+      "Classes/Adapters/Storage",
+      "Classes/Adapters/Telemetry",
+      "Classes/Adapters/Token",
+      "Classes/Conduction",
+      "Utilities",
+      "Utilities/Adapters",
+      "Utilities/Adapters/Condenser",
+      "Utilities/Adapters/Condenser/Conduction",
+      "Utilities/Adapters/Condenser/Conduit",
+      "Utilities/Adapters/Condenser/Fab",
+      "Utilities/Adapters/Condenser/Format",
+      "Utilities/Adapters/Condenser/Global",
+      "Utilities/Adapters/Condenser/Graph",
+      "Utilities/Adapters/Condenser/Grid",
+      "Utilities/Adapters/Condenser/Hydration",
+      "Utilities/Adapters/Condenser/Hydration/Obsolete",
+      "Utilities/Adapters/Condenser/Map",
+      "Utilities/Adapters/Condenser/Memory",
+      "Utilities/Adapters/Condenser/Merge",
+      "Utilities/Adapters/Condenser/Plan",
+      "Utilities/Adapters/Condenser/Process",
+      "Utilities/Adapters/Condenser/Rest",
+      "Utilities/Adapters/Condenser/Token",
+      "Utilities/Adapters/Condenser/Transform",
+      "Utilities/Adapters/Conduction",
+      "Utilities/Adapters/Network",
+      "Utilities/Adapters/Storage",
+      "Utilities/Adapters/Token",
+      "Utilities/Adapters/Token/Dynamic",
+      "Utilities/Conduction",
+      "Utilities/Graph",
+      "Utilities/IO",
+      "Utilities/IO/LocalFileSystem",
+      "Utilities/Json",
+      "Utilities/Threading",
+      "Utilities/Tooling",
+      "Wrappers",
+      "Wrappers/Adapters",
+      "Wrappers/Adapters/Condenser",
+      "Wrappers/Adapters/Storage"
+    ],
+    "NativeCore": {
+      "Path": "C:\\GitHub\\SiliconDreamArtists\\SovereignTrust.Adapters\\Artifacts\\Native\\AdapterLayout\\producer02\\SovereignTrust.Foundation.dll",
+      "Length": 287232,
+      "Sha256": "791793DA3F11795E2FE067D6E09C9760B7E359307728F6638F20D43508A73DDD",
+      "Identity": "SovereignTrust.Foundation, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null"
+    }
+  },
+  "SignalGraph": {
+    "Backend": "Native",
+    "Assembly": {
+      "Path": "C:\\GitHub\\SiliconDreamArtists\\SovereignTrust.Adapters\\Artifacts\\Native\\AdapterLayout\\producer02\\SignalGraph.dll",
+      "Length": 69120,
+      "Sha256": "6D65B703A6E1684C20420D23C09EACC29ACC259CADA35AD2457AD482072584A3",
+      "Identity": "SignalGraph, Version=3.0.0.0, Culture=neutral, PublicKeyToken=null"
+    },
+    "Dependencies": [
+      {
+        "Path": "C:\\Program Files\\PowerShell\\7\\Newtonsoft.Json.dll",
+        "Length": 1824576,
+        "Sha256": "CDE85EBD253CE8CE04CB1816C36D69C06DDA21F8494387EEF68016418A3768A5",
+        "Identity": "Newtonsoft.Json, Version=13.0.0.0, Culture=neutral, PublicKeyToken=30ad4fe6b2a6aeed"
+      },
+      {
+        "Path": "C:\\GitHub\\SiliconDreamArtists\\SovereignTrust.Adapters\\Artifacts\\Native\\AdapterLayout\\producer02\\Microsoft.Extensions.Logging.Abstractions.dll",
+        "Length": 67368,
+        "Sha256": "F8422575F5591B25A70F4D32A606C0997FE3B0D0348A814CE6E51547B5446DA6",
+        "Identity": "Microsoft.Extensions.Logging.Abstractions, Version=9.0.0.0, Culture=neutral, PublicKeyToken=adb9793829ddae60"
+      }
+    ]
+  },
+  "AdapterModules": [
+    {
+      "Directories": [
+        "lib"
+      ],
+      "Repository": "SovereignTrust.Adapters",
+      "EntryPoints": [
+        "Storage_AzureKeyVault.psd1"
+      ],
+      "Files": [
+        {
+          "Sha256": "315540C801AEA2371366D0D0BAF2F3D66141C601B80EDB1756F2DEC1B83A82B3",
+          "Length": 548,
+          "Path": "Initialize-StorageNative.ps1"
+        },
+        {
+          "Sha256": "2E54D84209943C19B71BC48514DFBDAA536320C7C809C2965FA41CC17D3A0A7F",
+          "Length": 885,
+          "Path": "New-ModuleManifest.ps1"
+        },
+        {
+          "Sha256": "F704BE1366C0527E5EA26072585E8E8304E32191771C437689C8CB56B8964CC0",
+          "Length": 4715,
+          "Path": "Storage_AzureKeyVault.psd1"
+        },
+        {
+          "Sha256": "36CC52F15076798008DD7349ED3690AE740DD990BCE26F6B621E80EA186406A0",
+          "Length": 2310,
+          "Path": "Storage_AzureKeyVault.psm1"
+        },
+        {
+          "Sha256": "C605B7F9C17A38F7C57A3F9E8057C375939D22BD096BE9C8F9667C4AC2219955",
+          "Length": 36864,
+          "Path": "lib/SovereignTrust.Adapters.Shared.dll"
+        },
+        {
+          "Sha256": "006C7ABACA1FC8A456480F91E322BA2D4E291DAF3E134B5F9E21AF2CCC51DD15",
+          "Length": 14848,
+          "Path": "lib/SovereignTrust.Adapters.Storage.AzureKeyVault.dll"
+        }
+      ],
+      "Kind": "Storage",
+      "Root": "C:\\GitHub\\SiliconDreamArtists\\SovereignTrust.Adapters\\Src\\Storage\\AzureKeyVault\\PowerShell.CSharp",
+      "Provider": "AzureKeyVault"
+    },
+    {
+      "Directories": [
+        "lib"
+      ],
+      "Repository": "SovereignTrust.Adapters",
+      "EntryPoints": [
+        "Storage_AzureStorageAccount.psd1"
+      ],
+      "Files": [
+        {
+          "Sha256": "00DC31A00552F9C16F18D0EF86C6A32D8D960E5024D4D9B28BBAB8B2BD32A526",
+          "Length": 3568,
+          "Path": "Authorize-AzSessionFromSignal.ps1"
+        },
+        {
+          "Sha256": "CB3751AA3E29DE150DA677241CCAF7EAACD3457969343D2526D10C8F868B50E5",
+          "Length": 560,
+          "Path": "Initialize-StorageNative.ps1"
+        },
+        {
+          "Sha256": "C699176F94D570CCAE0025D44068BA3C81BCA31D5DB5E3E8F22CBFCE06336E25",
+          "Length": 3259,
+          "Path": "Invoke-AzureStorageAccount_DeleteObject.ps1"
+        },
+        {
+          "Sha256": "453F724D21130A8BF93CCE0DB0F982C056D75F710BD2CCA887EB10D2F93CA9A0",
+          "Length": 3628,
+          "Path": "Invoke-AzureStorageAccount_ExistsObject.ps1"
+        },
+        {
+          "Sha256": "7FCE07F83B90086A778C8A7DC79A1FFD90EE1134BEC3177A86393B5B67B682CE",
+          "Length": 7769,
+          "Path": "Invoke-AzureStorageAccount_ListObject.ps1"
+        },
+        {
+          "Sha256": "387B24AFBD531BAD3AAAC6AE3BB58A2ED06247B9280C329F0613A75A338722BA",
+          "Length": 7496,
+          "Path": "Invoke-AzureStorageAccount_ReadObject.ps1"
+        },
+        {
+          "Sha256": "60DF1608121FA4B54C027353B6F481B79F406899396753217990A9C958EEEBB6",
+          "Length": 11923,
+          "Path": "Invoke-AzureStorageAccount_WriteObject.ps1"
+        },
+        {
+          "Sha256": "4626DE20570B613667BB5E29DCBC63C581EEB40B42DF98BE8B15D0988A7ECE64",
+          "Length": 1715,
+          "Path": "Invoke-Read.ps1"
+        },
+        {
+          "Sha256": "C7DBD61A336FFBA19115126F35AB7F18AEC95749F6CB436FF217F7EDDDFC01B4",
+          "Length": 909,
+          "Path": "New-ModuleManifest.ps1"
+        },
+        {
+          "Sha256": "72E99613E78EAB32D9D816A0F9FBAE34DA8FED59C4983358F84FA904D5752A21",
+          "Length": 4679,
+          "Path": "Storage_AzureStorageAccount.ps1"
+        },
+        {
+          "Sha256": "2133AF6920D37CC6E5848058BF96D31E6DC13032EDC09F94384A97885CA6F744",
+          "Length": 4733,
+          "Path": "Storage_AzureStorageAccount.psd1"
+        },
+        {
+          "Sha256": "3B222025CF94A94F76EC6C409E6E2BBE790FA2C0BDD6D1335BBE09C5D795036E",
+          "Length": 2370,
+          "Path": "Storage_AzureStorageAccount.psm1"
+        },
+        {
+          "Sha256": "C605B7F9C17A38F7C57A3F9E8057C375939D22BD096BE9C8F9667C4AC2219955",
+          "Length": 36864,
+          "Path": "lib/SovereignTrust.Adapters.Shared.dll"
+        },
+        {
+          "Sha256": "222FDA978C14C44D02B383B72A01D2CBDDF69D239AC1720D26CB665B299FC9C7",
+          "Length": 19456,
+          "Path": "lib/SovereignTrust.Adapters.Storage.AzureStorageAccount.dll"
+        }
+      ],
+      "Kind": "Storage",
+      "Root": "C:\\GitHub\\SiliconDreamArtists\\SovereignTrust.Adapters\\Src\\Storage\\AzureStorageAccount\\PowerShell.CSharp",
+      "Provider": "AzureStorageAccount"
+    },
+    {
+      "Directories": [
+        "lib"
+      ],
+      "Repository": "SovereignTrust.Adapters",
+      "EntryPoints": [
+        "SovereignTrust.Adapters.Storage.LocalFileSystem.psd1"
+      ],
+      "Files": [
+        {
+          "Sha256": "CA4500499FC39E30047C1C61B1A136B1286E52276E3067BA08231B7A8932E43F",
+          "Length": 552,
+          "Path": "Initialize-StorageNative.ps1"
+        },
+        {
+          "Sha256": "895DDB60605208A6EF9DD142DEEA62BB2F51B9FE9561635BE8222CA2050562DC",
+          "Length": 1032,
+          "Path": "New-ModuleManifest.ps1"
+        },
+        {
+          "Sha256": "5DFA320DF0D0C6F6975852ADB45392FFD8509B003C3D675CE5A0D6CA8A11411F",
+          "Length": 1013,
+          "Path": "SovereignTrust.Adapters.Storage_LocalFileSystem.Manifest.json"
+        },
+        {
+          "Sha256": "EF49987287BAC4A0C5170F6CFCB8C8EC6495F4803355FE3F82F35D3B32DC534F",
+          "Length": 4042,
+          "Path": "SovereignTrust.Adapters.Storage.LocalFileSystem.Manifest.ps1"
+        },
+        {
+          "Sha256": "70EF6474AF5F4538A7B1CDBD61DA19905924C6ADB6332BC5AF1B94E35974678B",
+          "Length": 4693,
+          "Path": "SovereignTrust.Adapters.Storage.LocalFileSystem.psd1"
+        },
+        {
+          "Sha256": "DE76B8BCA67A32A9EA984EEDB94346A2BAD8D1030425077C6C7BD44FE018994A",
+          "Length": 1753,
+          "Path": "SovereignTrust.Adapters.Storage.LocalFileSystem.psm1"
+        },
+        {
+          "Sha256": "EF49987287BAC4A0C5170F6CFCB8C8EC6495F4803355FE3F82F35D3B32DC534F",
+          "Length": 4042,
+          "Path": "SovereignTrust.Adapters.Storage.LocalFileSystem.Trainer.ps1"
+        },
+        {
+          "Sha256": "9BA01B8A00AEBBC0710BDD30673EF019CAA8623179510B76ECA630BB60146300",
+          "Length": 820,
+          "Path": "Storage_LocalFileSystem.ps1"
+        },
+        {
+          "Sha256": "C605B7F9C17A38F7C57A3F9E8057C375939D22BD096BE9C8F9667C4AC2219955",
+          "Length": 36864,
+          "Path": "lib/SovereignTrust.Adapters.Shared.dll"
+        },
+        {
+          "Sha256": "A3FF49BC384B7295F53A516BBDAD70EF56C7FD31F5F59F44C9F5C04AAED6BF04",
+          "Length": 10240,
+          "Path": "lib/SovereignTrust.Adapters.Storage.LocalFileSystem.dll"
+        }
+      ],
+      "Kind": "Storage",
+      "Root": "C:\\GitHub\\SiliconDreamArtists\\SovereignTrust.Adapters\\Src\\Storage\\LocalFileSystem\\PowerShell.CSharp",
+      "Provider": "LocalFileSystem"
+    },
+    {
+      "Directories": [
+        "dependencies",
+        "lib",
+        "dependencies/cs",
+        "dependencies/de",
+        "dependencies/es",
+        "dependencies/fr",
+        "dependencies/it",
+        "dependencies/ja",
+        "dependencies/ko",
+        "dependencies/pl",
+        "dependencies/pt-BR",
+        "dependencies/ru",
+        "dependencies/tr",
+        "dependencies/zh-Hans",
+        "dependencies/zh-Hant"
+      ],
+      "Repository": "SovereignTrust.Adapters",
+      "EntryPoints": [
+        "Data_AzureSql.psd1"
+      ],
+      "Files": [
+        {
+          "Sha256": "3F796CEADFB141FF812F6FA40BE435918A42B076F0C55882FB9B9472AEE2759D",
+          "Length": 9913,
+          "Path": "Add-AzureSqlParameters.ps1"
+        },
+        {
+          "Sha256": "7267B588E88803253FAB59E01AF50F92A2FADFEA76A48C53293C5BC132954180",
+          "Length": 12616,
+          "Path": "ConvertTo-AzureSqlJsonResult.ps1"
+        },
+        {
+          "Sha256": "A08B1746227EB0F5CA1EF4789E48E22B2A87DF7A5E0C4BBBE5CCA7304E672214",
+          "Length": 1813,
+          "Path": "Data_AzureSql.ps1"
+        },
+        {
+          "Sha256": "E77AC7F5C6C172C0E7BCFE702E16B42A8B1CA73196F6FD3BDB7D010C74F4279B",
+          "Length": 1278,
+          "Path": "Data_AzureSql.psd1"
+        },
+        {
+          "Sha256": "81C0AE6D0BE16522D5D30B864F3E9B0B20EA5412D5F78D769FFC972366F9B0BD",
+          "Length": 1554,
+          "Path": "Data_AzureSql.psm1"
+        },
+        {
+          "Sha256": "772DAA517E9F5D7A5726D7668838B63D487AFEFCF524E9AB7E5317C4A01FCA02",
+          "Length": 2732,
+          "Path": "Import-AzureSqlProvider.ps1"
+        },
+        {
+          "Sha256": "BFBD122C92C0F5283D4874C785E94CEB7D06BCE321E3CF6C1FF70AC24FD3049C",
+          "Length": 505,
+          "Path": "Initialize-DataNative.ps1"
+        },
+        {
+          "Sha256": "CB7641FA5C6687BE07F92B12102A58A88A25F30A5915A8A957676AC8F8CEAF28",
+          "Length": 1043,
+          "Path": "Invoke-AzureSqlAdmin.ps1"
+        },
+        {
+          "Sha256": "17EF66B3548E2125EB106A66F1AA886403741ADB2A336DF14C5477612E09B973",
+          "Length": 1237,
+          "Path": "Invoke-AzureSqlDelete.ps1"
+        },
+        {
+          "Sha256": "BF41B2EB13EC4D864E59998BE5E2F8699CDD1BEA4EF6E2345E8F62270F7B510A",
+          "Length": 732,
+          "Path": "Invoke-AzureSqlQuery.ps1"
+        },
+        {
+          "Sha256": "1B5511E5AC00683E277C410706CE91FCDE41A6B8CCC096F7F314FF95831219DB",
+          "Length": 1644,
+          "Path": "Invoke-AzureSqlWrite.ps1"
+        },
+        {
+          "Sha256": "4B623C342F8695EC49465DC655BDBEFBE509846A22741E5C6DDE7E6F55E854F5",
+          "Length": 8498,
+          "Path": "Invoke-Data_AzureSql.ps1"
+        },
+        {
+          "Sha256": "5FB52BD130A766CDBD8ED1FA689EA56648915C2DA54960B2CD99C49980CA7B2C",
+          "Length": 7303,
+          "Path": "New-AzureSqlCommand.ps1"
+        },
+        {
+          "Sha256": "789B5B6A97DEE6B5095EBA4368CB2A7B9E6E38FDA61D81D61EAFA4A42C0EBD5C",
+          "Length": 541,
+          "Path": "New-AzureSqlSession.ps1"
+        },
+        {
+          "Sha256": "82EC37C4B6E8289BBDFF42ABD503D50595BBB2D01F88E9455A94BC5E086DEA54",
+          "Length": 2989,
+          "Path": "Open-AzureSqlConnection.ps1"
+        },
+        {
+          "Sha256": "65634F6A7CE75385DC4F7D005205A3B3DFB1B4D1C55FA507F6969B8CD31E0F93",
+          "Length": 8148,
+          "Path": "Resolve-AzureSqlWriteInput.ps1"
+        },
+        {
+          "Sha256": "F87221287BDE26EAC8B932DA37DB8A9ED2998E1E0559408585A48339A625D938",
+          "Length": 438856,
+          "Path": "dependencies/Azure.Core.dll"
+        },
+        {
+          "Sha256": "C2D572E9BE14A4D686C18D8DA6EF548503C2817B76A5ADA742D641F3A7CF5831",
+          "Length": 365128,
+          "Path": "dependencies/Azure.Identity.dll"
+        },
+        {
+          "Sha256": "D1262DB8808AC49AE1A1940248418042B68D6A3933AE9636E4D3107DB8942E82",
+          "Length": 2136,
+          "Path": "dependencies/inventory.json"
+        },
+        {
+          "Sha256": "136D5965CF4768E8420B547A8BDDEA882921F426C371833D558A858A2F0C235A",
+          "Length": 19104,
+          "Path": "dependencies/Microsoft.Bcl.AsyncInterfaces.dll"
+        },
+        {
+          "Sha256": "A0CC09B728BF31B393150A02B237454665BD9FD8E99E8F2D4AE0E69BE015236F",
+          "Length": 2173336,
+          "Path": "dependencies/Microsoft.Data.SqlClient.dll"
+        },
+        {
+          "Sha256": "4B699D5208390414848B2165F8AE442504852AFD87221169233A5D7C7BDA4FF9",
+          "Length": 569240,
+          "Path": "dependencies/Microsoft.Data.SqlClient.SNI.dll"
+        },
+        {
+          "Sha256": "31CAEBF834B6DA88696A4A21ECB38EEFFF2623A531BE925F6BD27719583EE3E2",
+          "Length": 31008,
+          "Path": "dependencies/Microsoft.Extensions.Caching.Abstractions.dll"
+        },
+        {
+          "Sha256": "A6BC869C530A2ED7573575DD61E40F0A1079EF6074251AFE9701F927C5355CA8",
+          "Length": 45832,
+          "Path": "dependencies/Microsoft.Extensions.Caching.Memory.dll"
+        },
+        {
+          "Sha256": "67FA4325000DB017DC0C35829B416F024F042D24EFB868BCF17A895EE6500A93",
+          "Length": 63768,
+          "Path": "dependencies/Microsoft.Extensions.DependencyInjection.Abstractions.dll"
+        },
+        {
+          "Sha256": "5E01894CBC0661BACB8CA8F485A40D5EE4E02F28FEF58007668A0276431B4693",
+          "Length": 64776,
+          "Path": "dependencies/Microsoft.Extensions.Options.dll"
+        },
+        {
+          "Sha256": "446FF16E903E7479558816E213A3ADEE9A1C1ADAD65A56D853801B10933E29D7",
+          "Length": 43680,
+          "Path": "dependencies/Microsoft.Extensions.Primitives.dll"
+        },
+        {
+          "Sha256": "C89854B2BCDE4401B80552063EA9166EFCC523EDCDDEC79C9C3DEF04BF7C745F",
+          "Length": 74040,
+          "Path": "dependencies/Microsoft.Identity.Client.Broker.dll"
+        },
+        {
+          "Sha256": "F9BC295D0011112FE4D7D8A728A27A38627739DF6CD144C8402B5DAE03BF40AF",
+          "Length": 1220960,
+          "Path": "dependencies/Microsoft.Identity.Client.dll"
+        },
+        {
+          "Sha256": "741CF55CADCA6E0C5913BD1FAD11D0CD1D82EE2AFEA9BD95A94843AA6FA3A9D9",
+          "Length": 66592,
+          "Path": "dependencies/Microsoft.Identity.Client.Extensions.Msal.dll"
+        },
+        {
+          "Sha256": "AE218D71FF0BB6E40052800D3AEDE328E0C40E076402657386FC81E513F5AACF",
+          "Length": 93024,
+          "Path": "dependencies/Microsoft.Identity.Client.NativeInterop.dll"
+        },
+        {
+          "Sha256": "B375A42548EB4CFCB2479C83BA7AFE033F4CE0684143304CB0DE268D1A0863FA",
+          "Length": 19528,
+          "Path": "dependencies/Microsoft.IdentityModel.Abstractions.dll"
+        },
+        {
+          "Sha256": "E6ADD69EC50664469F739C527FB74C37FBFFA072C36E889D91E058FAA64542B1",
+          "Length": 137760,
+          "Path": "dependencies/Microsoft.IdentityModel.JsonWebTokens.dll"
+        },
+        {
+          "Sha256": "4EB68FB71D38D86E93E0C9145620EA3E528FC49333D82C923140F9868F1EA426",
+          "Length": 36896,
+          "Path": "dependencies/Microsoft.IdentityModel.Logging.dll"
+        },
+        {
+          "Sha256": "4E81EB0584E24D6274916A6F470C990AC3AAA924C2F10255E64679C1A032F0E2",
+          "Length": 40992,
+          "Path": "dependencies/Microsoft.IdentityModel.Protocols.dll"
+        },
+        {
+          "Sha256": "8E845988A113B5C146F1392E993E8F554A34756D37563A85C64BB399E45A4C0B",
+          "Length": 128032,
+          "Path": "dependencies/Microsoft.IdentityModel.Protocols.OpenIdConnect.dll"
+        },
+        {
+          "Sha256": "07D46C63C931F8792E932CC131DC9580DD4575E0872CAE92878D26847C9F248E",
+          "Length": 300064,
+          "Path": "dependencies/Microsoft.IdentityModel.Tokens.dll"
+        },
+        {
+          "Sha256": "A9DCA1B42BC875F966B78B2C0880E62B838F0ED6567166D7F1F07AE4B76EC4BF",
+          "Length": 23976,
+          "Path": "dependencies/Microsoft.SqlServer.Server.dll"
+        },
+        {
+          "Sha256": "060FF9A4D78ED94498618B0B5255F0CC17693CD4A436A23DE759DFC79DAED21D",
+          "Length": 3060576,
+          "Path": "dependencies/msalruntime.dll"
+        },
+        {
+          "Sha256": "E99ADE386D90C414413197A0AAF94AE3A6A056971C0E7405AFC30FDBFC0B2A59",
+          "Length": 232480,
+          "Path": "dependencies/System.ClientModel.dll"
+        },
+        {
+          "Sha256": "F7EA3A9618ACA48FB57FD06E9102B327AB66468CEB78C96D56F7D2EEE2945983",
+          "Length": 442544,
+          "Path": "dependencies/System.Configuration.ConfigurationManager.dll"
+        },
+        {
+          "Sha256": "8343020E3752DC8FAE7598816570AA30B041F835412A76DAC7F65B229ED9532B",
+          "Length": 172704,
+          "Path": "dependencies/System.Diagnostics.EventLog.dll"
+        },
+        {
+          "Sha256": "DBFB7C81FB62A0BD3F77DA92496640F179E96DD0C1A41A0D3C5D2A2445A3BE46",
+          "Length": 801080,
+          "Path": "dependencies/System.Diagnostics.EventLog.Messages.dll"
+        },
+        {
+          "Sha256": "8027F6BFE795FD5718B1C7BBB3951AF064BA29CB92EE965BBE237F6808CFD28C",
+          "Length": 89016,
+          "Path": "dependencies/System.IdentityModel.Tokens.Jwt.dll"
+        },
+        {
+          "Sha256": "BAE79A4FF6E8FCFB65A3D88EB53D281898E699E5471EBD780843E5616753F0C3",
+          "Length": 30472,
+          "Path": "dependencies/System.Memory.Data.dll"
+        },
+        {
+          "Sha256": "D8E4B733FBAEC1FE0E808FD6391479F190B170DF03E309C5F07DC85445447D22",
+          "Length": 319784,
+          "Path": "dependencies/System.Security.Cryptography.Pkcs.dll"
+        },
+        {
+          "Sha256": "5E04D6CFF3B6FE9706908970CD594861F0C08B3824F7827B2331B5F4FCEE1BD1",
+          "Length": 36616,
+          "Path": "dependencies/System.Security.Cryptography.ProtectedData.dll"
+        },
+        {
+          "Sha256": "24CCF3C11AE49102C4D6BE34B71312056F05FD357D2D4A016AECF94898569618",
+          "Length": 258456,
+          "Path": "dependencies/cs/Microsoft.Data.SqlClient.resources.dll"
+        },
+        {
+          "Sha256": "23A1A2E61FB201B3CE2E8EFA59DF52EB3AECDAFDBD3801E643E15076207E1421",
+          "Length": 268224,
+          "Path": "dependencies/de/Microsoft.Data.SqlClient.resources.dll"
+        },
+        {
+          "Sha256": "9E5CE695D7E39425CA8846D9E7814FFB4763BFFFE851D62131C5DFD1C13BD8CB",
+          "Length": 259992,
+          "Path": "dependencies/es/Microsoft.Data.SqlClient.resources.dll"
+        },
+        {
+          "Sha256": "4A18002C1AC4A2A1E7803B0DB7CF8E85B650BAEBAF077B5DE228FF87FACC900D",
+          "Length": 269200,
+          "Path": "dependencies/fr/Microsoft.Data.SqlClient.resources.dll"
+        },
+        {
+          "Sha256": "1807DF657571EA6C6C781BA536372EAF4B9FEA5A293FF5A897DA59401486E458",
+          "Length": 261016,
+          "Path": "dependencies/it/Microsoft.Data.SqlClient.resources.dll"
+        },
+        {
+          "Sha256": "318B307301D8654C0AE06CF869C015D954A93AB54DBCBB5498C4CD3BB5C61C52",
+          "Length": 290712,
+          "Path": "dependencies/ja/Microsoft.Data.SqlClient.resources.dll"
+        },
+        {
+          "Sha256": "77B5CC86A38017B91F3FAD25F846F52E3B800D65536D6E0BC14F93147D3380F9",
+          "Length": 268184,
+          "Path": "dependencies/ko/Microsoft.Data.SqlClient.resources.dll"
+        },
+        {
+          "Sha256": "AC33B80C753B6AA92AA8B8DEE851F790E40FD407F3CCE7506DCEE7F63A14EA6B",
+          "Length": 267672,
+          "Path": "dependencies/pl/Microsoft.Data.SqlClient.resources.dll"
+        },
+        {
+          "Sha256": "17A329034BDABEDA1CEA0B64491AA2DDBAB7665771A7BE662B72CB51A9EAC1B2",
+          "Length": 255888,
+          "Path": "dependencies/pt-BR/Microsoft.Data.SqlClient.resources.dll"
+        },
+        {
+          "Sha256": "AA094C086EB365A7C6C77E5E6BEB69E98EA994F5990FA10F3BE94C6CF629761B",
+          "Length": 346008,
+          "Path": "dependencies/ru/Microsoft.Data.SqlClient.resources.dll"
+        },
+        {
+          "Sha256": "BC564493E208E8AAEDFAD2AAD0F622A2506A114F7182A0CC68ED5DECF50D780D",
+          "Length": 251288,
+          "Path": "dependencies/tr/Microsoft.Data.SqlClient.resources.dll"
+        },
+        {
+          "Sha256": "152477760871CD56568C0FED5A4F03F20F2B241CD04DEC36FF7D19107118A266",
+          "Length": 226200,
+          "Path": "dependencies/zh-Hans/Microsoft.Data.SqlClient.resources.dll"
+        },
+        {
+          "Sha256": "A684E6EFF32DE9D37C1D28F2C87885C143F60E51C4F364DBF122B2A6ABB984E1",
+          "Length": 229776,
+          "Path": "dependencies/zh-Hant/Microsoft.Data.SqlClient.resources.dll"
+        },
+        {
+          "Sha256": "36335A6938956686A4F1B7CDBE9105FDC2488CFD52AE6B3AD485CCE8BA5451A4",
+          "Length": 43008,
+          "Path": "lib/SovereignTrust.Adapters.Data.AzureSql.dll"
+        },
+        {
+          "Sha256": "C605B7F9C17A38F7C57A3F9E8057C375939D22BD096BE9C8F9667C4AC2219955",
+          "Length": 36864,
+          "Path": "lib/SovereignTrust.Adapters.Shared.dll"
+        }
+      ],
+      "Kind": "Data",
+      "Root": "C:\\GitHub\\SiliconDreamArtists\\SovereignTrust.Adapters\\Src\\Data\\AzureSql\\PowerShell.CSharp",
+      "Provider": "AzureSql"
+    },
+    {
+      "Directories": [
+        "lib"
+      ],
+      "Repository": "SovereignTrust.Adapters",
+      "EntryPoints": [
+        "Data_AzureDataExplorer.psd1"
+      ],
+      "Files": [
+        {
+          "Sha256": "0CED94A75DE42CB669906DDB387A0A311BF1B6DE4CC9E0DA32B09946EDF5E05F",
+          "Length": 4653,
+          "Path": "Data_AzureDataExplorer.psd1"
+        },
+        {
+          "Sha256": "961323940A63553E9FB12E55D6CAC1D5E6891A0EE2435E8E5EC44ED5A5CC21C3",
+          "Length": 2030,
+          "Path": "Data_AzureDataExplorer.psm1"
+        },
+        {
+          "Sha256": "AB84F4DDE5F8F710B44EFA4D4476EAA64BBAC76CC92ED382E79F48A3C986375F",
+          "Length": 464,
+          "Path": "Initialize-DataNative.ps1"
+        },
+        {
+          "Sha256": "349A4C22F8F9BEDF02C07C6BFF7CD1E30C7B362309BAFC959BF0010B2A815062",
+          "Length": 8965,
+          "Path": "Invoke-AzureDataExplorerAdmin.ps1"
+        },
+        {
+          "Sha256": "F8D63F3DEB0E7975315886BFDEBC33762112C5F8A237215BF90C3E55636B12D4",
+          "Length": 4097,
+          "Path": "Invoke-AzureDataExplorerData.ps1"
+        },
+        {
+          "Sha256": "6194BC7F9028434533119ABEA6F7572F314C4DBE1C3D3ABD42786543EB29E208",
+          "Length": 7898,
+          "Path": "Invoke-Data_AzureDataExplorer.ps1"
+        },
+        {
+          "Sha256": "1844D88FA9FDEABF0E13082F2BE8DD75FD787B4E6CCD3677DD2A8A738EBFECA8",
+          "Length": 833,
+          "Path": "New-ModuleManifest.ps1"
+        },
+        {
+          "Sha256": "56F1AC2C7297910A8B479AD47409F6A3163FC2E6AFD9E9D5F2CE3C52002CE4CE",
+          "Length": 19456,
+          "Path": "lib/SovereignTrust.Adapters.Data.AzureDataExplorer.dll"
+        },
+        {
+          "Sha256": "C605B7F9C17A38F7C57A3F9E8057C375939D22BD096BE9C8F9667C4AC2219955",
+          "Length": 36864,
+          "Path": "lib/SovereignTrust.Adapters.Shared.dll"
+        }
+      ],
+      "Kind": "Data",
+      "Root": "C:\\GitHub\\SiliconDreamArtists\\SovereignTrust.Adapters\\Src\\Data\\AzureDataExplorer\\PowerShell.CSharp",
+      "Provider": "AzureDataExplorer"
+    },
+    {
+      "Directories": [
+        "lib"
+      ],
+      "Repository": "SovereignTrust.Adapters",
+      "EntryPoints": [
+        "Network_DiscordBot.psd1"
+      ],
+      "Files": [
+        {
+          "Sha256": "9F518296E59591DD1FD5056F8E525A5DD0BD33A54D9B8F5D3679B885C5DF7054",
+          "Length": 458,
+          "Path": "Initialize-TransportNative.ps1"
+        },
+        {
+          "Sha256": "D7EB83D65D473771B0F6506BF3BA01E092B002D290D03921FC31C588F7DED650",
+          "Length": 2639,
+          "Path": "Invoke-Network_DiscordBot.ps1"
+        },
+        {
+          "Sha256": "EC5F44C785A52BDB62197FE1D0B008F5908B8FA3C12A151B298BC1638546D904",
+          "Length": 4646,
+          "Path": "Network_DiscordBot.psd1"
+        },
+        {
+          "Sha256": "6EADFFEB311DB9999FC479E98C61D50E9B1AFA24B7185603FCC2ED9D172F07F4",
+          "Length": 2100,
+          "Path": "Network_DiscordBot.psm1"
+        },
+        {
+          "Sha256": "ED6B33F76324C3615D6E5A5E3A98ABFC77A5DEE5EC6DF244227B97E1DC1A5A12",
+          "Length": 824,
+          "Path": "New-ModuleManifest.ps1"
+        },
+        {
+          "Sha256": "C90EA430FCE091F02222F6D7732B2976E94C7F794C4A04E01D429B04E7805BC0",
+          "Length": 10240,
+          "Path": "lib/SovereignTrust.Adapters.Network.DiscordBot.dll"
+        },
+        {
+          "Sha256": "C605B7F9C17A38F7C57A3F9E8057C375939D22BD096BE9C8F9667C4AC2219955",
+          "Length": 36864,
+          "Path": "lib/SovereignTrust.Adapters.Shared.dll"
+        }
+      ],
+      "Kind": "Network",
+      "Root": "C:\\GitHub\\SiliconDreamArtists\\SovereignTrust.Adapters\\Src\\Network\\DiscordBot\\PowerShell.CSharp",
+      "Provider": "DiscordBot"
+    },
+    {
+      "Directories": [
+        "lib"
+      ],
+      "Repository": "SovereignTrust.Adapters",
+      "EntryPoints": [
+        "Queue_AzureStorageQueue.psd1"
+      ],
+      "Files": [
+        {
+          "Sha256": "CAF906E768ED398D22FAF5CA41DE1CF693047F74C2156DEC9DC100BDC66DF232",
+          "Length": 465,
+          "Path": "Initialize-TransportNative.ps1"
+        },
+        {
+          "Sha256": "EC78886FD95FF392E855C7F1C6F3D3B2F6D53E7216C3C3A8932AC1DD2B37E796",
+          "Length": 2647,
+          "Path": "Invoke-Queue_AzureStorageQueue.ps1"
+        },
+        {
+          "Sha256": "17FD1E0BCF9DE7D9B9BEE46605315D0B6507F9C75C26FAC543D34F5FAD14C6CD",
+          "Length": 849,
+          "Path": "New-ModuleManifest.ps1"
+        },
+        {
+          "Sha256": "BBA3EC2718EE68B2D3FB3F3BD0611613A47167C81AD043796F2C63CF00837517",
+          "Length": 4661,
+          "Path": "Queue_AzureStorageQueue.psd1"
+        },
+        {
+          "Sha256": "C16EE2C3397B28047DDFE22E39118B3F8D6757DFC8C24CC53A6C27AA295EF243",
+          "Length": 2249,
+          "Path": "Queue_AzureStorageQueue.psm1"
+        },
+        {
+          "Sha256": "7821B984D57688398AD0DBD5C773D1527F2AB9557A5578B07D53CDBE9FF76442",
+          "Length": 20480,
+          "Path": "lib/SovereignTrust.Adapters.Queue.AzureStorageQueue.dll"
+        },
+        {
+          "Sha256": "C605B7F9C17A38F7C57A3F9E8057C375939D22BD096BE9C8F9667C4AC2219955",
+          "Length": 36864,
+          "Path": "lib/SovereignTrust.Adapters.Shared.dll"
+        }
+      ],
+      "Kind": "Queue",
+      "Root": "C:\\GitHub\\SiliconDreamArtists\\SovereignTrust.Adapters\\Src\\Queue\\AzureStorageQueue\\PowerShell.CSharp",
+      "Provider": "AzureStorageQueue"
+    },
+    {
+      "Directories": [
+        "lib"
+      ],
+      "Repository": "SovereignTrust.Adapters",
+      "EntryPoints": [
+        "Satellite_AzureApplicationInsights.psd1"
+      ],
+      "Files": [
+        {
+          "Sha256": "53BBDA0B7CC87FA9FCDEDB5B8E406CBDC784472D9CE8370942B3AB1A78834972",
+          "Length": 483,
+          "Path": "Initialize-TransportNative.ps1"
+        },
+        {
+          "Sha256": "61A544943A03EE110FEDB166EF81F4A530D1694CAF79219E6361A72F5C388403",
+          "Length": 2650,
+          "Path": "Invoke-Satellite_AzureApplicationInsights.ps1"
+        },
+        {
+          "Sha256": "0AE43771EA5A143A48DE3920F2B5A24C4DA6CC71054D399F3CAF07C96E240DD1",
+          "Length": 910,
+          "Path": "New-ModuleManifest.ps1"
+        },
+        {
+          "Sha256": "D47367C309FDCB4E3129B3AC18898215F9CA6D78404AC4E9D2825015C70DA882",
+          "Length": 4710,
+          "Path": "Satellite_AzureApplicationInsights.psd1"
+        },
+        {
+          "Sha256": "37264C29C686583EB8E92F0ED7D729F39B94AEFBC370072D87E4E03B2A403DAC",
+          "Length": 2164,
+          "Path": "Satellite_AzureApplicationInsights.psm1"
+        },
+        {
+          "Sha256": "2A3D6FD96BEED6371AC233C516964F2630462C1D5057E474665247FC6064AFDF",
+          "Length": 13824,
+          "Path": "lib/SovereignTrust.Adapters.Satellite.AzureApplicationInsights.dll"
+        },
+        {
+          "Sha256": "C605B7F9C17A38F7C57A3F9E8057C375939D22BD096BE9C8F9667C4AC2219955",
+          "Length": 36864,
+          "Path": "lib/SovereignTrust.Adapters.Shared.dll"
+        }
+      ],
+      "Kind": "Satellite",
+      "Root": "C:\\GitHub\\SiliconDreamArtists\\SovereignTrust.Adapters\\Src\\Satellite\\AzureApplicationInsights\\PowerShell.CSharp",
+      "Provider": "AzureApplicationInsights"
+    },
+    {
+      "Directories": [
+        "lib"
+      ],
+      "Repository": "SovereignTrust.Adapters",
+      "EntryPoints": [
+        "Intelligence_OpenAI.psd1"
+      ],
+      "Files": [
+        {
+          "Sha256": "36212DD781AFBAA0BF9EFEDAEB548A839EB7E5AB41EE4DFBF44A7F0BDBE25BE5",
+          "Length": 503,
+          "Path": "Initialize-IntelligenceNative.ps1"
+        },
+        {
+          "Sha256": "620BA6C7160D1D3E41DA6636CABF6E72934CBB6CFA815BBA3FCE02EAFCF765B9",
+          "Length": 660,
+          "Path": "Intelligence_OpenAI.psd1"
+        },
+        {
+          "Sha256": "434367397EA3679FB1DB21685264D077E821768C6D0B82C1691DE5132BD516D5",
+          "Length": 1744,
+          "Path": "Intelligence_OpenAI.psm1"
+        },
+        {
+          "Sha256": "24E78D1DCC2F1EFAC65EA23C59DF941742A879965AEAE3B1E36817505C42252C",
+          "Length": 10052,
+          "Path": "Invoke-OpenAIResponses.ps1"
+        },
+        {
+          "Sha256": "2C4E7687077E14F4B99362D04DD998C73A99A3D50D84176FC743813E4EB0EF62",
+          "Length": 4247,
+          "Path": "Resolve-OpenAIV2Settings.ps1"
+        },
+        {
+          "Sha256": "C7F313129B192F4F87E5D0863D4A1B59BE4A5291B10E2FC159FF0DC4F7B295F0",
+          "Length": 18944,
+          "Path": "lib/SovereignTrust.Adapters.Intelligence.OpenAI.dll"
+        },
+        {
+          "Sha256": "C605B7F9C17A38F7C57A3F9E8057C375939D22BD096BE9C8F9667C4AC2219955",
+          "Length": 36864,
+          "Path": "lib/SovereignTrust.Adapters.Shared.dll"
+        }
+      ],
+      "Kind": "Intelligence",
+      "Root": "C:\\GitHub\\SiliconDreamArtists\\SovereignTrust.Adapters\\Src\\Intelligence\\OpenAI\\PowerShell.CSharp",
+      "Provider": "OpenAI"
+    },
+    {
+      "Directories": [
+        "lib"
+      ],
+      "Repository": "SovereignTrust.Adapters",
+      "EntryPoints": [
+        "Intelligence_AzureFoundry.psd1"
+      ],
+      "Files": [
+        {
+          "Sha256": "203354BB4F08693E5C25C1AE947818D5DB31288640BA47F26AF9DD324073A75F",
+          "Length": 515,
+          "Path": "Initialize-IntelligenceNative.ps1"
+        },
+        {
+          "Sha256": "3033EFBE702A2C724E2C17DE26C180AC8363A15A8EC0F3A0615C0A852ACF4DA7",
+          "Length": 4763,
+          "Path": "Intelligence_AzureFoundry.psd1"
+        },
+        {
+          "Sha256": "159FA587925CED899E70E7DA38E780FB2F223D8A14C24B5FB608F052A7635CB5",
+          "Length": 1798,
+          "Path": "Intelligence_AzureFoundry.psm1"
+        },
+        {
+          "Sha256": "8853BD7DF40302C4C50C39D233560DBBC94BF9AC53BC76FBCD91625F10B042E0",
+          "Length": 26410,
+          "Path": "Invoke-AzureFoundryOpenAIResponses.ps1"
+        },
+        {
+          "Sha256": "94452FCEAFF146F241C5C8DAFFE5F63D0B5951E08BC57FA38B806770639DBF97",
+          "Length": 2641,
+          "Path": "Invoke-Intelligence_AzureFoundry.ps1"
+        },
+        {
+          "Sha256": "540BE748C62857EF15A8D64C62F325687918146EB440413BF1E1B3891E702D25",
+          "Length": 902,
+          "Path": "New-ModuleManifest.ps1"
+        },
+        {
+          "Sha256": "10BCF0331F471E5BE7280ED55B8AEC613EF008F338CFB63C16A3B960A2DE2E33",
+          "Length": 25600,
+          "Path": "lib/SovereignTrust.Adapters.Intelligence.AzureFoundry.dll"
+        },
+        {
+          "Sha256": "C605B7F9C17A38F7C57A3F9E8057C375939D22BD096BE9C8F9667C4AC2219955",
+          "Length": 36864,
+          "Path": "lib/SovereignTrust.Adapters.Shared.dll"
+        }
+      ],
+      "Kind": "Intelligence",
+      "Root": "C:\\GitHub\\SiliconDreamArtists\\SovereignTrust.Adapters\\Src\\Intelligence\\AzureFoundry\\PowerShell.CSharp",
+      "Provider": "AzureFoundry"
+    },
+    {
+      "Directories": [
+        "lib"
+      ],
+      "Repository": "SovereignTrust.Adapters",
+      "EntryPoints": [
+        "Intelligence_CodexCLI.psd1"
+      ],
+      "Files": [
+        {
+          "Sha256": "23EC8DCB17A514D878F2BFA0DCD3BE853191952270893823910EDB16974090A6",
+          "Length": 231,
+          "Path": "ConvertTo-CodexCLIJsonResult.ps1"
+        },
+        {
+          "Sha256": "9C82E4184F28E797BA369F222CC45673BEDF50B04C35CA044F9CD1110488EC31",
+          "Length": 795,
+          "Path": "Initialize-IntelligenceNative.ps1"
+        },
+        {
+          "Sha256": "BB09A794314981B011D25398353E82B801262E466A4E47023228ACE24CC78189",
+          "Length": 2023,
+          "Path": "Intelligence_CodexCLI.ps1"
+        },
+        {
+          "Sha256": "A6D897E7C9D18050299D04A1EFCACCA4844E4222E0B467A5640CEABC9F64D575",
+          "Length": 1048,
+          "Path": "Intelligence_CodexCLI.psd1"
+        },
+        {
+          "Sha256": "90292CC97CD486CA037256F60A0CC38E0D4811A90154B20D89C51FB4C732AB4C",
+          "Length": 1903,
+          "Path": "Intelligence_CodexCLI.psm1"
+        },
+        {
+          "Sha256": "927021C07BB759409DA15D333A3712741C479D7EF6964AEDD5BB9803E3E55963",
+          "Length": 9002,
+          "Path": "Invoke-CodexCLIExecution.ps1"
+        },
+        {
+          "Sha256": "69D94EF47F38AA29E40D420CC785F1732D1417E06C5418761270ADDA2D743D87",
+          "Length": 4304,
+          "Path": "Invoke-Intelligence_CodexCLI.ps1"
+        },
+        {
+          "Sha256": "07F2E003EF3EB0BFE83CA19890DDA9C7E3D785825D6B26AE741348CDD9454EC7",
+          "Length": 2156,
+          "Path": "New-CodexCLIProcess.ps1"
+        },
+        {
+          "Sha256": "1227E257BDD89DC6611AAE3224C74CA377DB64CA6A3A9B25E7C6441EC4669120",
+          "Length": 13852,
+          "Path": "Resolve-CodexCLIMedia.ps1"
+        },
+        {
+          "Sha256": "E2A0E960A91C5862057C0648C1882B958CD390B89D26A3CC6DF9FC2206F51B0C",
+          "Length": 16753,
+          "Path": "Resolve-CodexCLIPrompt.ps1"
+        },
+        {
+          "Sha256": "04612720251574E527A9D88FD1ACEC4B93CE381BEAD47CF6C570163600D75F44",
+          "Length": 21420,
+          "Path": "Resolve-CodexCLIRuntime.ps1"
+        },
+        {
+          "Sha256": "810446860710D003CA8DC79709DFFAC6093C1EAC346F733049357C2A6C9DDE26",
+          "Length": 145216,
+          "Path": "lib/Json.More.dll"
+        },
+        {
+          "Sha256": "33C996DF300DCA254556A5751D0B1B56A3D71549AF757E131278DE46E3EEC992",
+          "Length": 75568,
+          "Path": "lib/JsonPointer.Net.dll"
+        },
+        {
+          "Sha256": "596FAF06D24BEDEAEB936AB034100B60F08931449BBA6130D896BC7A4641C8BE",
+          "Length": 812864,
+          "Path": "lib/JsonSchema.Net.dll"
+        },
+        {
+          "Sha256": "F30F7B5E758FCB3D3B2BE2A83B56F3981A247BEFE3932C253D005BBB9E31DAEC",
+          "Length": 47104,
+          "Path": "lib/SovereignTrust.Adapters.Intelligence.CodexCLI.dll"
+        },
+        {
+          "Sha256": "C605B7F9C17A38F7C57A3F9E8057C375939D22BD096BE9C8F9667C4AC2219955",
+          "Length": 36864,
+          "Path": "lib/SovereignTrust.Adapters.Shared.dll"
+        }
+      ],
+      "Kind": "Intelligence",
+      "Root": "C:\\GitHub\\SiliconDreamArtists\\SovereignTrust.Adapters\\Src\\Intelligence\\CodexCLI\\PowerShell.CSharp",
+      "Provider": "CodexCLI"
+    },
+    {
+      "Directories": [
+        "lib"
+      ],
+      "Repository": "SovereignTrust.Adapters",
+      "EntryPoints": [
+        "Conduction_ST.psd1"
+      ],
+      "Files": [
+        {
+          "Sha256": "DA306BB6428F6878ACD1664875560D32C7515C4642C1A9178D669A58CFAE87D4",
+          "Length": 4618,
+          "Path": "Conduction_ST.psd1"
+        },
+        {
+          "Sha256": "429A89454A46EB20E9F95FF9094157771007F56702A7472920041E27CFB716BF",
+          "Length": 1535,
+          "Path": "Conduction_ST.psm1"
+        },
+        {
+          "Sha256": "0FAEE1F806E3A78E6B93DC2A159C3BE875310095CA63D229CD157C1569AC6B71",
+          "Length": 500,
+          "Path": "Initialize-LifecycleNative.ps1"
+        },
+        {
+          "Sha256": "D5A57C30AB45557AF0CB84637809DBCB99A5498D11CA8096FE9CC7636D17B446",
+          "Length": 4562,
+          "Path": "Invoke-Conduction_ST_GetNextPhaseSet.ps1"
+        },
+        {
+          "Sha256": "D4EB00D5CE7BD5749970FB9DF53DF2DEDD7A2EF3259581A553A8A6A3B3425E5E",
+          "Length": 6022,
+          "Path": "Invoke-Conduction_ST.ps1"
+        },
+        {
+          "Sha256": "6E2EFD621B38B691CD2464E6BFF149780565727514C355289D281B6D69EA687E",
+          "Length": 16182,
+          "Path": "Invoke-ConductionPhase.ps1"
+        },
+        {
+          "Sha256": "1969DEF0573BC5552D2B4BBBAEE475CE7B5EBFDC7544C2774D1D53E8D8E2671D",
+          "Length": 853,
+          "Path": "New-ModuleManifest.ps1"
+        },
+        {
+          "Sha256": "398F893565E9B6C3AA49C88ADD12845E72C0588DF8AF7E96283DCB370E9DE254",
+          "Length": 1050,
+          "Path": "Resolve-Function.ps1"
+        },
+        {
+          "Sha256": "6462D1E05D3C89CD0E5D7E0A4CE4F20CD30118AFB2A126065C89857C6B4E2597",
+          "Length": 20992,
+          "Path": "lib/SovereignTrust.Adapters.Conduction.ST.dll"
+        },
+        {
+          "Sha256": "C605B7F9C17A38F7C57A3F9E8057C375939D22BD096BE9C8F9667C4AC2219955",
+          "Length": 36864,
+          "Path": "lib/SovereignTrust.Adapters.Shared.dll"
+        }
+      ],
+      "Kind": "Conduction",
+      "Root": "C:\\GitHub\\SiliconDreamArtists\\SovereignTrust.Adapters\\Src\\Conduction\\ST\\PowerShell.CSharp",
+      "Provider": "ST"
+    },
+    {
+      "Directories": [
+        "lib"
+      ],
+      "Repository": "SovereignTrust.Adapters",
+      "EntryPoints": [
+        "Session_ST.psd1"
+      ],
+      "Files": [
+        {
+          "Sha256": "A22AA4D553F918579C2D1487368EBE113E00801D3A5131EC20C3D8A646DFC276",
+          "Length": 494,
+          "Path": "Initialize-LifecycleNative.ps1"
+        },
+        {
+          "Sha256": "038C5E30442432C09167B60A64D6E6B39013CED3A7F6B410D1E131B312AA9E9D",
+          "Length": 4574,
+          "Path": "Invoke-Conduction_ST_GetNextPhaseSet.ps1"
+        },
+        {
+          "Sha256": "13D909020F5AFD47BAD5C0A7DF94F0024CCAFFC23A38859F1B5F537E302D7A1A",
+          "Length": 1102,
+          "Path": "Invoke-Session_ST.ps1"
+        },
+        {
+          "Sha256": "CE4E50EA6CAAAA01729631ADC9EEAF129F68CB95CEB1F445FD3B6DAB1C4EAF8A",
+          "Length": 15803,
+          "Path": "Invoke-SessionPhase.ps1"
+        },
+        {
+          "Sha256": "2F02027E3DD41EA0C1DEB129BCCF5E36FA646CA17DDE874447B0F090FA5ADF1E",
+          "Length": 841,
+          "Path": "New-ModuleManifest.ps1"
+        },
+        {
+          "Sha256": "398F893565E9B6C3AA49C88ADD12845E72C0588DF8AF7E96283DCB370E9DE254",
+          "Length": 1050,
+          "Path": "Resolve-Function.ps1"
+        },
+        {
+          "Sha256": "883A52BF226AB3DCE8DB2A1712B707F13E110F5033DE9ED0C14D11DCBA827A9B",
+          "Length": 4606,
+          "Path": "Session_ST.psd1"
+        },
+        {
+          "Sha256": "FC57397C8AC7258F23B4E8EC2579AFC2A7330968E02F518A547B06E37723F350",
+          "Length": 910,
+          "Path": "Session_ST.psm1"
+        },
+        {
+          "Sha256": "2A7D7030DB37557527762D70024FB9BBA9C2AE7775CFAEB92114CA473F3A229D",
+          "Length": 8192,
+          "Path": "lib/SovereignTrust.Adapters.Session.ST.dll"
+        },
+        {
+          "Sha256": "C605B7F9C17A38F7C57A3F9E8057C375939D22BD096BE9C8F9667C4AC2219955",
+          "Length": 36864,
+          "Path": "lib/SovereignTrust.Adapters.Shared.dll"
+        }
+      ],
+      "Kind": "Session",
+      "Root": "C:\\GitHub\\SiliconDreamArtists\\SovereignTrust.Adapters\\Src\\Session\\ST\\PowerShell.CSharp",
+      "Provider": "ST"
+    }
+  ],
+  "AdapterBootstraps": [
+    {
+      "Sha256": "58027F939CC1ABAC70EF5C666D11C063C7B490A01A30607944401B270A115435",
+      "Path": "C:\\GitHub\\SiliconDreamArtists\\SovereignTrust.Adapters\\Src\\Bootstrap\\Initialize-STFoundation.CSharp.ps1"
+    },
+    {
+      "Sha256": "0FAEE1F806E3A78E6B93DC2A159C3BE875310095CA63D229CD157C1569AC6B71",
+      "Path": "C:\\GitHub\\SiliconDreamArtists\\SovereignTrust.Adapters\\Src\\Conduction\\ST\\PowerShell.CSharp\\Initialize-LifecycleNative.ps1"
+    },
+    {
+      "Sha256": "A22AA4D553F918579C2D1487368EBE113E00801D3A5131EC20C3D8A646DFC276",
+      "Path": "C:\\GitHub\\SiliconDreamArtists\\SovereignTrust.Adapters\\Src\\Session\\ST\\PowerShell.CSharp\\Initialize-LifecycleNative.ps1"
+    }
+  ]
+}

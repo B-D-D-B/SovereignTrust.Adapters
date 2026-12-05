@@ -33,7 +33,7 @@ Copyright = '(c) Silicon Dream Artists. Current copyright holder: BDDB LLC.'
 Description = 'Mapped Microsoft Foundry intelligence adapter with OpenAI Responses support.'
 
 # Minimum version of the PowerShell engine required by this module
-PowerShellVersion = '5.1'
+PowerShellVersion = '7.6'
 
 # Name of the PowerShell host required by this module
 # PowerShellHostName = ''
@@ -56,7 +56,7 @@ RequiredModules = @() # dependency is validated/imported by ScriptsToProcess bef
 # RequiredAssemblies = @()
 
 # Script files (.ps1) that are run in the caller's environment prior to importing this module.
-ScriptsToProcess = @('../../../Bootstrap/Initialize-STFoundation.CSharp.ps1')
+ScriptsToProcess = @('../../../Bootstrap/Initialize-STFoundation.CSharp.ps1','Initialize-IntelligenceNative.ps1')
 
 # Type files (.ps1xml) to be loaded when importing this module
 # TypesToProcess = @()

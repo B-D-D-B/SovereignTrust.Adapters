@@ -1,0 +1,13 @@
+# Native Data tests and delivery boundary
+
+The native adapter library uses the accepted Foundation Core021E / SignalGraph3 / NewtonsoftCDE / Logging9 reference family and the existing Windows-x64 SqlClient6.1.7 SDK closure. Build the explicit library and Data.Tests projects with an owned offline feed; do not reference moving Foundation/SignalGraph source projects. Each build's actual adapter DLL must be used by all five Data/Storage modules and test runtimes.
+
+Regular PowerShell test entry points accept `-FoundationSelectionPacket`, `-ReceiptRoot`, `-OutputRoot` and, for deliberate integrity/lifecycle assertions, `-GuardManifest`. The selected native Foundation is an explicit upstream prerequisite under its existing public selection contract. These are test arguments, not adapter startup gates. Normal module imports require no adapter test packet/hash/fresh-process protocol. Repeated same-assembly import is supported.
+
+`Initialize-DataTestFoundation.ps1` invokes the existing public Foundation selection path and installs fixture-only deny commands for unqualified auth/provider dispatch. Normal default mapped callbacks still use real module-qualified Foundation exports; the bearer callback is inspected, never invoked offline. `ColdComposition.Data.Tests.ps1` starts without an adapter/test assembly preload, imports Storage first through actual manifests, then Data, and checks one current adapter/Core/SG/SDK assembly family.
+
+`SourceOracle/` contains only the twenty actually loaded original SQL/ADX module/helper scripts from accepted native-compat characterization. Original PowerShell remains read-only. Reviewed native type/caught-Exception/dependency bindings are recorded in `source-map.json`; the delivery SDK-root edit is a test-only relative dependency rebinding. This is source-body-on-native-compat evidence, not full original Foundation backend or authenticated provider parity.
+
+Historical `SourceProbe.Data.Tests.ps1` and `Characterize.Data.Tests.ps1` executions and source stages remain immutable acceptance references, not new canonical executable files with broken temporary paths. Current regular source/thin/helper cases retain the observed input/reference/schema/getter/cardinality and failure oracles. Helper `All` runs the full maintained eighty-three-purpose set; old partial vectors and corrections are not relabeled fresh runs.
+
+No test opens a real SQL connection, invokes CLI/auth/provider HTTP, changes resources or requires credentials. SQL/ADX B05/B07 live acceptance and external DOC1/Infrastructure/host adoption remain separate. Canonical delivery requires the coordinator's exact guarded write window and independent whole-result acceptance; these files alone authorize no publication, default switch or deployment.

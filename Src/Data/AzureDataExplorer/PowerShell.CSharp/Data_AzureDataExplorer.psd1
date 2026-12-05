@@ -56,7 +56,7 @@ RequiredModules = @() # dependency is validated/imported by ScriptsToProcess bef
 # RequiredAssemblies = @()
 
 # Script files (.ps1) that are run in the caller's environment prior to importing this module.
-ScriptsToProcess = @('../../../Bootstrap/Initialize-STFoundation.CSharp.ps1')
+ScriptsToProcess = @('Initialize-DataNative.ps1')
 
 # Type files (.ps1xml) to be loaded when importing this module
 # TypesToProcess = @()

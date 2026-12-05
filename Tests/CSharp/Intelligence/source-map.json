@@ -1,0 +1,626 @@
+{
+  "Qualification": "SourceBodyNativeCompat; not original PowerShell Foundation backend",
+  "RuntimePacket": "Explicit -SelectionPacket argument from New-IntelligenceTestSelection.ps1; no startup gate",
+  "SourceBinding": [
+    {
+      "DerivativeSha256": "FD0119A0F875AA872DE362E5CA6385860A3D8AF149A65704577E3FAA8AD66180",
+      "OriginalSha256": "AAFCFB1FA8178C363B65531F32C6DA55A15FB6B37B598A924596D5DB52BEE9E2",
+      "Original": "Src/Intelligence/AzureFoundry/PowerShell/Intelligence_AzureFoundry.psm1",
+      "RemovedPrelude": [
+        "using module SignalGraph",
+        ". (Join-Path $PSScriptRoot '../../../Bootstrap/Initialize-STFoundation.ps1')",
+        "Import-STSelectedFoundation -Selection $stSelection"
+      ],
+      "TokenEdits": [
+        {
+          "Kind": "NativeType",
+          "Length": 8,
+          "Start": 364,
+          "Old": "[Signal]",
+          "New": "[SignalGraph.Signal]"
+        },
+        {
+          "Kind": "NativeType",
+          "Length": 8,
+          "Start": 561,
+          "Old": "[Signal]",
+          "New": "[SignalGraph.Signal]"
+        },
+        {
+          "Kind": "NativeType",
+          "Length": 8,
+          "Start": 624,
+          "Old": "[Signal]",
+          "New": "[SignalGraph.Signal]"
+        },
+        {
+          "Kind": "NativeType",
+          "Length": 8,
+          "Start": 1680,
+          "Old": "[Signal]",
+          "New": "[SignalGraph.Signal]"
+        },
+        {
+          "Kind": "NativeType",
+          "Length": 8,
+          "Start": 1774,
+          "Old": "[Signal]",
+          "New": "[SignalGraph.Signal]"
+        },
+        {
+          "Kind": "NativeType",
+          "Length": 8,
+          "Start": 2223,
+          "Old": "[Signal]",
+          "New": "[SignalGraph.Signal]"
+        },
+        {
+          "Kind": "NativeType",
+          "Length": 8,
+          "Start": 2301,
+          "Old": "[Signal]",
+          "New": "[SignalGraph.Signal]"
+        },
+        {
+          "Kind": "NativeType",
+          "Length": 8,
+          "Start": 2361,
+          "Old": "[Signal]",
+          "New": "[SignalGraph.Signal]"
+        },
+        {
+          "Kind": "NativeType",
+          "Length": 8,
+          "Start": 2411,
+          "Old": "[Signal]",
+          "New": "[SignalGraph.Signal]"
+        },
+        {
+          "Kind": "NativeType",
+          "Length": 8,
+          "Start": 15914,
+          "Old": "[Signal]",
+          "New": "[SignalGraph.Signal]"
+        },
+        {
+          "Kind": "NativeType",
+          "Length": 8,
+          "Start": 16946,
+          "Old": "[Signal]",
+          "New": "[SignalGraph.Signal]"
+        },
+        {
+          "Kind": "NativeExceptionBoundary",
+          "Length": 2,
+          "Start": 17691,
+          "Old": "$_",
+          "New": "$_.Exception"
+        }
+      ],
+      "AllOtherText": "Unchanged apart from newline normalization during exact-line prelude removal",
+      "Derivative": "C:\\GitHub\\.st-w5b-18c6bddab74d4fc68954ecd0dea4ab84\\repo\\SovereignTrust.Adapters\\Tests\\CSharp\\Intelligence\\SourceOracle\\AzureFoundry\\Intelligence_AzureFoundry.psm1"
+    },
+    {
+      "DerivativeSha256": "8853BD7DF40302C4C50C39D233560DBBC94BF9AC53BC76FBCD91625F10B042E0",
+      "OriginalSha256": "A4C1319CAB984642B602B0747F9B2F2524A291F5933B88ACE867B8589BAFEE19",
+      "Original": "Src/Intelligence/AzureFoundry/PowerShell/Invoke-AzureFoundryOpenAIResponses.ps1",
+      "RemovedPrelude": [],
+      "TokenEdits": [
+        {
+          "Kind": "NativeType",
+          "Length": 8,
+          "Start": 2919,
+          "Old": "[Signal]",
+          "New": "[SignalGraph.Signal]"
+        },
+        {
+          "Kind": "NativeType",
+          "Length": 8,
+          "Start": 7998,
+          "Old": "[Signal]",
+          "New": "[SignalGraph.Signal]"
+        },
+        {
+          "Kind": "NativeType",
+          "Length": 8,
+          "Start": 13292,
+          "Old": "[Signal]",
+          "New": "[SignalGraph.Signal]"
+        },
+        {
+          "Kind": "NativeType",
+          "Length": 8,
+          "Start": 13319,
+          "Old": "[Signal]",
+          "New": "[SignalGraph.Signal]"
+        },
+        {
+          "Kind": "NativeType",
+          "Length": 8,
+          "Start": 13356,
+          "Old": "[Signal]",
+          "New": "[SignalGraph.Signal]"
+        }
+      ],
+      "AllOtherText": "Unchanged apart from newline normalization during exact-line prelude removal",
+      "Derivative": "C:\\GitHub\\.st-w5b-18c6bddab74d4fc68954ecd0dea4ab84\\repo\\SovereignTrust.Adapters\\Tests\\CSharp\\Intelligence\\SourceOracle\\AzureFoundry\\Invoke-AzureFoundryOpenAIResponses.ps1"
+    },
+    {
+      "DerivativeSha256": "23EC8DCB17A514D878F2BFA0DCD3BE853191952270893823910EDB16974090A6",
+      "OriginalSha256": "23EC8DCB17A514D878F2BFA0DCD3BE853191952270893823910EDB16974090A6",
+      "Original": "Src/Intelligence/CodexCLI/PowerShell/ConvertTo-CodexCLIJsonResult.ps1",
+      "RemovedPrelude": [],
+      "TokenEdits": [],
+      "AllOtherText": "Unchanged apart from newline normalization during exact-line prelude removal",
+      "Derivative": "C:\\GitHub\\.st-w5b-18c6bddab74d4fc68954ecd0dea4ab84\\repo\\SovereignTrust.Adapters\\Tests\\CSharp\\Intelligence\\SourceOracle\\CodexCLI\\ConvertTo-CodexCLIJsonResult.ps1"
+    },
+    {
+      "DerivativeSha256": "BB09A794314981B011D25398353E82B801262E466A4E47023228ACE24CC78189",
+      "OriginalSha256": "CB5AD948572528F06BE4EA0488C7B3E353EF94E0E1679F63AE5A934691D306DD",
+      "Original": "Src/Intelligence/CodexCLI/PowerShell/Intelligence_CodexCLI.ps1",
+      "RemovedPrelude": [],
+      "TokenEdits": [
+        {
+          "Kind": "NativeType",
+          "Length": 8,
+          "Start": 61,
+          "Old": "[Signal]",
+          "New": "[SignalGraph.Signal]"
+        },
+        {
+          "Kind": "NativeType",
+          "Length": 8,
+          "Start": 232,
+          "Old": "[Signal]",
+          "New": "[SignalGraph.Signal]"
+        },
+        {
+          "Kind": "NativeType",
+          "Length": 8,
+          "Start": 294,
+          "Old": "[Signal]",
+          "New": "[SignalGraph.Signal]"
+        },
+        {
+          "Kind": "NativeType",
+          "Length": 8,
+          "Start": 543,
+          "Old": "[Signal]",
+          "New": "[SignalGraph.Signal]"
+        },
+        {
+          "Kind": "NativeType",
+          "Length": 8,
+          "Start": 630,
+          "Old": "[Signal]",
+          "New": "[SignalGraph.Signal]"
+        },
+        {
+          "Kind": "NativeType",
+          "Length": 8,
+          "Start": 996,
+          "Old": "[Signal]",
+          "New": "[SignalGraph.Signal]"
+        },
+        {
+          "Kind": "NativeType",
+          "Length": 8,
+          "Start": 1046,
+          "Old": "[Signal]",
+          "New": "[SignalGraph.Signal]"
+        },
+        {
+          "Kind": "NativeType",
+          "Length": 8,
+          "Start": 1088,
+          "Old": "[Signal]",
+          "New": "[SignalGraph.Signal]"
+        },
+        {
+          "Kind": "NativeType",
+          "Length": 8,
+          "Start": 1131,
+          "Old": "[Signal]",
+          "New": "[SignalGraph.Signal]"
+        }
+      ],
+      "AllOtherText": "Unchanged apart from newline normalization during exact-line prelude removal",
+      "Derivative": "C:\\GitHub\\.st-w5b-18c6bddab74d4fc68954ecd0dea4ab84\\repo\\SovereignTrust.Adapters\\Tests\\CSharp\\Intelligence\\SourceOracle\\CodexCLI\\Intelligence_CodexCLI.ps1"
+    },
+    {
+      "DerivativeSha256": "31AECFADEDE27A2174E2CEDA5F9767EEFF268D74A7ADA48FB0E8F321E1002FE6",
+      "OriginalSha256": "BCB0D5F8E46E8801698659337B79F50A31E69A1C40C1C727A09A01FCF2E80666",
+      "Original": "Src/Intelligence/CodexCLI/PowerShell/Intelligence_CodexCLI.psm1",
+      "RemovedPrelude": [
+        "using module SignalGraph",
+        ". (Join-Path $PSScriptRoot '../../../Bootstrap/Initialize-STFoundation.ps1')",
+        "Import-STSelectedFoundation -Selection $stSelection"
+      ],
+      "TokenEdits": [],
+      "AllOtherText": "Unchanged apart from newline normalization during exact-line prelude removal",
+      "Derivative": "C:\\GitHub\\.st-w5b-18c6bddab74d4fc68954ecd0dea4ab84\\repo\\SovereignTrust.Adapters\\Tests\\CSharp\\Intelligence\\SourceOracle\\CodexCLI\\Intelligence_CodexCLI.psm1"
+    },
+    {
+      "DerivativeSha256": "927021C07BB759409DA15D333A3712741C479D7EF6964AEDD5BB9803E3E55963",
+      "OriginalSha256": "0EA2BF3F3483243BAE924CAFF4CB0962D708E4106FB0577E43DDA640256920CE",
+      "Original": "Src/Intelligence/CodexCLI/PowerShell/Invoke-CodexCLIExecution.ps1",
+      "RemovedPrelude": [],
+      "TokenEdits": [
+        {
+          "Kind": "NativeType",
+          "Length": 8,
+          "Start": 3421,
+          "Old": "[Signal]",
+          "New": "[SignalGraph.Signal]"
+        },
+        {
+          "Kind": "NativeType",
+          "Length": 8,
+          "Start": 4494,
+          "Old": "[Signal]",
+          "New": "[SignalGraph.Signal]"
+        }
+      ],
+      "AllOtherText": "Unchanged apart from newline normalization during exact-line prelude removal",
+      "Derivative": "C:\\GitHub\\.st-w5b-18c6bddab74d4fc68954ecd0dea4ab84\\repo\\SovereignTrust.Adapters\\Tests\\CSharp\\Intelligence\\SourceOracle\\CodexCLI\\Invoke-CodexCLIExecution.ps1"
+    },
+    {
+      "DerivativeSha256": "69D94EF47F38AA29E40D420CC785F1732D1417E06C5418761270ADDA2D743D87",
+      "OriginalSha256": "CA1A70F373E42645D81CB8771A4AD7B70FD4E5681D25C5334CDF8D5C2A67CE1F",
+      "Original": "Src/Intelligence/CodexCLI/PowerShell/Invoke-Intelligence_CodexCLI.ps1",
+      "RemovedPrelude": [],
+      "TokenEdits": [
+        {
+          "Kind": "NativeType",
+          "Length": 8,
+          "Start": 198,
+          "Old": "[Signal]",
+          "New": "[SignalGraph.Signal]"
+        },
+        {
+          "Kind": "NativeType",
+          "Length": 8,
+          "Start": 270,
+          "Old": "[Signal]",
+          "New": "[SignalGraph.Signal]"
+        },
+        {
+          "Kind": "NativeType",
+          "Length": 8,
+          "Start": 307,
+          "Old": "[Signal]",
+          "New": "[SignalGraph.Signal]"
+        },
+        {
+          "Kind": "NativeType",
+          "Length": 8,
+          "Start": 3165,
+          "Old": "[Signal]",
+          "New": "[SignalGraph.Signal]"
+        }
+      ],
+      "AllOtherText": "Unchanged apart from newline normalization during exact-line prelude removal",
+      "Derivative": "C:\\GitHub\\.st-w5b-18c6bddab74d4fc68954ecd0dea4ab84\\repo\\SovereignTrust.Adapters\\Tests\\CSharp\\Intelligence\\SourceOracle\\CodexCLI\\Invoke-Intelligence_CodexCLI.ps1"
+    },
+    {
+      "DerivativeSha256": "07F2E003EF3EB0BFE83CA19890DDA9C7E3D785825D6B26AE741348CDD9454EC7",
+      "OriginalSha256": "07F2E003EF3EB0BFE83CA19890DDA9C7E3D785825D6B26AE741348CDD9454EC7",
+      "Original": "Src/Intelligence/CodexCLI/PowerShell/New-CodexCLIProcess.ps1",
+      "RemovedPrelude": [],
+      "TokenEdits": [],
+      "AllOtherText": "Unchanged apart from newline normalization during exact-line prelude removal",
+      "Derivative": "C:\\GitHub\\.st-w5b-18c6bddab74d4fc68954ecd0dea4ab84\\repo\\SovereignTrust.Adapters\\Tests\\CSharp\\Intelligence\\SourceOracle\\CodexCLI\\New-CodexCLIProcess.ps1"
+    },
+    {
+      "DerivativeSha256": "5D605EBA9FA360870988ED75EEE4B1782D8741F63286FAAFEBBA00617B84CE80",
+      "OriginalSha256": "3F24B67345AD852775DDE2108C1EAE92796F7100CD5D61695A82EE5C8AA632DA",
+      "Original": "Src/Intelligence/CodexCLI/PowerShell/Resolve-CodexCLIMedia.ps1",
+      "RemovedPrelude": [],
+      "TokenEdits": [
+        {
+          "Kind": "NativeType",
+          "Length": 8,
+          "Start": 95,
+          "Old": "[Signal]",
+          "New": "[SignalGraph.Signal]"
+        },
+        {
+          "Kind": "NativeType",
+          "Length": 8,
+          "Start": 6140,
+          "Old": "[Signal]",
+          "New": "[SignalGraph.Signal]"
+        },
+        {
+          "Kind": "NativeType",
+          "Length": 8,
+          "Start": 7102,
+          "Old": "[Signal]",
+          "New": "[SignalGraph.Signal]"
+        },
+        {
+          "Kind": "NativeType",
+          "Length": 8,
+          "Start": 7798,
+          "Old": "[Signal]",
+          "New": "[SignalGraph.Signal]"
+        },
+        {
+          "Kind": "NativeType",
+          "Length": 8,
+          "Start": 8427,
+          "Old": "[Signal]",
+          "New": "[SignalGraph.Signal]"
+        }
+      ],
+      "AllOtherText": "Unchanged apart from newline normalization during exact-line prelude removal",
+      "Derivative": "C:\\GitHub\\.st-w5b-18c6bddab74d4fc68954ecd0dea4ab84\\repo\\SovereignTrust.Adapters\\Tests\\CSharp\\Intelligence\\SourceOracle\\CodexCLI\\Resolve-CodexCLIMedia.ps1"
+    },
+    {
+      "DerivativeSha256": "E2A0E960A91C5862057C0648C1882B958CD390B89D26A3CC6DF9FC2206F51B0C",
+      "OriginalSha256": "9003DD475A1A4574B536E2288658297128C70AE9311B3266B8850477EA3A8BCA",
+      "Original": "Src/Intelligence/CodexCLI/PowerShell/Resolve-CodexCLIPrompt.ps1",
+      "RemovedPrelude": [],
+      "TokenEdits": [
+        {
+          "Kind": "NativeType",
+          "Length": 8,
+          "Start": 122,
+          "Old": "[Signal]",
+          "New": "[SignalGraph.Signal]"
+        },
+        {
+          "Kind": "NativeType",
+          "Length": 8,
+          "Start": 1292,
+          "Old": "[Signal]",
+          "New": "[SignalGraph.Signal]"
+        },
+        {
+          "Kind": "NativeType",
+          "Length": 8,
+          "Start": 10721,
+          "Old": "[Signal]",
+          "New": "[SignalGraph.Signal]"
+        }
+      ],
+      "AllOtherText": "Unchanged apart from newline normalization during exact-line prelude removal",
+      "Derivative": "C:\\GitHub\\.st-w5b-18c6bddab74d4fc68954ecd0dea4ab84\\repo\\SovereignTrust.Adapters\\Tests\\CSharp\\Intelligence\\SourceOracle\\CodexCLI\\Resolve-CodexCLIPrompt.ps1"
+    },
+    {
+      "DerivativeSha256": "DC038FD36AC34CE40E2FF38250F4D075C48D08152F47948434267C712C00C74F",
+      "OriginalSha256": "998E7E241DCF59A8FB1D3C7F250FC972CD1D9197A121776CC5E101D1AB5DD7BD",
+      "Original": "Src/Intelligence/CodexCLI/PowerShell/Resolve-CodexCLIRuntime.ps1",
+      "RemovedPrelude": [],
+      "TokenEdits": [
+        {
+          "Kind": "NativeType",
+          "Length": 8,
+          "Start": 89,
+          "Old": "[Signal]",
+          "New": "[SignalGraph.Signal]"
+        },
+        {
+          "Kind": "NativeType",
+          "Length": 8,
+          "Start": 669,
+          "Old": "[Signal]",
+          "New": "[SignalGraph.Signal]"
+        },
+        {
+          "Kind": "NativeType",
+          "Length": 8,
+          "Start": 1407,
+          "Old": "[Signal]",
+          "New": "[SignalGraph.Signal]"
+        },
+        {
+          "Kind": "NativeType",
+          "Length": 8,
+          "Start": 1995,
+          "Old": "[Signal]",
+          "New": "[SignalGraph.Signal]"
+        },
+        {
+          "Kind": "NativeType",
+          "Length": 8,
+          "Start": 3246,
+          "Old": "[Signal]",
+          "New": "[SignalGraph.Signal]"
+        },
+        {
+          "Kind": "NativeType",
+          "Length": 8,
+          "Start": 3818,
+          "Old": "[Signal]",
+          "New": "[SignalGraph.Signal]"
+        },
+        {
+          "Kind": "NativeType",
+          "Length": 8,
+          "Start": 5083,
+          "Old": "[Signal]",
+          "New": "[SignalGraph.Signal]"
+        }
+      ],
+      "AllOtherText": "Unchanged apart from newline normalization during exact-line prelude removal",
+      "Derivative": "C:\\GitHub\\.st-w5b-18c6bddab74d4fc68954ecd0dea4ab84\\repo\\SovereignTrust.Adapters\\Tests\\CSharp\\Intelligence\\SourceOracle\\CodexCLI\\Resolve-CodexCLIRuntime.ps1"
+    },
+    {
+      "DerivativeSha256": "50E4E2BE0C772292420DEBDB7634833EC15E29EDDD0A9F711991FC3204F56DA9",
+      "OriginalSha256": "3852B3F8AA12B9667A991FA25C9C85465F9E2EA9354CC966D4F149396630A35E",
+      "Original": "Src/Intelligence/OpenAI/PowerShell/Intelligence_OpenAI.psm1",
+      "RemovedPrelude": [
+        "using module SignalGraph",
+        ". (Join-Path $PSScriptRoot '../../../Bootstrap/Initialize-STFoundation.ps1')",
+        "Import-STSelectedFoundation -Selection $stSelection"
+      ],
+      "TokenEdits": [
+        {
+          "Kind": "NativeType",
+          "Length": 8,
+          "Start": 1240,
+          "Old": "[Signal]",
+          "New": "[SignalGraph.Signal]"
+        },
+        {
+          "Kind": "NativeType",
+          "Length": 8,
+          "Start": 1403,
+          "Old": "[Signal]",
+          "New": "[SignalGraph.Signal]"
+        },
+        {
+          "Kind": "NativeType",
+          "Length": 8,
+          "Start": 1458,
+          "Old": "[Signal]",
+          "New": "[SignalGraph.Signal]"
+        },
+        {
+          "Kind": "NativeType",
+          "Length": 8,
+          "Start": 2134,
+          "Old": "[Signal]",
+          "New": "[SignalGraph.Signal]"
+        },
+        {
+          "Kind": "NativeType",
+          "Length": 8,
+          "Start": 2220,
+          "Old": "[Signal]",
+          "New": "[SignalGraph.Signal]"
+        },
+        {
+          "Kind": "NativeType",
+          "Length": 8,
+          "Start": 2503,
+          "Old": "[Signal]",
+          "New": "[SignalGraph.Signal]"
+        },
+        {
+          "Kind": "NativeType",
+          "Length": 8,
+          "Start": 2553,
+          "Old": "[Signal]",
+          "New": "[SignalGraph.Signal]"
+        },
+        {
+          "Kind": "NativeType",
+          "Length": 8,
+          "Start": 2595,
+          "Old": "[Signal]",
+          "New": "[SignalGraph.Signal]"
+        },
+        {
+          "Kind": "NativeType",
+          "Length": 8,
+          "Start": 2638,
+          "Old": "[Signal]",
+          "New": "[SignalGraph.Signal]"
+        },
+        {
+          "Kind": "NativeType",
+          "Length": 8,
+          "Start": 12469,
+          "Old": "[Signal]",
+          "New": "[SignalGraph.Signal]"
+        }
+      ],
+      "AllOtherText": "Unchanged apart from newline normalization during exact-line prelude removal",
+      "Derivative": "C:\\GitHub\\.st-w5b-18c6bddab74d4fc68954ecd0dea4ab84\\repo\\SovereignTrust.Adapters\\Tests\\CSharp\\Intelligence\\SourceOracle\\OpenAI\\Intelligence_OpenAI.psm1"
+    },
+    {
+      "DerivativeSha256": "24E78D1DCC2F1EFAC65EA23C59DF941742A879965AEAE3B1E36817505C42252C",
+      "OriginalSha256": "2B22906C7E33CDF21F52BED7C7E47424BF1478226F837F743ED903B07CD40A96",
+      "Original": "Src/Intelligence/OpenAI/PowerShell/Invoke-OpenAIResponses.ps1",
+      "RemovedPrelude": [],
+      "TokenEdits": [
+        {
+          "Kind": "NativeType",
+          "Length": 8,
+          "Start": 373,
+          "Old": "[Signal]",
+          "New": "[SignalGraph.Signal]"
+        },
+        {
+          "Kind": "NativeType",
+          "Length": 8,
+          "Start": 5655,
+          "Old": "[Signal]",
+          "New": "[SignalGraph.Signal]"
+        },
+        {
+          "Kind": "NativeType",
+          "Length": 8,
+          "Start": 5744,
+          "Old": "[Signal]",
+          "New": "[SignalGraph.Signal]"
+        }
+      ],
+      "AllOtherText": "Unchanged apart from newline normalization during exact-line prelude removal",
+      "Derivative": "C:\\GitHub\\.st-w5b-18c6bddab74d4fc68954ecd0dea4ab84\\repo\\SovereignTrust.Adapters\\Tests\\CSharp\\Intelligence\\SourceOracle\\OpenAI\\Invoke-OpenAIResponses.ps1"
+    },
+    {
+      "DerivativeSha256": "2C4E7687077E14F4B99362D04DD998C73A99A3D50D84176FC743813E4EB0EF62",
+      "OriginalSha256": "E056D19E4F0FF947F9C28A43DA8A57C8E197F2E2C6C7C900CB7E763FCEEE9A75",
+      "Original": "Src/Intelligence/OpenAI/PowerShell/Resolve-OpenAIV2Settings.ps1",
+      "RemovedPrelude": [],
+      "TokenEdits": [
+        {
+          "Kind": "NativeType",
+          "Length": 8,
+          "Start": 506,
+          "Old": "[Signal]",
+          "New": "[SignalGraph.Signal]"
+        }
+      ],
+      "AllOtherText": "Unchanged apart from newline normalization during exact-line prelude removal",
+      "Derivative": "C:\\GitHub\\.st-w5b-18c6bddab74d4fc68954ecd0dea4ab84\\repo\\SovereignTrust.Adapters\\Tests\\CSharp\\Intelligence\\SourceOracle\\OpenAI\\Resolve-OpenAIV2Settings.ps1"
+    }
+  ],
+  "NativeSha256": "906BE54A82156B7F826784B5DCE573643C62A94D1B3EDED2A5CE0FDF72B40DC5",
+  "CaseBinding": [
+    {
+      "OriginalSha256": "F99D6A9FF0DA9D3212BA31D1D9CB58CF1904694C67B2F093A8F40C7E79BFAC26",
+      "DerivativeSha256": "3923643A488323E93C4C1B383783CA6883113DD30D9EBF19F5A53F747E1FD86D",
+      "Changes": "Only native Signal qualifiers, test Assert reporter, native-selected source-oracle import; original assertions/business unchanged",
+      "Original": "Tests/OpenAIResponses.Tests.ps1",
+      "Derivative": "Tests/CSharp/Intelligence/SourceCases/OpenAIResponses.Tests.ps1"
+    },
+    {
+      "OriginalSha256": "F52253F9B91371EE5992B68558BB20B915F737AE28FD252861C9A2BA60B60140",
+      "DerivativeSha256": "4DACCF15F112254141BD13553ADF025BE43FF5E41D58FC07066C87B5894CAEC6",
+      "Changes": "Only native Signal qualifiers, test Assert reporter, native-selected source-oracle import; original assertions/business unchanged",
+      "Original": "Tests/OpenAIImageSend.Tests.ps1",
+      "Derivative": "Tests/CSharp/Intelligence/SourceCases/OpenAIImageSend.Tests.ps1"
+    },
+    {
+      "OriginalSha256": "FEE549DD1CBDB1E0FE4C71F9A649DDE3B21D764F91A4854AAC2D4A80CA6B933E",
+      "DerivativeSha256": "5CF9FEFBA8C82C59D507F7924E48FB445959402B49B639619D671BE39B8AAC48",
+      "Changes": "Only native Signal qualifiers, test Assert reporter, native-selected source-oracle import; original assertions/business unchanged",
+      "Original": "Tests/FoundryProfiles.Tests.ps1",
+      "Derivative": "Tests/CSharp/Intelligence/SourceCases/FoundryProfiles.Tests.ps1"
+    },
+    {
+      "OriginalSha256": "891D856A9A9377919E2D2F7775EFF666126F84E150151AE3DF21340E00150AC9",
+      "DerivativeSha256": "0763633EC13634B60426F51451371E146F7431BF7EBAE1A7F8CEA73FE9A1A9A4",
+      "Changes": "Only native Signal qualifiers, test Assert reporter, native-selected source-oracle import; original assertions/business unchanged",
+      "Original": "Tests/FoundryImageSend.Tests.ps1",
+      "Derivative": "Tests/CSharp/Intelligence/SourceCases/FoundryImageSend.Tests.ps1"
+    }
+  ],
+  "HistoricalEpochs": {
+    "Native": "906BE54A82156B7F826784B5DCE573643C62A94D1B3EDED2A5CE0FDF72B40DC5",
+    "PrivateResult": "ED8BC26D01CC5BA1338852885D41C97D3BEA4063D7831067A607A3CF09E651F8",
+    "CorrectionResult": "5DC30AF3FA3854F9BE9E1688D4B247AE11084500B92FA34F1CCE8BA77592720F"
+  },
+  "DeliveryChanges": {
+    "Home": "Focused.Source.Tests.ps1 HOME->caseHome, accepted39+7 unchanged oracles",
+    "ArgumentContract": "RepositoryRoot/SourceOracleRoot/SelectionPacket/FixtureCliPath/ResourceRoot/OutputRoot; no private absolute runtime dependency",
+    "EmptySourceCase": "SourceCases/OpenAIResponses.Tests.ps1 only emptyHandled.Failure expected true/noresult under5774",
+    "UnexecutedLegacyTail": "SourceCases/OpenAIResponses legacy tail beyond qualified27 is not newly runtime accepted by delivery",
+    "ExplicitPreload": "Focused.Thin.Tests.ps1 loads preceding built Intelligence.Tests.dll before Focused.dll",
+    "CurrentDerivativeSha256": "A18CE35A8F8A0206A4F9496A40DB68669707F20142B8CBE3A021C8713989F016"
+  }
+}

@@ -1,0 +1,712 @@
+[
+  {
+    "AcceptedSpanRecords": [
+      {
+        "Target": "C:/GitHub/SiliconDreamArtists/SovereignTrust.Foundation/Documentation/Projects/Working/logs/ADAPT-CONVERT-01/W6/run01/candidate/SovereignTrust.Adapters/Tests/CSharp/Lifecycle/source-oracle/Conduction/Conduction_ST.psm1",
+        "Spans": [
+          {
+            "Cause": "Native public type qualification",
+            "Old": "[Signal]",
+            "Length": 8,
+            "New": "[SignalGraph.Signal]",
+            "Start": 522
+          },
+          {
+            "Cause": "Native public type qualification",
+            "Old": "[Signal]",
+            "Length": 8,
+            "New": "[SignalGraph.Signal]",
+            "Start": 677
+          },
+          {
+            "Cause": "Native public type qualification",
+            "Old": "[Signal]",
+            "Length": 8,
+            "New": "[SignalGraph.Signal]",
+            "Start": 740
+          },
+          {
+            "Cause": "Native public type qualification",
+            "Old": "[Signal]",
+            "Length": 8,
+            "New": "[SignalGraph.Signal]",
+            "Start": 1380
+          },
+          {
+            "Cause": "Native public type qualification",
+            "Old": "[Signal]",
+            "Length": 8,
+            "New": "[SignalGraph.Signal]",
+            "Start": 1462
+          },
+          {
+            "Cause": "Native public type qualification",
+            "Old": "[Signal]",
+            "Length": 8,
+            "New": "[SignalGraph.Signal]",
+            "Start": 1953
+          },
+          {
+            "Cause": "Native public type qualification",
+            "Old": "[Signal]",
+            "Length": 8,
+            "New": "[SignalGraph.Signal]",
+            "Start": 2002
+          },
+          {
+            "Cause": "Native public type qualification",
+            "Old": "[Signal]",
+            "Length": 8,
+            "New": "[SignalGraph.Signal]",
+            "Start": 2044
+          },
+          {
+            "Cause": "Native public type qualification",
+            "Old": "[Signal]",
+            "Length": 8,
+            "New": "[SignalGraph.Signal]",
+            "Start": 2154
+          },
+          {
+            "Cause": "Native explicit prerequisite replaces original engine/bootstrap",
+            "Old": ". (Join-Path $PSScriptRoot '../../../Bootstrap/Initialize-STFoundation.ps1')",
+            "Length": 76,
+            "New": "",
+            "Start": 102
+          },
+          {
+            "Cause": "Native explicit prerequisite replaces original engine/bootstrap",
+            "Old": "Import-STSelectedFoundation -Selection $stSelection",
+            "Length": 51,
+            "New": "",
+            "Start": 180
+          },
+          {
+            "Cause": "Native SG selection",
+            "Old": "using module SignalGraph",
+            "Length": 24,
+            "New": "",
+            "Start": 0
+          }
+        ],
+        "UnrelatedTextUnchanged": true,
+        "SourceSha256": "3FC8AE363D64D08C719B67A42674C7EC6E5E01985B151DFD8397614C2736FBB4",
+        "Source": "C:/GitHub/SiliconDreamArtists/SovereignTrust.Adapters/Src/Conduction/ST/PowerShell/Conduction_ST.psm1",
+        "DeferredTypeDiagnostics": [
+          "TypeNotFound",
+          "TypeNotFound",
+          "TypeNotFound",
+          "TypeNotFound",
+          "TypeNotFound",
+          "TypeNotFound",
+          "TypeNotFound",
+          "TypeNotFound",
+          "TypeNotFound"
+        ],
+        "TargetSha256": "FC93C441DE283E20661CB38E72F5C9FDDC78475BF7FF65774CE0330679EE6920"
+      },
+      {
+        "PriorHash": "FC93C441DE283E20661CB38E72F5C9FDDC78475BF7FF65774CE0330679EE6920",
+        "Spans": [
+          {
+            "Start": 2891,
+            "New": "$_.Exception",
+            "Old": "$_",
+            "Length": 2,
+            "Cause": "Reviewed native caughtException boundary, no business text change"
+          }
+        ],
+        "Prior": "C:\\GitHub\\SiliconDreamArtists\\SovereignTrust.Foundation\\Documentation\\Projects\\Working\\logs\\ADAPT-CONVERT-01\\W6\\run01\\candidate\\SovereignTrust.Adapters\\Tests\\CSharp\\Lifecycle\\source-oracle\\Conduction\\Conduction_ST.psm1",
+        "TargetHash": "4A55CCA1741E3F289F1BBAE12E6354C0ADDAC871009173107AAC28EF11B0488F",
+        "UnrelatedTextUnchanged": true,
+        "Target": "C:/GitHub/SiliconDreamArtists/SovereignTrust.Foundation/Documentation/Projects/Working/logs/ADAPT-CONVERT-01/W6/run01/candidate/SovereignTrust.Adapters/Tests/CSharp/Lifecycle/source-oracle02/Conduction/Conduction_ST.psm1"
+      }
+    ],
+    "Length": 3157,
+    "SourceDerivative": {
+      "Path": "C:/GitHub/SiliconDreamArtists/SovereignTrust.Foundation/Documentation/Projects/Working/logs/ADAPT-CONVERT-01/W6/run03/candidate/SovereignTrust.Adapters/Tests/CSharp/Lifecycle/source-oracle02/Conduction/Conduction_ST.psm1",
+      "Sha256": "4A55CCA1741E3F289F1BBAE12E6354C0ADDAC871009173107AAC28EF11B0488F",
+      "Length": 3157
+    },
+    "Limit": "SourceBodyNativeCompat typed-native/caughtException only; not original full backend equivalence",
+    "Sha256": "4A55CCA1741E3F289F1BBAE12E6354C0ADDAC871009173107AAC28EF11B0488F",
+    "TargetPath": "source-oracle/Conduction/Conduction_ST.psm1"
+  },
+  {
+    "AcceptedSpanRecords": [
+      {
+        "Target": "C:/GitHub/SiliconDreamArtists/SovereignTrust.Foundation/Documentation/Projects/Working/logs/ADAPT-CONVERT-01/W6/run01/candidate/SovereignTrust.Adapters/Tests/CSharp/Lifecycle/source-oracle/Conduction/Invoke-Conduction_ST_GetNextPhaseSet.ps1",
+        "Spans": [
+          {
+            "Cause": "Native public type qualification",
+            "Old": "[Signal]",
+            "Length": 8,
+            "New": "[SignalGraph.Signal]",
+            "Start": 313
+          },
+          {
+            "Cause": "Native public type qualification",
+            "Old": "[Signal]",
+            "Length": 8,
+            "New": "[SignalGraph.Signal]",
+            "Start": 351
+          },
+          {
+            "Cause": "Native public type qualification",
+            "Old": "[Signal]",
+            "Length": 8,
+            "New": "[SignalGraph.Signal]",
+            "Start": 403
+          }
+        ],
+        "UnrelatedTextUnchanged": true,
+        "SourceSha256": "7A7470EFE8F0E0200EC1CA296E6E128327240EF3171516D15A3F7D712C80AD19",
+        "Source": "C:/GitHub/SiliconDreamArtists/SovereignTrust.Adapters/Src/Conduction/ST/PowerShell/Invoke-Conduction_ST_GetNextPhaseSet.ps1",
+        "DeferredTypeDiagnostics": [],
+        "TargetSha256": "D5A57C30AB45557AF0CB84637809DBCB99A5498D11CA8096FE9CC7636D17B446"
+      },
+      {
+        "PriorHash": "D5A57C30AB45557AF0CB84637809DBCB99A5498D11CA8096FE9CC7636D17B446",
+        "Spans": [],
+        "Prior": "C:\\GitHub\\SiliconDreamArtists\\SovereignTrust.Foundation\\Documentation\\Projects\\Working\\logs\\ADAPT-CONVERT-01\\W6\\run01\\candidate\\SovereignTrust.Adapters\\Tests\\CSharp\\Lifecycle\\source-oracle\\Conduction\\Invoke-Conduction_ST_GetNextPhaseSet.ps1",
+        "TargetHash": "D5A57C30AB45557AF0CB84637809DBCB99A5498D11CA8096FE9CC7636D17B446",
+        "UnrelatedTextUnchanged": true,
+        "Target": "C:/GitHub/SiliconDreamArtists/SovereignTrust.Foundation/Documentation/Projects/Working/logs/ADAPT-CONVERT-01/W6/run01/candidate/SovereignTrust.Adapters/Tests/CSharp/Lifecycle/source-oracle02/Conduction/Invoke-Conduction_ST_GetNextPhaseSet.ps1"
+      }
+    ],
+    "Length": 4562,
+    "SourceDerivative": {
+      "Path": "C:/GitHub/SiliconDreamArtists/SovereignTrust.Foundation/Documentation/Projects/Working/logs/ADAPT-CONVERT-01/W6/run03/candidate/SovereignTrust.Adapters/Tests/CSharp/Lifecycle/source-oracle02/Conduction/Invoke-Conduction_ST_GetNextPhaseSet.ps1",
+      "Sha256": "D5A57C30AB45557AF0CB84637809DBCB99A5498D11CA8096FE9CC7636D17B446",
+      "Length": 4562
+    },
+    "Limit": "SourceBodyNativeCompat typed-native/caughtException only; not original full backend equivalence",
+    "Sha256": "D5A57C30AB45557AF0CB84637809DBCB99A5498D11CA8096FE9CC7636D17B446",
+    "TargetPath": "source-oracle/Conduction/Invoke-Conduction_ST_GetNextPhaseSet.ps1"
+  },
+  {
+    "AcceptedSpanRecords": [
+      {
+        "Target": "C:/GitHub/SiliconDreamArtists/SovereignTrust.Foundation/Documentation/Projects/Working/logs/ADAPT-CONVERT-01/W6/run01/candidate/SovereignTrust.Adapters/Tests/CSharp/Lifecycle/source-oracle/Conduction/Invoke-Conduction_ST.ps1",
+        "Spans": [
+          {
+            "Cause": "Native public type qualification",
+            "Old": "[Signal]",
+            "Length": 8,
+            "New": "[SignalGraph.Signal]",
+            "Start": 54
+          },
+          {
+            "Cause": "Native public type qualification",
+            "Old": "[Signal]",
+            "Length": 8,
+            "New": "[SignalGraph.Signal]",
+            "Start": 158
+          },
+          {
+            "Cause": "Native public type qualification",
+            "Old": "[Signal]",
+            "Length": 8,
+            "New": "[SignalGraph.Signal]",
+            "Start": 204
+          },
+          {
+            "Cause": "Native public type qualification",
+            "Old": "[Signal]",
+            "Length": 8,
+            "New": "[SignalGraph.Signal]",
+            "Start": 525
+          },
+          {
+            "Cause": "Native public type qualification",
+            "Old": "[Signal]",
+            "Length": 8,
+            "New": "[SignalGraph.Signal]",
+            "Start": 1945
+          },
+          {
+            "Cause": "Native public type qualification",
+            "Old": "[Signal]",
+            "Length": 8,
+            "New": "[SignalGraph.Signal]",
+            "Start": 2740
+          },
+          {
+            "Cause": "Native public type qualification",
+            "Old": "[Signal]",
+            "Length": 8,
+            "New": "[SignalGraph.Signal]",
+            "Start": 2784
+          },
+          {
+            "Cause": "Native public type qualification",
+            "Old": "[Signal]",
+            "Length": 8,
+            "New": "[SignalGraph.Signal]",
+            "Start": 2820
+          },
+          {
+            "Cause": "Native public type qualification",
+            "Old": "[Signal]",
+            "Length": 8,
+            "New": "[SignalGraph.Signal]",
+            "Start": 2862
+          },
+          {
+            "Cause": "Native public type qualification",
+            "Old": "[Signal]",
+            "Length": 8,
+            "New": "[SignalGraph.Signal]",
+            "Start": 2906
+          },
+          {
+            "Cause": "Native public type qualification",
+            "Old": "[Signal]",
+            "Length": 8,
+            "New": "[SignalGraph.Signal]",
+            "Start": 3477
+          }
+        ],
+        "UnrelatedTextUnchanged": true,
+        "SourceSha256": "CA79AD924DB3E92ECA27EA234605AC347ADC830294252A129A466ECE7BBC401E",
+        "Source": "C:/GitHub/SiliconDreamArtists/SovereignTrust.Adapters/Src/Conduction/ST/PowerShell/Invoke-Conduction_ST.ps1",
+        "DeferredTypeDiagnostics": [],
+        "TargetSha256": "E06AAB691C8D220A45FDA38BAB3941C27FFE1D1078B78B9E214CB216CC133853"
+      },
+      {
+        "PriorHash": "E06AAB691C8D220A45FDA38BAB3941C27FFE1D1078B78B9E214CB216CC133853",
+        "Spans": [
+          {
+            "Start": 5969,
+            "New": "$_.Exception",
+            "Old": "$_",
+            "Length": 2,
+            "Cause": "Reviewed native caughtException boundary, no business text change"
+          }
+        ],
+        "Prior": "C:\\GitHub\\SiliconDreamArtists\\SovereignTrust.Foundation\\Documentation\\Projects\\Working\\logs\\ADAPT-CONVERT-01\\W6\\run01\\candidate\\SovereignTrust.Adapters\\Tests\\CSharp\\Lifecycle\\source-oracle\\Conduction\\Invoke-Conduction_ST.ps1",
+        "TargetHash": "D4EB00D5CE7BD5749970FB9DF53DF2DEDD7A2EF3259581A553A8A6A3B3425E5E",
+        "UnrelatedTextUnchanged": true,
+        "Target": "C:/GitHub/SiliconDreamArtists/SovereignTrust.Foundation/Documentation/Projects/Working/logs/ADAPT-CONVERT-01/W6/run01/candidate/SovereignTrust.Adapters/Tests/CSharp/Lifecycle/source-oracle02/Conduction/Invoke-Conduction_ST.ps1"
+      }
+    ],
+    "Length": 6022,
+    "SourceDerivative": {
+      "Path": "C:/GitHub/SiliconDreamArtists/SovereignTrust.Foundation/Documentation/Projects/Working/logs/ADAPT-CONVERT-01/W6/run03/candidate/SovereignTrust.Adapters/Tests/CSharp/Lifecycle/source-oracle02/Conduction/Invoke-Conduction_ST.ps1",
+      "Sha256": "D4EB00D5CE7BD5749970FB9DF53DF2DEDD7A2EF3259581A553A8A6A3B3425E5E",
+      "Length": 6022
+    },
+    "Limit": "SourceBodyNativeCompat typed-native/caughtException only; not original full backend equivalence",
+    "Sha256": "D4EB00D5CE7BD5749970FB9DF53DF2DEDD7A2EF3259581A553A8A6A3B3425E5E",
+    "TargetPath": "source-oracle/Conduction/Invoke-Conduction_ST.ps1"
+  },
+  {
+    "AcceptedSpanRecords": [
+      {
+        "Target": "C:/GitHub/SiliconDreamArtists/SovereignTrust.Foundation/Documentation/Projects/Working/logs/ADAPT-CONVERT-01/W6/run01/candidate/SovereignTrust.Adapters/Tests/CSharp/Lifecycle/source-oracle/Conduction/Invoke-ConductionPhase.ps1",
+        "Spans": [
+          {
+            "Cause": "Native public type qualification",
+            "Old": "[Signal]",
+            "Length": 8,
+            "New": "[SignalGraph.Signal]",
+            "Start": 143
+          },
+          {
+            "Cause": "Native public type qualification",
+            "Old": "[Signal]",
+            "Length": 8,
+            "New": "[SignalGraph.Signal]",
+            "Start": 286
+          },
+          {
+            "Cause": "Native public type qualification",
+            "Old": "[Signal]",
+            "Length": 8,
+            "New": "[SignalGraph.Signal]",
+            "Start": 1359
+          },
+          {
+            "Cause": "Native public type qualification",
+            "Old": "[Signal]",
+            "Length": 8,
+            "New": "[SignalGraph.Signal]",
+            "Start": 4409
+          },
+          {
+            "Cause": "Native public type qualification",
+            "Old": "[Signal]",
+            "Length": 8,
+            "New": "[SignalGraph.Signal]",
+            "Start": 4487
+          },
+          {
+            "Cause": "Native public type qualification",
+            "Old": "[Signal]",
+            "Length": 8,
+            "New": "[SignalGraph.Signal]",
+            "Start": 4670
+          },
+          {
+            "Cause": "Native public type qualification",
+            "Old": "[Signal]",
+            "Length": 8,
+            "New": "[SignalGraph.Signal]",
+            "Start": 6276
+          },
+          {
+            "Cause": "Native public type qualification",
+            "Old": "[Signal]",
+            "Length": 8,
+            "New": "[SignalGraph.Signal]",
+            "Start": 6376
+          },
+          {
+            "Cause": "Native public type qualification",
+            "Old": "[Signal]",
+            "Length": 8,
+            "New": "[SignalGraph.Signal]",
+            "Start": 6431
+          },
+          {
+            "Cause": "Native public type qualification",
+            "Old": "[Signal]",
+            "Length": 8,
+            "New": "[SignalGraph.Signal]",
+            "Start": 10600
+          }
+        ],
+        "UnrelatedTextUnchanged": true,
+        "SourceSha256": "0957F1E337DEDF9E11880751368886410F7DC5C6F29D005A08ADF91AD82CAE7F",
+        "Source": "C:/GitHub/SiliconDreamArtists/SovereignTrust.Adapters/Src/Conduction/ST/PowerShell/Invoke-ConductionPhase.ps1",
+        "DeferredTypeDiagnostics": [],
+        "TargetSha256": "BBF7939DFC288D3C93C09630C9AEEA6E661F593296FDC967147E36E605770D4B"
+      },
+      {
+        "PriorHash": "BBF7939DFC288D3C93C09630C9AEEA6E661F593296FDC967147E36E605770D4B",
+        "Spans": [
+          {
+            "Start": 15986,
+            "New": "$_.Exception",
+            "Old": "$_",
+            "Length": 2,
+            "Cause": "Reviewed native caughtException boundary, no business text change"
+          }
+        ],
+        "Prior": "C:\\GitHub\\SiliconDreamArtists\\SovereignTrust.Foundation\\Documentation\\Projects\\Working\\logs\\ADAPT-CONVERT-01\\W6\\run01\\candidate\\SovereignTrust.Adapters\\Tests\\CSharp\\Lifecycle\\source-oracle\\Conduction\\Invoke-ConductionPhase.ps1",
+        "TargetHash": "DF2E96F75A05126A096DA53BC9B6A9AC5C1D11F9ACDB68B0C5228006FD9E54E9",
+        "UnrelatedTextUnchanged": true,
+        "Target": "C:/GitHub/SiliconDreamArtists/SovereignTrust.Foundation/Documentation/Projects/Working/logs/ADAPT-CONVERT-01/W6/run01/candidate/SovereignTrust.Adapters/Tests/CSharp/Lifecycle/source-oracle02/Conduction/Invoke-ConductionPhase.ps1"
+      }
+    ],
+    "Length": 16170,
+    "SourceDerivative": {
+      "Path": "C:/GitHub/SiliconDreamArtists/SovereignTrust.Foundation/Documentation/Projects/Working/logs/ADAPT-CONVERT-01/W6/run03/candidate/SovereignTrust.Adapters/Tests/CSharp/Lifecycle/source-oracle02/Conduction/Invoke-ConductionPhase.ps1",
+      "Sha256": "DF2E96F75A05126A096DA53BC9B6A9AC5C1D11F9ACDB68B0C5228006FD9E54E9",
+      "Length": 16170
+    },
+    "Limit": "SourceBodyNativeCompat typed-native/caughtException only; not original full backend equivalence",
+    "Sha256": "DF2E96F75A05126A096DA53BC9B6A9AC5C1D11F9ACDB68B0C5228006FD9E54E9",
+    "TargetPath": "source-oracle/Conduction/Invoke-ConductionPhase.ps1"
+  },
+  {
+    "AcceptedSpanRecords": [
+      {
+        "Target": "C:/GitHub/SiliconDreamArtists/SovereignTrust.Foundation/Documentation/Projects/Working/logs/ADAPT-CONVERT-01/W6/run01/candidate/SovereignTrust.Adapters/Tests/CSharp/Lifecycle/source-oracle/Conduction/Resolve-Function.ps1",
+        "Spans": [
+          {
+            "Cause": "Native public type qualification",
+            "Old": "[Signal]",
+            "Length": 8,
+            "New": "[SignalGraph.Signal]",
+            "Start": 179
+          }
+        ],
+        "UnrelatedTextUnchanged": true,
+        "SourceSha256": "813FEE73C58F72B9A85C5D0F29E67C3E33C1C92437C62C38AB776CCA9A391F17",
+        "Source": "C:/GitHub/SiliconDreamArtists/SovereignTrust.Adapters/Src/Conduction/ST/PowerShell/Resolve-Function.ps1",
+        "DeferredTypeDiagnostics": [],
+        "TargetSha256": "4BA241AB08749482D691BDF0F0CEF9DF428A63A3D9F6E52685678BC1EB24BF81"
+      },
+      {
+        "PriorHash": "4BA241AB08749482D691BDF0F0CEF9DF428A63A3D9F6E52685678BC1EB24BF81",
+        "Spans": [
+          {
+            "Start": 997,
+            "New": "$_.Exception",
+            "Old": "$_",
+            "Length": 2,
+            "Cause": "Reviewed native caughtException boundary, no business text change"
+          }
+        ],
+        "Prior": "C:\\GitHub\\SiliconDreamArtists\\SovereignTrust.Foundation\\Documentation\\Projects\\Working\\logs\\ADAPT-CONVERT-01\\W6\\run01\\candidate\\SovereignTrust.Adapters\\Tests\\CSharp\\Lifecycle\\source-oracle\\Conduction\\Resolve-Function.ps1",
+        "TargetHash": "398F893565E9B6C3AA49C88ADD12845E72C0588DF8AF7E96283DCB370E9DE254",
+        "UnrelatedTextUnchanged": true,
+        "Target": "C:/GitHub/SiliconDreamArtists/SovereignTrust.Foundation/Documentation/Projects/Working/logs/ADAPT-CONVERT-01/W6/run01/candidate/SovereignTrust.Adapters/Tests/CSharp/Lifecycle/source-oracle02/Conduction/Resolve-Function.ps1"
+      }
+    ],
+    "Length": 1050,
+    "SourceDerivative": {
+      "Path": "C:/GitHub/SiliconDreamArtists/SovereignTrust.Foundation/Documentation/Projects/Working/logs/ADAPT-CONVERT-01/W6/run03/candidate/SovereignTrust.Adapters/Tests/CSharp/Lifecycle/source-oracle02/Conduction/Resolve-Function.ps1",
+      "Sha256": "398F893565E9B6C3AA49C88ADD12845E72C0588DF8AF7E96283DCB370E9DE254",
+      "Length": 1050
+    },
+    "Limit": "SourceBodyNativeCompat typed-native/caughtException only; not original full backend equivalence",
+    "Sha256": "398F893565E9B6C3AA49C88ADD12845E72C0588DF8AF7E96283DCB370E9DE254",
+    "TargetPath": "source-oracle/Conduction/Resolve-Function.ps1"
+  },
+  {
+    "AcceptedSpanRecords": [
+      {
+        "Target": "C:/GitHub/SiliconDreamArtists/SovereignTrust.Foundation/Documentation/Projects/Working/logs/ADAPT-CONVERT-01/W6/run01/candidate/SovereignTrust.Adapters/Tests/CSharp/Lifecycle/source-oracle/Session/Invoke-Session_ST.ps1",
+        "Spans": [
+          {
+            "Cause": "Native public type qualification",
+            "Old": "[Signal]",
+            "Length": 8,
+            "New": "[SignalGraph.Signal]",
+            "Start": 51
+          },
+          {
+            "Cause": "Native public type qualification",
+            "Old": "[Signal]",
+            "Length": 8,
+            "New": "[SignalGraph.Signal]",
+            "Start": 90
+          },
+          {
+            "Cause": "Native public type qualification",
+            "Old": "[Signal]",
+            "Length": 8,
+            "New": "[SignalGraph.Signal]",
+            "Start": 194
+          },
+          {
+            "Cause": "Native public type qualification",
+            "Old": "[Signal]",
+            "Length": 8,
+            "New": "[SignalGraph.Signal]",
+            "Start": 240
+          }
+        ],
+        "UnrelatedTextUnchanged": true,
+        "SourceSha256": "6AF36D4EE053910EE6DF1F5C4DF54C0807323FCF08FE3B4B9DECD8B8785F4748",
+        "Source": "C:/GitHub/SiliconDreamArtists/SovereignTrust.Adapters/Src/Session/ST/PowerShell/Invoke-Session_ST.ps1",
+        "DeferredTypeDiagnostics": [],
+        "TargetSha256": "22749DA1B58AA9E2911BA5B1CC71641B48237D201DD8B8D88B455C1B1EF56B40"
+      },
+      {
+        "PriorHash": "22749DA1B58AA9E2911BA5B1CC71641B48237D201DD8B8D88B455C1B1EF56B40",
+        "Spans": [],
+        "Prior": "C:\\GitHub\\SiliconDreamArtists\\SovereignTrust.Foundation\\Documentation\\Projects\\Working\\logs\\ADAPT-CONVERT-01\\W6\\run01\\candidate\\SovereignTrust.Adapters\\Tests\\CSharp\\Lifecycle\\source-oracle\\Session\\Invoke-Session_ST.ps1",
+        "TargetHash": "22749DA1B58AA9E2911BA5B1CC71641B48237D201DD8B8D88B455C1B1EF56B40",
+        "UnrelatedTextUnchanged": true,
+        "Target": "C:/GitHub/SiliconDreamArtists/SovereignTrust.Foundation/Documentation/Projects/Working/logs/ADAPT-CONVERT-01/W6/run01/candidate/SovereignTrust.Adapters/Tests/CSharp/Lifecycle/source-oracle02/Session/Invoke-Session_ST.ps1"
+      }
+    ],
+    "Length": 1090,
+    "SourceDerivative": {
+      "Path": "C:/GitHub/SiliconDreamArtists/SovereignTrust.Foundation/Documentation/Projects/Working/logs/ADAPT-CONVERT-01/W6/run03/candidate/SovereignTrust.Adapters/Tests/CSharp/Lifecycle/source-oracle02/Session/Invoke-Session_ST.ps1",
+      "Sha256": "22749DA1B58AA9E2911BA5B1CC71641B48237D201DD8B8D88B455C1B1EF56B40",
+      "Length": 1090
+    },
+    "Limit": "SourceBodyNativeCompat typed-native/caughtException only; not original full backend equivalence",
+    "Sha256": "22749DA1B58AA9E2911BA5B1CC71641B48237D201DD8B8D88B455C1B1EF56B40",
+    "TargetPath": "source-oracle/Session/Invoke-Session_ST.ps1"
+  },
+  {
+    "AcceptedSpanRecords": [
+      {
+        "Target": "C:/GitHub/SiliconDreamArtists/SovereignTrust.Foundation/Documentation/Projects/Working/logs/ADAPT-CONVERT-01/W6/run01/candidate/SovereignTrust.Adapters/Tests/CSharp/Lifecycle/source-oracle/Session/Resolve-Function.ps1",
+        "Spans": [
+          {
+            "Cause": "Native public type qualification",
+            "Old": "[Signal]",
+            "Length": 8,
+            "New": "[SignalGraph.Signal]",
+            "Start": 179
+          }
+        ],
+        "UnrelatedTextUnchanged": true,
+        "SourceSha256": "813FEE73C58F72B9A85C5D0F29E67C3E33C1C92437C62C38AB776CCA9A391F17",
+        "Source": "C:/GitHub/SiliconDreamArtists/SovereignTrust.Adapters/Src/Session/ST/PowerShell/Resolve-Function.ps1",
+        "DeferredTypeDiagnostics": [],
+        "TargetSha256": "4BA241AB08749482D691BDF0F0CEF9DF428A63A3D9F6E52685678BC1EB24BF81"
+      },
+      {
+        "PriorHash": "4BA241AB08749482D691BDF0F0CEF9DF428A63A3D9F6E52685678BC1EB24BF81",
+        "Spans": [
+          {
+            "Start": 997,
+            "New": "$_.Exception",
+            "Old": "$_",
+            "Length": 2,
+            "Cause": "Reviewed native caughtException boundary, no business text change"
+          }
+        ],
+        "Prior": "C:\\GitHub\\SiliconDreamArtists\\SovereignTrust.Foundation\\Documentation\\Projects\\Working\\logs\\ADAPT-CONVERT-01\\W6\\run01\\candidate\\SovereignTrust.Adapters\\Tests\\CSharp\\Lifecycle\\source-oracle\\Session\\Resolve-Function.ps1",
+        "TargetHash": "398F893565E9B6C3AA49C88ADD12845E72C0588DF8AF7E96283DCB370E9DE254",
+        "UnrelatedTextUnchanged": true,
+        "Target": "C:/GitHub/SiliconDreamArtists/SovereignTrust.Foundation/Documentation/Projects/Working/logs/ADAPT-CONVERT-01/W6/run01/candidate/SovereignTrust.Adapters/Tests/CSharp/Lifecycle/source-oracle02/Session/Resolve-Function.ps1"
+      }
+    ],
+    "Length": 1050,
+    "SourceDerivative": {
+      "Path": "C:/GitHub/SiliconDreamArtists/SovereignTrust.Foundation/Documentation/Projects/Working/logs/ADAPT-CONVERT-01/W6/run03/candidate/SovereignTrust.Adapters/Tests/CSharp/Lifecycle/source-oracle02/Session/Resolve-Function.ps1",
+      "Sha256": "398F893565E9B6C3AA49C88ADD12845E72C0588DF8AF7E96283DCB370E9DE254",
+      "Length": 1050
+    },
+    "Limit": "SourceBodyNativeCompat typed-native/caughtException only; not original full backend equivalence",
+    "Sha256": "398F893565E9B6C3AA49C88ADD12845E72C0588DF8AF7E96283DCB370E9DE254",
+    "TargetPath": "source-oracle/Session/Resolve-Function.ps1"
+  },
+  {
+    "AcceptedSpanRecords": [
+      {
+        "Target": "C:/GitHub/SiliconDreamArtists/SovereignTrust.Foundation/Documentation/Projects/Working/logs/ADAPT-CONVERT-01/W6/run01/candidate/SovereignTrust.Adapters/Tests/CSharp/Lifecycle/source-oracle/Session/Session_ST.psm1",
+        "Spans": [
+          {
+            "Cause": "Native public type qualification",
+            "Old": "[Signal]",
+            "Length": 8,
+            "New": "[SignalGraph.Signal]",
+            "Start": 526
+          },
+          {
+            "Cause": "Native public type qualification",
+            "Old": "[Signal]",
+            "Length": 8,
+            "New": "[SignalGraph.Signal]",
+            "Start": 689
+          },
+          {
+            "Cause": "Native public type qualification",
+            "Old": "[Signal]",
+            "Length": 8,
+            "New": "[SignalGraph.Signal]",
+            "Start": 752
+          },
+          {
+            "Cause": "Native public type qualification",
+            "Old": "[Signal]",
+            "Length": 8,
+            "New": "[SignalGraph.Signal]",
+            "Start": 1018
+          },
+          {
+            "Cause": "Native public type qualification",
+            "Old": "[Signal]",
+            "Length": 8,
+            "New": "[SignalGraph.Signal]",
+            "Start": 1097
+          },
+          {
+            "Cause": "Native public type qualification",
+            "Old": "[Signal]",
+            "Length": 8,
+            "New": "[SignalGraph.Signal]",
+            "Start": 1583
+          },
+          {
+            "Cause": "Native public type qualification",
+            "Old": "[Signal]",
+            "Length": 8,
+            "New": "[SignalGraph.Signal]",
+            "Start": 1632
+          },
+          {
+            "Cause": "Native public type qualification",
+            "Old": "[Signal]",
+            "Length": 8,
+            "New": "[SignalGraph.Signal]",
+            "Start": 1671
+          },
+          {
+            "Cause": "Native public type qualification",
+            "Old": "[Signal]",
+            "Length": 8,
+            "New": "[SignalGraph.Signal]",
+            "Start": 1854
+          },
+          {
+            "Cause": "Native explicit prerequisite replaces original engine/bootstrap",
+            "Old": ". (Join-Path $PSScriptRoot '../../../Bootstrap/Initialize-STFoundation.ps1')",
+            "Length": 76,
+            "New": "",
+            "Start": 102
+          },
+          {
+            "Cause": "Native explicit prerequisite replaces original engine/bootstrap",
+            "Old": "Import-STSelectedFoundation -Selection $stSelection",
+            "Length": 51,
+            "New": "",
+            "Start": 180
+          },
+          {
+            "Cause": "Native SG selection",
+            "Old": "using module SignalGraph",
+            "Length": 24,
+            "New": "",
+            "Start": 0
+          }
+        ],
+        "UnrelatedTextUnchanged": true,
+        "SourceSha256": "98DFE03076135FADD44B476A9F1CFE92651646438FA6840C66CF152D1AB03729",
+        "Source": "C:/GitHub/SiliconDreamArtists/SovereignTrust.Adapters/Src/Session/ST/PowerShell/Session_ST.psm1",
+        "DeferredTypeDiagnostics": [
+          "TypeNotFound",
+          "TypeNotFound",
+          "TypeNotFound",
+          "TypeNotFound",
+          "TypeNotFound",
+          "TypeNotFound",
+          "TypeNotFound",
+          "TypeNotFound",
+          "TypeNotFound",
+          "TypeNotFound",
+          "TypeNotFound"
+        ],
+        "TargetSha256": "DE4ED306F32A954B282A9F8279D57977D4AB8015F3425D599BDE67746CCA9A7D"
+      },
+      {
+        "PriorHash": "DE4ED306F32A954B282A9F8279D57977D4AB8015F3425D599BDE67746CCA9A7D",
+        "Spans": [
+          {
+            "Start": 333,
+            "New": "[SovereignTrust.Foundation.Classes.Adapters.MappedSessionAdapter]",
+            "Old": "[MappedSessionAdapter]",
+            "Length": 22,
+            "Cause": "Exact development typed Session public native equivalent"
+          },
+          {
+            "Start": 450,
+            "New": "[SovereignTrust.Foundation.Classes.Adapters.MappedSessionAdapter]",
+            "Old": "[MappedSessionAdapter]",
+            "Length": 22,
+            "Cause": "Exact development typed Session public native equivalent"
+          },
+          {
+            "Start": 3182,
+            "New": "$_.Exception",
+            "Old": "$_",
+            "Length": 2,
+            "Cause": "Reviewed native caughtException boundary, no business text change"
+          }
+        ],
+        "Prior": "C:\\GitHub\\SiliconDreamArtists\\SovereignTrust.Foundation\\Documentation\\Projects\\Working\\logs\\ADAPT-CONVERT-01\\W6\\run01\\candidate\\SovereignTrust.Adapters\\Tests\\CSharp\\Lifecycle\\source-oracle\\Session\\Session_ST.psm1",
+        "TargetHash": "E5F29C830D1380749DD603DE9921DCDB0C22CDCCE24E041A23A4DD796F382BD4",
+        "UnrelatedTextUnchanged": true,
+        "Target": "C:/GitHub/SiliconDreamArtists/SovereignTrust.Foundation/Documentation/Projects/Working/logs/ADAPT-CONVERT-01/W6/run01/candidate/SovereignTrust.Adapters/Tests/CSharp/Lifecycle/source-oracle02/Session/Session_ST.psm1"
+      }
+    ],
+    "Length": 3524,
+    "SourceDerivative": {
+      "Path": "C:/GitHub/SiliconDreamArtists/SovereignTrust.Foundation/Documentation/Projects/Working/logs/ADAPT-CONVERT-01/W6/run03/candidate/SovereignTrust.Adapters/Tests/CSharp/Lifecycle/source-oracle02/Session/Session_ST.psm1",
+      "Sha256": "E5F29C830D1380749DD603DE9921DCDB0C22CDCCE24E041A23A4DD796F382BD4",
+      "Length": 3524
+    },
+    "Limit": "SourceBodyNativeCompat typed-native/caughtException only; not original full backend equivalence",
+    "Sha256": "E5F29C830D1380749DD603DE9921DCDB0C22CDCCE24E041A23A4DD796F382BD4",
+    "TargetPath": "source-oracle/Session/Session_ST.psm1"
+  }
+]

@@ -1,0 +1,398 @@
+{
+  "SchemaVersion": 2,
+  "Agents": [
+    {
+      "Name": "st-test",
+      "Roles": [
+        {
+          "Name": "STIntegrationTest",
+          "IsHostRole": true,
+          "ExpectedResults": [
+            { "Group": "StorageAdapter", "Name": "RemoteContent.WriteContent" },
+            { "Group": "StorageAdapter", "Name": "RemoteContent.ReadContent" },
+            { "Group": "StorageAdapter", "Name": "RemoteContent.DeleteContent" },
+            { "Group": "StorageAdapter", "Name": "RemoteContent.ExistsContent" },
+            { "Group": "StorageAdapter", "Name": "RemoteContent.WriteSource" },
+            { "Group": "StorageAdapter", "Name": "RemoteContent.ReadTarget" },
+            { "Group": "StorageAdapter", "Name": "RemoteContent.DeleteTarget" },
+            { "Group": "StorageAdapter", "Name": "RemoteContent.ExistsTarget" },
+            { "Group": "StorageAdapter", "Name": "RemoteContent.DeleteSource" },
+            { "Group": "StorageAdapter", "Name": "RemoteContent.ExistsSource" },
+            { "Group": "StorageAdapter", "Name": "LocalContent.WriteContent" },
+            { "Group": "StorageAdapter", "Name": "LocalContent.ReadContent" },
+            { "Group": "StorageAdapter", "Name": "LocalContent.DeleteContent" },
+            { "Group": "StorageAdapter", "Name": "LocalContent.ExistsContent" },
+            { "Group": "StorageAdapter", "Name": "LocalContent.WriteSource" },
+            { "Group": "StorageAdapter", "Name": "LocalContent.ReadTarget" },
+            { "Group": "StorageAdapter", "Name": "LocalContent.DeleteTarget" },
+            { "Group": "StorageAdapter", "Name": "LocalContent.ExistsTarget" },
+            { "Group": "StorageAdapter", "Name": "LocalContent.DeleteSource" },
+            { "Group": "StorageAdapter", "Name": "LocalContent.ExistsSource" },
+            { "Group": "StorageAdapter", "Name": "Secrets.WriteContent" },
+            { "Group": "StorageAdapter", "Name": "Secrets.ReadContent" },
+            { "Group": "StorageAdapter", "Name": "Secrets.DeleteContent" },
+            { "Group": "StorageAdapter", "Name": "Secrets.ExistsContent" }
+          ],
+          "EnvironmentConfig": {
+            "SupportParallelism": true
+          },
+          "Plan": {
+            "Name": "ST-Test",
+            "Phases": [
+              {
+                "Name": "FullSuite",
+                "Order": 0,
+                "Steps": [
+                  {
+                    "Name": "LoadTestPlan",
+                    "Description": "Load the STTest plan from the test content plans directory into memory.",
+                    "Order": 0,
+                    "Adapter": "Storage.LocalContent",
+                    "Activity": "Read",
+                    "Container": "plans",
+                    "Resource": "st-test.json",
+                    "Path": "STTest",
+                    "Format": "Json",
+                    "Key": "STTestPlan",
+                    "Config": {
+                      "Break": false
+                    }
+                  },
+                  {
+                    "Name": "InvokeStorageTests",
+                    "Description": "Invoke the loaded storage test phase, which iterates the configured storage adapters.",
+                    "Order": 1,
+                    "Adapter": "Condenser.Plan",
+                    "Activity": "InvokePhase",
+                    "Path": "*.#.STTestPlan.@.Phases.RunTest.Steps",
+                    "ExitAfterAdapter": true,
+                    "Config": {
+                      "Break": false
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          "Adapters": [
+            {
+              "Name": "Modules",
+              "VirtualPath": "SovereignTrust.Adapters.Storage.EmbeddedFileSystem.ModuleRoots.Persistent.Read",
+              "IsMapped": true,
+              "SchemaVersion": 2,
+              "Routes": [
+                { "Key": "primary", "Address": "[Formatter.FilePath.[System.STSourceRoot/]/]" }
+              ]
+            },
+            {
+              "Name": "Secrets",
+              "VirtualPath": "SovereignTrust.Adapters.Storage.AzureKeyVault.Secrets.Persistent.Read",
+              "IsMapped": true,
+              "SchemaVersion": 2,
+              "Resource": [
+                { "Key": "vault", "Vault": "sda-test" }
+              ],
+              "Routes": [
+                { "Key": "primary", "Address": "https://sda-test.vault.azure.net/", "ResourceKey": "vault" }
+              ]
+            },
+{
+              "Name": "Telemetry",
+              "VirtualPath": "SovereignTrust.Adapters.Satellite.AzureApplicationInsights.Telemetry.Persistent.Run",
+              "IsMapped": true,
+              "PlanTokens": {
+                "EmitEntries": "Memory.Cache.TelemetryPlans.Telemetry.EmitEntries",
+                "EmitSignal": "Memory.Cache.TelemetryPlans.Telemetry.EmitSignal"
+              },
+              "SchemaVersion": 2,
+              "Resource": [
+                {
+                  "Key": "instrumentation",
+                  "InstrumentationKey": "[Storage.Secrets.Read.application-insights-instrumentation-key|]"
+                }
+              ],
+              "Routes": [
+                {
+                  "Key": "primary",
+                  "Address": "[Storage.Secrets.Read.application-insights-endpoint|]",
+                  "ResourceKey": "instrumentation"
+                }
+              ]
+            },
+{
+              "Name": "TestQueue",
+              "VirtualPath": "SovereignTrust.Adapters.Queue.AzureStorageQueue.TestQueue.Persistent.ReadWrite",
+              "IsMapped": true,
+              "SchemaVersion": 2,
+              "Resource": [
+                {
+                  "Key": "queue",
+                  "QueuePath": "[Memory.Plan.Config.RelayQueueName|work-item/]/messages"
+                }
+              ],
+              "Routes": [
+                {
+                  "Key": "primary",
+                  "Address": "https://[Storage.Secrets.Read.queue-account|].queue.core.windows.net",
+                  "ResourceKey": "queue"
+                }
+              ]
+            },
+            {
+              "Name": "RemoteMedia",
+              "IsMapped": true,
+              "VirtualPath": "SovereignTrust.Adapters.Storage.AzureStorageAccount.RemoteMedia.Persistent.Read",
+              "SchemaVersion": 2,
+              "Resource": [
+                { "Key": "container", "Container": "[Memory.Plan.Config.BlobContainerName|public/]/media" }
+              ],
+              "Routes": [
+                { "Key": "primary", "Address": "https://[Storage.Secrets.Read.remote-media-storage-account|].blob.core.windows.net", "ResourceKey": "container" }
+              ]
+            },
+            {
+              "Name": "RemoteContent",
+              "VirtualPath": "SovereignTrust.Adapters.Storage.AzureStorageAccount.RemoteContent.Persistent.Read",
+              "IsMapped": true,
+              "SchemaVersion": 2,
+              "Resource": [
+                { "Key": "container", "Container": "[Memory.Plan.Config.BlobContainerName|content/]/content" }
+              ],
+              "Routes": [
+                { "Key": "primary", "Address": "https://[Storage.Secrets.Read.remote-content-storage-account|].blob.core.windows.net", "ResourceKey": "container" }
+              ]
+            },
+            {
+              "Name": "LocalContent",
+              "VirtualPath": "SovereignTrust.Adapters.Storage.EmbeddedFileSystem.LocalContent.Persistent.Read",
+              "IsMapped": true,
+              "SchemaVersion": 2,
+              "Routes": [
+                { "Key": "primary", "Address": "[Formatter.FilePath.[System.STTestContentRoot/]/]" }
+              ]
+            },
+            {
+              "Name": "LocalMedia",
+              "VirtualPath": "SovereignTrust.Adapters.Storage.EmbeddedFileSystem.LocalMedia.Persistent.Read",
+              "IsMapped": true,
+              "SchemaVersion": 2,
+              "Routes": [
+                { "Key": "primary", "Address": "[Formatter.FilePath.[System.STTestMediaRoot/]/]" }
+              ]
+            },
+            {
+              "Name": "LocalMeta",
+              "VirtualPath": "SovereignTrust.Adapters.Storage.EmbeddedFileSystem.LocalMeta.Persistent.Read",
+              "IsMapped": true,
+              "SchemaVersion": 2,
+              "Routes": [
+                { "Key": "primary", "Address": "[Formatter.FilePath.[System.STTestMetaRoot/]/]" }
+              ]
+            },
+            {
+              "Name": "Meta",
+              "VirtualPath": "SovereignTrust.Adapters.Storage.EmbeddedFileSystem.Meta.Persistent.Read",
+              "IsMapped": true,
+              "SchemaVersion": 2,
+              "Routes": [
+                { "Key": "primary", "Address": "[Formatter.FilePath.[System.STTestMetaRoot/]/]" }
+              ]
+            },
+            {
+              "Name": "LocalResources",
+              "VirtualPath": "SovereignTrust.Adapters.Storage.EmbeddedFileSystem.LocalResources.Persistent.Read",
+              "IsMapped": true,
+              "SchemaVersion": 2,
+              "Routes": [
+                { "Key": "primary", "Address": "[Formatter.FilePath.[System.STTestResourcesRoot/]/]" }
+              ]
+            },
+{
+              "Name": "Data-Media",
+              "VirtualPath": "SovereignTrust.Adapters.Data.AzureDataExplorer.Media.Persistent.Run",
+              "IsMapped": true,
+              "SchemaVersion": 2,
+              "Resource": [
+                {
+                  "Key": "database",
+                  "Database": "Media"
+                }
+              ],
+              "Routes": [
+                {
+                  "Key": "primary",
+                  "Address": "deadhttps://bddb-sda-prod.westus3.kusto.windows.net",
+                  "ResourceKey": "database"
+                }
+              ]
+            },
+{
+              "Name": "TestSqlDatabase",
+              "VirtualPath": "SovereignTrust.Adapters.Data.AzureSql.TestSqlDatabase.Persistent.Full",
+              "IsMapped": true,
+              "SchemaVersion": 2,
+              "Resource": [
+                {
+                  "Key": "database",
+                  "Database": "sda-fusion"
+                }
+              ],
+              "Routes": [
+                {
+                  "Key": "primary",
+                  "Address": "sda-test.database.windows.net",
+                  "ResourceKey": "database"
+                }
+              ]
+            },
+{
+              "Name": "TestADXDatabase",
+              "VirtualPath": "SovereignTrust.Adapters.Data.AzureDataExplorer.TestADXDatabase.Persistent.Run",
+              "IsMapped": true,
+              "SchemaVersion": 2,
+              "Resource": [
+                {
+                  "Key": "database",
+                  "Database": "sda-st-test"
+                }
+              ],
+              "Routes": [
+                {
+                  "Key": "primary",
+                  "Address": "https://kvc-sgd96g84cykdcrby5n.southcentralus.kusto.windows.net",
+                  "ResourceKey": "database"
+                }
+              ]
+            },
+            {
+              "Name": "FoundryOpenAI",
+              "VirtualPath": "SovereignTrust.Adapters.Intelligence.AzureFoundry.FoundryOpenAI.Persistent.Run",
+              "IsMapped": true,
+              "SchemaVersion": 2,
+              "Resource": [
+                { "Key": "foundry-openai", "Credentials": "[Storage.Secrets.Read.foundry-text-key|]" },
+                { "Key": "foundry-openai-image", "Credentials": "[Storage.Secrets.Read.foundry-image-key|]" }
+              ],
+              "Routes": [
+                { "Key": "responses", "ApiKind": "OpenAIResponses", "Address": "[Storage.Secrets.Read.foundry-text-responses-url|]", "ResourceKey": "foundry-openai", "AuthMode": "ApiKey" },
+                { "Key": "generate", "ApiKind": "OpenAIImageGeneration", "Address": "[Storage.Secrets.Read.foundry-image-generations-url|]", "ResourceKey": "foundry-openai-image", "AuthMode": "ApiKey" },
+                { "Key": "edit", "ApiKind": "OpenAIImageEdit", "Address": "[Storage.Secrets.Read.foundry-image-edits-url|]", "ResourceKey": "foundry-openai-image", "AuthMode": "ApiKey" }
+              ],
+              "Profiles": [
+                { "Key": "Text", "IsDefault": true, "RouteKey": "responses", "Model": "gpt-6-luna", "ReasoningEffort": "medium" },
+                { "Key": "Vision", "IsDefault": false, "RouteKey": "responses", "Model": "gpt-6-luna", "ReasoningEffort": "medium" },
+                { "Key": "ImageGenerate", "IsDefault": false, "RouteKey": "generate", "Model": "gpt-image-2.5-flare" },
+                { "Key": "ImageEdit", "IsDefault": false, "RouteKey": "edit", "Model": "gpt-image-2.5-sunburst" }
+              ]
+            },
+            {
+              "Name": "FoundryBFL",
+              "VirtualPath": "SovereignTrust.Adapters.Intelligence.AzureFoundry.FoundryBFL.Run",
+              "IsMapped": true,
+              "SchemaVersion": 2,
+              "Resource": [
+                { "Key": "bfl", "Credentials": "[Storage.Secrets.Read.foundry-sdatest-bfl-api|]" }
+              ],
+              "Routes": [
+                { "Key": "flux-pro", "ApiKind": "BlackForestLabsFlux2", "Address": "[Storage.Secrets.Read.foundry-bfl-pro-url|]", "ResourceKey": "bfl", "AuthMode": "BearerApiKey" },
+                { "Key": "flux-flex", "ApiKind": "BlackForestLabsFlux2", "Address": "[Storage.Secrets.Read.foundry-bfl-flex-url|]", "ResourceKey": "bfl", "AuthMode": "BearerApiKey" }
+              ],
+              "Profiles": [
+                { "Key": "ImageGenerate", "IsDefault": true, "RouteKey": "flux-pro", "Model": "FLUX.2-pro" },
+                { "Key": "ImageEdit", "IsDefault": false, "RouteKey": "flux-pro", "Model": "FLUX.2-pro" },
+                { "Key": "ImageGenerateFlex", "IsDefault": false, "RouteKey": "flux-flex", "Model": "FLUX.2-flex" },
+                { "Key": "ImageEditFlex", "IsDefault": false, "RouteKey": "flux-flex", "Model": "FLUX.2-flex" }
+              ]
+            },
+            {
+              "Name": "OpenAI",
+              "VirtualPath": "SovereignTrust.Adapters.Intelligence.OpenAI.OpenAI.Persistent.Run",
+              "IsMapped": true,
+              "SchemaVersion": 2,
+              "Resource": [
+                { "Key": "openai", "Credentials": "[Storage.Secrets.Read.sda-openai-api|]" }
+              ],
+              "Routes": [
+                { "Key": "responses", "ApiKind": "OpenAIResponses", "Address": "https://api.openai.com/v1/responses", "ResourceKey": "openai", "AuthMode": "ApiKey" },
+                { "Key": "generate", "ApiKind": "OpenAIImageGeneration", "Address": "https://api.openai.com/v1/images/generations", "ResourceKey": "openai", "AuthMode": "ApiKey" },
+                { "Key": "edit", "ApiKind": "OpenAIImageEdit", "Address": "https://api.openai.com/v1/images/edits", "ResourceKey": "openai", "AuthMode": "ApiKey" }
+              ],
+              "Profiles": [
+                { "Key": "Text", "IsDefault": true, "RouteKey": "responses", "Model": "gpt-6-luna", "ReasoningEffort": "medium" },
+                { "Key": "Vision", "IsDefault": false, "RouteKey": "responses", "Model": "gpt-6-luna", "ReasoningEffort": "medium" },
+                { "Key": "ImageGenerate", "IsDefault": false, "RouteKey": "generate", "Model": "gpt-image-2.5-flare" },
+                { "Key": "ImageEdit", "IsDefault": false, "RouteKey": "edit", "Model": "gpt-image-2.5-flare" }
+              ]
+            },
+            {
+              "Name": "CodexCLI",
+              "VirtualPath": "SovereignTrust.Adapters.Intelligence.CodexCLI.CodexCLI.Persistent.Run",
+              "IsMapped": true,
+              "Kind": "Intelligence",
+              "Slot": "CodexCLI",
+              "SchemaVersion": 2,
+              "Profiles": [
+                { "Key": "Text", "IsDefault": true, "Model": "gpt-5.6-sol", "ReasoningEffort": "medium" },
+                { "Key": "Vision", "IsDefault": false, "Model": "gpt-5.6-sol", "ReasoningEffort": "medium" },
+                { "Key": "ImageGenerate", "IsDefault": false, "Model": "gpt-5.6-sol", "ReasoningEffort": "medium" },
+                { "Key": "ImageEdit", "IsDefault": false, "Model": "gpt-5.6-sol", "ReasoningEffort": "medium" }
+              ],
+              "CodexCLI": {
+                "ExecutablePath": "C:/Users/sfost/AppData/Local/Programs/OpenAI/Codex/bin/codex.exe",
+                "Workspace": "C:/GitHub/SiliconDreamArtists/CodexCLIWorkspace",
+                "AuthenticationMode": "Saved",
+                "AllowSavedHomeExtensions": true,
+                "CodexHome": "C:/GitHub/SiliconDreamArtists/CodexCLIHome",
+                "AllowedImageHosts": [
+                  "*"
+                ],
+                "AllowedLocalImageRoots": [
+                  "*"
+                ]
+              }
+            },
+{
+              "Name": "ST_Conduction_ST",
+              "VirtualPath": "SovereignTrust.Adapters.Conduction.ST.ST.Persistent.Run",
+              "IsMapped": true,
+              "SchemaVersion": 2,
+              "Routes": [
+                {
+                  "Key": "source",
+                  "Address": "[Formatter.FilePath.[System.STSourceRoot/]/]"
+                },
+                {
+                  "Key": "modules",
+                  "Address": "[Formatter.FilePath.[System.STProgramFiles/].PowerShell.Modules/]"
+                }
+              ]
+            },
+            {
+                  "Name": "SDATokens",
+                  "VirtualPath": "SDAFusion.Adapters.Token.SDA.SDA.Persistent.Generate",
+                  "IsMapped": true,
+                  "Config": {
+                      "StateFile": "sda_state.json",
+                      "StatePath": "LastSDAID",
+                      "CsvFile": "sdacodes.csv",
+                      "EmojiSets": {},
+                      "EmojiGraphs": {}
+                  }
+              },
+              {
+                  "Name": "SDAMedia",
+                  "VirtualPath": "SDAFusion.Adapters.Utility.Media.Media.Persistent.Generate",
+                  "IsMapped": true,
+                  "Config": {
+                      "InspectMaxInputBytes": 8388608,
+                      "InspectMaxDecodedPixels": 4194304,
+                      "InspectMaxSamples": 64,
+                      "InspectTimeoutMilliseconds": 5000
+                  }
+              }
+          ]
+        }
+      ]
+    }
+  ]
+}

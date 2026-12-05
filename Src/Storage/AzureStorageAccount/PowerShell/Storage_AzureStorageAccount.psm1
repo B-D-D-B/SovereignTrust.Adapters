@@ -318,7 +318,9 @@ class Storage_AzureStorageAccount {
                 "Write" {
                     $contentSignal = Resolve-PathFromDictionary `
                         -Dictionary $Plan `
-                        -Path "Config.Content" |
+                        -Path "Config.Content" `
+                        -Default $null `
+                        -SignalLevel "Information" |
                     Select-Object -Last 1
 
                     if (

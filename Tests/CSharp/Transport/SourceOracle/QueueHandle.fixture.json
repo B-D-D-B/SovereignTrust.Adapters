@@ -1,0 +1,53 @@
+[
+  {
+    "Name": "STTest-QueueHandle-Fixtures",
+    "RunPathDetail": {
+      "HandleOwnedPathMessage": {
+        "MessageText": "{\"Result\":{\"application_id\":\"st-test\",\"channel\":{\"id\":\"c2-channel-__RUN_ID__\",\"type\":0},\"id\":\"c2-interaction-__RUN_ID__\",\"token\":\"c2-fixture\",\"data\":{\"options\":[{\"name\":\"path\",\"value\":\"plans.st-test-c2-plan-__RUN_ID__.C2Plan\"}]},\"member\":{\"user\":{\"id\":\"c2-user\",\"username\":\"c2\"}}}}"
+      }
+    },
+    "RejectInvalidDetail": {
+      "HandleInvalidDetail": {
+        "MessageText": "{\"Result\":{\"channel\":{\"id\":\"c2-channel-__RUN_ID__\"},\"data\":{\"options\":[{\"name\":\"path\",\"value\":\"plans.st-test-c2-plan-__RUN_ID__.C2Plan\"}]}}}"
+      }
+    },
+    "RejectUnsupportedRoute": {
+      "HandleQuestionDetail": {
+        "MessageText": "{\"Result\":{\"channel\":{\"id\":\"c2-channel-__RUN_ID__\"},\"data\":{\"options\":[{\"name\":\"question\",\"value\":\"plans.st-test-c2-plan-__RUN_ID__.C2Plan\"}]}}}"
+      }
+    },
+    "RejectMissingPlan": {
+      "HandleMissingPlan": {
+        "MessageText": "{\"Result\":{\"channel\":{\"id\":\"c2-channel-__RUN_ID__\"},\"data\":{\"options\":[{\"name\":\"path\",\"value\":\"plans.st-test-c2-absent-__RUN_ID__.C2Plan\"}]}}}"
+      }
+    },
+    "RejectSessionUnavailable": {
+      "HandleWithoutSession": {
+        "MessageText": "{\"Result\":{\"application_id\":\"st-test\",\"channel\":{\"id\":\"c2-channel-__RUN_ID__\",\"type\":0},\"id\":\"c2-interaction-__RUN_ID__\",\"token\":\"c2-fixture\",\"data\":{\"options\":[{\"name\":\"path\",\"value\":\"plans.st-test-c2-plan-__RUN_ID__.C2Plan\"}]},\"member\":{\"user\":{\"id\":\"c2-user\",\"username\":\"c2\"}}}}"
+      }
+    },
+    "RejectConductionUnavailable": {
+      "HandleWithoutConduction": {
+        "MessageText": "{\"Result\":{\"application_id\":\"st-test\",\"channel\":{\"id\":\"c2-channel-__RUN_ID__\",\"type\":0},\"id\":\"c2-interaction-__RUN_ID__\",\"token\":\"c2-fixture\",\"data\":{\"options\":[{\"name\":\"path\",\"value\":\"plans.st-test-c2-plan-__RUN_ID__.C2Plan\"}]},\"member\":{\"user\":{\"id\":\"c2-user\",\"username\":\"c2\"}}}}"
+      }
+    },
+    "RejectNoopPlan": {
+      "HandleNoopPlan": {
+        "MessageText": "{\"Result\":{\"application_id\":\"st-test\",\"channel\":{\"id\":\"c2-channel-__RUN_ID__\",\"type\":0},\"id\":\"c2-interaction-__RUN_ID__\",\"token\":\"c2-fixture\",\"data\":{\"options\":[{\"name\":\"path\",\"value\":\"plans.st-test-c2-plan-__RUN_ID__.C2Plan\"}]},\"member\":{\"user\":{\"id\":\"c2-user\",\"username\":\"c2\"}}}}"
+      }
+    },
+    "Cases": {
+      "RunPathDetail": {
+        "Expected": {
+          "RecordRoute": {
+            "TestResultOperands": "path"
+          },
+          "RecordOwnedMarker": {
+            "TestResultOperands": "__RUN_ID__"
+          }
+        }
+      }
+    }
+  },
+  {}
+]

@@ -1,2 +1,12 @@
 /Documentation/Projects/Working
 /Src/Data/AzureSql/PowerShell.CSharp/dependencies
+/Artifacts
+/Dependencies
+
+# Generated build, runtime staging, and test outputs at any depth.
+bin/
+obj/
+lib/
+out/
+TestResults/
+/Tests/CSharp/Data/SourceOracle

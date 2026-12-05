@@ -1,0 +1,116 @@
+{
+  "Source": "Independent02F accepted source-oracle epoch; no moving original/live adoption",
+  "Qualification": "Selected sourcebody/nativecompat fixture only; frozen Signal type qualifications/dependency bootstrap rebindings/two ErrorRecord.Exception native API adaptations. No normalruntime reads this file",
+  "Snapshots": [
+    {
+      "AcceptedDerivativeParent": "C:\\GitHub\\SiliconDreamArtists\\SovereignTrust.Foundation\\.tmp\\ADAPT-CONVERT-01\\correction02\\run01\\original-source-binding-corrected\\SovereignTrust.Adapters\\Src\\Storage\\AzureStorageAccount\\PowerShell\\Storage_AzureStorageAccount.psd1",
+      "Relative": "OracleSource/SovereignTrust.Adapters/Src/Storage/AzureStorageAccount/PowerShell/Storage_AzureStorageAccount.psd1",
+      "Sha256": "FED607245FDAF14C9E7DF2C27048243B55A315497B3ADC33C8624967A76A2910"
+    },
+    {
+      "AcceptedDerivativeParent": "C:\\GitHub\\SiliconDreamArtists\\SovereignTrust.Foundation\\.tmp\\ADAPT-CONVERT-01\\correction02\\run01\\original-source-binding-corrected\\SovereignTrust.Adapters\\Src\\Storage\\AzureStorageAccount\\PowerShell\\Storage_AzureStorageAccount.psm1",
+      "Relative": "OracleSource/SovereignTrust.Adapters/Src/Storage/AzureStorageAccount/PowerShell/Storage_AzureStorageAccount.psm1",
+      "Sha256": "4025F50BD757D966ACE3BD1F69E66133C339BA660E4B48D8F13EE41BE0DCA91F"
+    },
+    {
+      "AcceptedDerivativeParent": "C:\\GitHub\\SiliconDreamArtists\\SovereignTrust.Foundation\\.tmp\\ADAPT-CONVERT-01\\correction02\\run01\\original-source-binding-corrected\\SovereignTrust.Adapters\\Src\\Storage\\AzureStorageAccount\\PowerShell\\Invoke-AzureStorageAccount_ReadObject.ps1",
+      "Relative": "OracleSource/SovereignTrust.Adapters/Src/Storage/AzureStorageAccount/PowerShell/Invoke-AzureStorageAccount_ReadObject.ps1",
+      "Sha256": "0F64119FCC0781ACD6C34481B71428CFE0A5B90163B9C40AE8DB751ADED7E2F7"
+    },
+    {
+      "AcceptedDerivativeParent": "C:\\GitHub\\SiliconDreamArtists\\SovereignTrust.Foundation\\.tmp\\ADAPT-CONVERT-01\\correction02\\run01\\original-source-binding-corrected\\SovereignTrust.Adapters\\Src\\Storage\\AzureStorageAccount\\PowerShell\\Invoke-AzureStorageAccount_WriteObject.ps1",
+      "Relative": "OracleSource/SovereignTrust.Adapters/Src/Storage/AzureStorageAccount/PowerShell/Invoke-AzureStorageAccount_WriteObject.ps1",
+      "Sha256": "A013CAFBCA5C9F02E91DA955A0DCA1774DBE8C27019B92B580C298D184B009D9"
+    },
+    {
+      "AcceptedDerivativeParent": "C:\\GitHub\\SiliconDreamArtists\\SovereignTrust.Foundation\\.tmp\\ADAPT-CONVERT-01\\correction02\\run01\\original-source-binding-corrected\\SovereignTrust.Adapters\\Src\\Storage\\AzureStorageAccount\\PowerShell\\Invoke-AzureStorageAccount_ExistsObject.ps1",
+      "Relative": "OracleSource/SovereignTrust.Adapters/Src/Storage/AzureStorageAccount/PowerShell/Invoke-AzureStorageAccount_ExistsObject.ps1",
+      "Sha256": "CEF115353E76D13088809B5F13E5E24E4342506C5CC8623BB3BD9B06231E749C"
+    },
+    {
+      "AcceptedDerivativeParent": "C:\\GitHub\\SiliconDreamArtists\\SovereignTrust.Foundation\\.tmp\\ADAPT-CONVERT-01\\correction02\\run01\\original-source-binding-corrected\\SovereignTrust.Adapters\\Src\\Storage\\AzureStorageAccount\\PowerShell\\Invoke-AzureStorageAccount_DeleteObject.ps1",
+      "Relative": "OracleSource/SovereignTrust.Adapters/Src/Storage/AzureStorageAccount/PowerShell/Invoke-AzureStorageAccount_DeleteObject.ps1",
+      "Sha256": "941B514BF81C86D524C108EBD00A9EE548F7837FEE7D2ED50E8E7AAFA6B1C24E"
+    },
+    {
+      "AcceptedDerivativeParent": "C:\\GitHub\\SiliconDreamArtists\\SovereignTrust.Foundation\\.tmp\\ADAPT-CONVERT-01\\correction02\\run01\\original-source-binding-corrected\\SovereignTrust.Adapters\\Src\\Storage\\AzureStorageAccount\\PowerShell\\Invoke-AzureStorageAccount_ListObject.ps1",
+      "Relative": "OracleSource/SovereignTrust.Adapters/Src/Storage/AzureStorageAccount/PowerShell/Invoke-AzureStorageAccount_ListObject.ps1",
+      "Sha256": "7FCE07F83B90086A778C8A7DC79A1FFD90EE1134BEC3177A86393B5B67B682CE"
+    },
+    {
+      "AcceptedDerivativeParent": "C:\\GitHub\\SiliconDreamArtists\\SovereignTrust.Foundation\\.tmp\\ADAPT-CONVERT-01\\correction02\\run01\\original-source-binding-corrected\\SovereignTrust.Adapters\\Src\\Storage\\AzureKeyVault\\PowerShell\\Storage_AzureKeyVault.psd1",
+      "Relative": "OracleSource/SovereignTrust.Adapters/Src/Storage/AzureKeyVault/PowerShell/Storage_AzureKeyVault.psd1",
+      "Sha256": "08ECC7B09FA87022DED1F44250F2DCC21D6997C2DC5E513DBF02FF7F1F4DDA80"
+    },
+    {
+      "AcceptedDerivativeParent": "C:\\GitHub\\SiliconDreamArtists\\SovereignTrust.Foundation\\.tmp\\ADAPT-CONVERT-01\\correction02\\run01\\original-source-binding-corrected\\SovereignTrust.Adapters\\Src\\Storage\\AzureKeyVault\\PowerShell\\Storage_AzureKeyVault.psm1",
+      "Relative": "OracleSource/SovereignTrust.Adapters/Src/Storage/AzureKeyVault/PowerShell/Storage_AzureKeyVault.psm1",
+      "Sha256": "63DAB85286DA7A3E6BD75C758552E34AEDB4442D1B2D6A22AE3CAE4270D8EDAC"
+    },
+    {
+      "AcceptedDerivativeParent": "C:\\GitHub\\SiliconDreamArtists\\SovereignTrust.Foundation\\.tmp\\ADAPT-CONVERT-01\\correction02\\run01\\original-source-binding-corrected\\SovereignTrust.Adapters\\Src\\Storage\\LocalFileSystem\\PowerShell\\SovereignTrust.Adapters.Storage.LocalFileSystem.psd1",
+      "Relative": "OracleSource/SovereignTrust.Adapters/Src/Storage/LocalFileSystem/PowerShell/SovereignTrust.Adapters.Storage.LocalFileSystem.psd1",
+      "Sha256": "5E4839631976ADAAD3736C8613A289740B7E86696516E5D374C9AA8CFC1ABA2A"
+    },
+    {
+      "AcceptedDerivativeParent": "C:\\GitHub\\SiliconDreamArtists\\SovereignTrust.Foundation\\.tmp\\ADAPT-CONVERT-01\\correction02\\run01\\original-source-binding-corrected\\SovereignTrust.Adapters\\Src\\Storage\\LocalFileSystem\\PowerShell\\SovereignTrust.Adapters.Storage.LocalFileSystem.psm1",
+      "Relative": "OracleSource/SovereignTrust.Adapters/Src/Storage/LocalFileSystem/PowerShell/SovereignTrust.Adapters.Storage.LocalFileSystem.psm1",
+      "Sha256": "2D4B1CB3125E4E287FE770D27FD64A47C44DB2353E7FC5870484866E45EB26DA"
+    },
+    {
+      "AcceptedDerivativeParent": "C:\\GitHub\\SiliconDreamArtists\\SovereignTrust.Foundation\\.tmp\\ADAPT-CONVERT-01\\correction02\\run01\\original-source-binding-corrected\\SovereignTrust.Adapters\\Src\\Storage\\LocalFileSystem\\PowerShell\\Storage_LocalFileSystem.ps1",
+      "Relative": "OracleSource/SovereignTrust.Adapters/Src/Storage/LocalFileSystem/PowerShell/Storage_LocalFileSystem.ps1",
+      "Sha256": "3B81B5B49EBED7F2915D5CACE74449D928746A919D639E2BD33C8671263A3CEC"
+    }
+  ],
+  "OriginalParents": [
+    {
+      "Relative": "Src/Storage/AzureStorageAccount/PowerShell/Storage_AzureStorageAccount.psd1",
+      "Sha256": "6476F40B3DF03DD88BE9A68F8FFAEA27A44C64871B7E232CE05E1DBF76CDA9F5"
+    },
+    {
+      "Relative": "Src/Storage/AzureStorageAccount/PowerShell/Storage_AzureStorageAccount.psm1",
+      "Sha256": "291DB63EBC99CC3E0CDA27E9B4C7CCD751F87DDFC1BCA9DEB85C70FF5375B604"
+    },
+    {
+      "Relative": "Src/Storage/AzureStorageAccount/PowerShell/Invoke-AzureStorageAccount_ReadObject.ps1",
+      "Sha256": "094FB05D8DA9DC57C81ED723D4BFA141E6F1FA091F3F7463EE77D93606FC91E0"
+    },
+    {
+      "Relative": "Src/Storage/AzureStorageAccount/PowerShell/Invoke-AzureStorageAccount_WriteObject.ps1",
+      "Sha256": "61DF36CB0229B06BDC924F6C306307F9EBAE1864D8408D48FC170EA808BC2FBD"
+    },
+    {
+      "Relative": "Src/Storage/AzureStorageAccount/PowerShell/Invoke-AzureStorageAccount_ExistsObject.ps1",
+      "Sha256": "133BBF41D0253DF25260524C456DEE4BB840097264F950C6D685D7F87428B28C"
+    },
+    {
+      "Relative": "Src/Storage/AzureStorageAccount/PowerShell/Invoke-AzureStorageAccount_DeleteObject.ps1",
+      "Sha256": "01191B6851E2DD791B13A5ED53460C5C3740AA1BFAB3E323F135EE09D2EF4116"
+    },
+    {
+      "Relative": "Src/Storage/AzureStorageAccount/PowerShell/Invoke-AzureStorageAccount_ListObject.ps1",
+      "Sha256": "A9366DCB494335D0F8683C80EFEA9C7208E0654CB48FF64FB005233BFE6A37D5"
+    },
+    {
+      "Relative": "Src/Storage/AzureKeyVault/PowerShell/Storage_AzureKeyVault.psd1",
+      "Sha256": "3CAB726C9628950159F528695202E89B171B1D75142E72FA132A2344FF4FBD9C"
+    },
+    {
+      "Relative": "Src/Storage/AzureKeyVault/PowerShell/Storage_AzureKeyVault.psm1",
+      "Sha256": "58F607C53C8FC3B723F603A833D205890E5845393E9CDC9E84853AD1EA03EE25"
+    },
+    {
+      "Relative": "Src/Storage/LocalFileSystem/PowerShell/SovereignTrust.Adapters.Storage.LocalFileSystem.psd1",
+      "Sha256": "D10E7A0E9B95BE1D3ECD09469C8278AF6EDE7CDC0C7B8A103C338350D0256BC7"
+    },
+    {
+      "Relative": "Src/Storage/LocalFileSystem/PowerShell/SovereignTrust.Adapters.Storage.LocalFileSystem.psm1",
+      "Sha256": "A38A73783E869C4A7744B41E47777D8A20BBEDE17A263106B3A20DB0DAB21691"
+    },
+    {
+      "Relative": "Src/Storage/LocalFileSystem/PowerShell/Storage_LocalFileSystem.ps1",
+      "Sha256": "1E40195E22B1A0DB4CEE4E7A8BD5986E6FF2C2086BC7837A9DE8C424E7D955B7"
+    }
+  ]
+}

@@ -1,0 +1,606 @@
+{
+  "Packet": "C:/GitHub/SiliconDreamArtists/SovereignTrust.Foundation/Documentation/Projects/Working/logs/CS-ST-STORAGE-WRITE-FALLBACK-01-20261116/native-packet02.json",
+  "PacketSha256": "139ABA2143B8B88EE7B65E00D9404F10876A4F0487E8613A3E242E60C59850DD",
+  "SourceOwner": "Unchanged accepted copied PowerShell business on canonical SG3",
+  "Cases": [
+    {
+      "Kind": "Dynamic",
+      "Expression": "GT(1.2,1.1)",
+      "Failure": false,
+      "HasResult": true,
+      "Value": true,
+      "Type": "System.Boolean",
+      "Critical": []
+    },
+    {
+      "Kind": "Dynamic",
+      "Expression": "LT(-1.2,-1.1)",
+      "Failure": false,
+      "HasResult": true,
+      "Value": true,
+      "Type": "System.Boolean",
+      "Critical": []
+    },
+    {
+      "Kind": "Dynamic",
+      "Expression": "GT(9007199254740993,9007199254740992)",
+      "Failure": false,
+      "HasResult": true,
+      "Value": false,
+      "Type": "System.Boolean",
+      "Critical": []
+    },
+    {
+      "Kind": "Dynamic",
+      "Expression": "LT(0.1000000000000000000000000001,0.1000000000000000000000000002)",
+      "Failure": false,
+      "HasResult": true,
+      "Value": false,
+      "Type": "System.Boolean",
+      "Critical": []
+    },
+    {
+      "Kind": "Dynamic",
+      "Expression": "Add(2,3)",
+      "Failure": false,
+      "HasResult": true,
+      "Value": 5,
+      "Type": "System.Int32",
+      "Critical": []
+    },
+    {
+      "Kind": "Dynamic",
+      "Expression": "Subtract(1,1)",
+      "Failure": false,
+      "HasResult": true,
+      "Value": 0,
+      "Type": "System.Int32",
+      "Critical": []
+    },
+    {
+      "Kind": "Dynamic",
+      "Expression": "Equals(false,false)",
+      "Failure": false,
+      "HasResult": true,
+      "Value": true,
+      "Type": "System.Boolean",
+      "Critical": []
+    },
+    {
+      "Kind": "Dynamic",
+      "Expression": "Equals(false,False)",
+      "Failure": false,
+      "HasResult": true,
+      "Value": true,
+      "Type": "System.Boolean",
+      "Critical": []
+    },
+    {
+      "Kind": "Dynamic",
+      "Expression": "Equals(0,0)",
+      "Failure": false,
+      "HasResult": true,
+      "Value": true,
+      "Type": "System.Boolean",
+      "Critical": []
+    },
+    {
+      "Kind": "Dynamic",
+      "Expression": "Equals(ABC,abc)",
+      "Failure": false,
+      "HasResult": true,
+      "Value": true,
+      "Type": "System.Boolean",
+      "Critical": []
+    },
+    {
+      "Kind": "Dynamic",
+      "Expression": "NotEquals(ABC,abc)",
+      "Failure": false,
+      "HasResult": true,
+      "Value": false,
+      "Type": "System.Boolean",
+      "Critical": []
+    },
+    {
+      "Kind": "Dynamic",
+      "Expression": "Null()",
+      "Failure": false,
+      "HasResult": false,
+      "Value": null,
+      "Type": null,
+      "Critical": []
+    },
+    {
+      "Kind": "Dynamic",
+      "Expression": "Guid()",
+      "Failure": false,
+      "HasResult": true,
+      "Value": "1b312c2c-adcd-4f97-b4e3-c78dfdfd9d2e",
+      "Type": "System.String",
+      "Critical": []
+    },
+    {
+      "Kind": "Dynamic",
+      "Expression": "NewGuid()",
+      "Failure": false,
+      "HasResult": true,
+      "Value": "742a7a7a-b98d-43cb-a47c-74e6de69592b",
+      "Type": "System.String",
+      "Critical": []
+    },
+    {
+      "Kind": "Dynamic",
+      "Expression": "Random(1,2)",
+      "Failure": false,
+      "HasResult": true,
+      "Value": 1,
+      "Type": "System.Int32",
+      "Critical": []
+    },
+    {
+      "Kind": "Dynamic",
+      "Expression": "Random(1.2,2)",
+      "Failure": true,
+      "HasResult": false,
+      "Value": null,
+      "Type": null,
+      "Critical": [
+        " Exception during Resolve-DynamicPath (Random(1.2,2)): Random() requires integer bounds within the Int32 range."
+      ]
+    },
+    {
+      "Kind": "Dynamic",
+      "Expression": "GT(bad,1)",
+      "Failure": true,
+      "HasResult": false,
+      "Value": null,
+      "Type": null,
+      "Critical": [
+        " Exception during Resolve-DynamicPath (GT(bad,1)): Cannot convert value \"bad\" to type \"System.Double\". Error: \"The input string 'bad' was not in a correct format.\""
+      ]
+    },
+    {
+      "Kind": "Dynamic",
+      "Expression": "ToInt(3)",
+      "Failure": false,
+      "HasResult": true,
+      "Value": 3,
+      "Type": "System.Int32",
+      "Critical": []
+    },
+    {
+      "Kind": "Dynamic",
+      "Expression": "ToInt(1.5)",
+      "Failure": false,
+      "HasResult": true,
+      "Value": 2,
+      "Type": "System.Int32",
+      "Critical": []
+    },
+    {
+      "Kind": "Dynamic",
+      "Expression": "ToArray(a,b,c)",
+      "Failure": false,
+      "HasResult": true,
+      "Value": [
+        "a,b"
+      ],
+      "Type": "System.String[]",
+      "Critical": []
+    },
+    {
+      "Kind": "Dynamic",
+      "Expression": "ToArray()",
+      "Failure": true,
+      "HasResult": false,
+      "Value": null,
+      "Type": null,
+      "Critical": [
+        " Exception during Resolve-DynamicPath (ToArray()): Cannot bind argument to parameter 'Text' because it is an empty string."
+      ]
+    },
+    {
+      "Kind": "Dynamic",
+      "Expression": "Join(a,b)",
+      "Failure": true,
+      "HasResult": false,
+      "Value": null,
+      "Type": null,
+      "Critical": [
+        " Exception during Resolve-DynamicPath (Join(a,b)): Join() requires an array or collection."
+      ]
+    },
+    {
+      "Kind": "Dynamic",
+      "Expression": "JoinValues(a,b)",
+      "Failure": true,
+      "HasResult": false,
+      "Value": null,
+      "Type": null,
+      "Critical": [
+        " Exception during Resolve-DynamicPath (JoinValues(a,b)): JoinValues() received invalid JSON: a"
+      ]
+    },
+    {
+      "Kind": "Dynamic",
+      "Expression": "JoinArrays(a,b)",
+      "Failure": true,
+      "HasResult": false,
+      "Value": null,
+      "Type": null,
+      "Critical": [
+        " Exception during Resolve-DynamicPath (JoinArrays(a,b)): JoinArrays() requires an array or collection."
+      ]
+    },
+    {
+      "Kind": "Dynamic",
+      "Expression": "FillDigits(4,3)",
+      "Failure": false,
+      "HasResult": true,
+      "Value": "004",
+      "Type": "System.String",
+      "Critical": []
+    },
+    {
+      "Kind": "Dynamic",
+      "Expression": "Not(false)",
+      "Failure": false,
+      "HasResult": true,
+      "Value": true,
+      "Type": "System.Boolean",
+      "Critical": []
+    },
+    {
+      "Kind": "Dynamic",
+      "Expression": "And(true,false)",
+      "Failure": false,
+      "HasResult": true,
+      "Value": false,
+      "Type": "System.Boolean",
+      "Critical": []
+    },
+    {
+      "Kind": "Dynamic",
+      "Expression": "Or(true,false)",
+      "Failure": false,
+      "HasResult": true,
+      "Value": true,
+      "Type": "System.Boolean",
+      "Critical": []
+    },
+    {
+      "Kind": "Dynamic",
+      "Expression": "IsNull()",
+      "Failure": false,
+      "HasResult": true,
+      "Value": true,
+      "Type": "System.Boolean",
+      "Critical": []
+    },
+    {
+      "Kind": "Dynamic",
+      "Expression": "IsNotNull(0)",
+      "Failure": false,
+      "HasResult": true,
+      "Value": true,
+      "Type": "System.Boolean",
+      "Critical": []
+    },
+    {
+      "Kind": "Dynamic",
+      "Expression": "IsNullOrEmpty()",
+      "Failure": false,
+      "HasResult": true,
+      "Value": true,
+      "Type": "System.Boolean",
+      "Critical": []
+    },
+    {
+      "Kind": "Dynamic",
+      "Expression": "IsNonBlankString( )",
+      "Failure": true,
+      "HasResult": false,
+      "Value": null,
+      "Type": null,
+      "Critical": [
+        " Exception during Resolve-DynamicPath (IsNonBlankString( )): IsNonBlankString() requires exactly one whole unquoted typed reference."
+      ]
+    },
+    {
+      "Kind": "Dynamic",
+      "Expression": "GetFileExtension(abc.txt)",
+      "Failure": false,
+      "HasResult": true,
+      "Value": "txt",
+      "Type": "System.String",
+      "Critical": []
+    },
+    {
+      "Kind": "Dynamic",
+      "Expression": "GetInitials(John Smith)",
+      "Failure": false,
+      "HasResult": true,
+      "Value": "JS",
+      "Type": "System.String",
+      "Critical": []
+    },
+    {
+      "Kind": "Dynamic",
+      "Expression": "RemoveQuotes(\"abc\")",
+      "Failure": false,
+      "HasResult": true,
+      "Value": "abc",
+      "Type": "System.String",
+      "Critical": []
+    },
+    {
+      "Kind": "Dynamic",
+      "Expression": "Replace(abc,b,x)",
+      "Failure": false,
+      "HasResult": true,
+      "Value": "axc",
+      "Type": "System.String",
+      "Critical": []
+    },
+    {
+      "Kind": "Dynamic",
+      "Expression": "Substring(abcdef,1,3)",
+      "Failure": false,
+      "HasResult": true,
+      "Value": "bcd",
+      "Type": "System.String",
+      "Critical": []
+    },
+    {
+      "Kind": "Dynamic",
+      "Expression": "Substring(abcdef,first,2)",
+      "Failure": false,
+      "HasResult": true,
+      "Value": "ab",
+      "Type": "System.String",
+      "Critical": []
+    },
+    {
+      "Kind": "Dynamic",
+      "Expression": "GetIndex(abc,b)",
+      "Failure": true,
+      "HasResult": false,
+      "Value": null,
+      "Type": null,
+      "Critical": [
+        " Exception during Resolve-DynamicPath (GetIndex(abc,b)): Cannot convert value \"b\" to type \"System.Int32\". Error: \"The input string 'b' was not in a correct format.\""
+      ]
+    },
+    {
+      "Kind": "Dynamic",
+      "Expression": "FormatDateTime(2026-11-16,filedate)",
+      "Failure": false,
+      "HasResult": true,
+      "Value": "11-16-2026--00-00-00",
+      "Type": "System.String",
+      "Critical": []
+    },
+    {
+      "Kind": "Dynamic",
+      "Expression": "UtcNow()",
+      "Failure": false,
+      "HasResult": true,
+      "Value": "2026-11-16T09:27:15.7301380Z",
+      "Type": "System.String",
+      "Critical": []
+    },
+    {
+      "Kind": "Dynamic",
+      "Expression": "Get12HourTime(13:30)",
+      "Failure": false,
+      "HasResult": true,
+      "Value": "1:30 PM",
+      "Type": "System.String",
+      "Critical": []
+    },
+    {
+      "Kind": "Dynamic",
+      "Expression": "FromJson({\"a\":false,\"n\":1.25})",
+      "Failure": false,
+      "HasResult": true,
+      "Value": {
+        "a": false,
+        "n": 1.25
+      },
+      "Type": "System.Management.Automation.PSCustomObject",
+      "Critical": []
+    },
+    {
+      "Kind": "Dynamic",
+      "Expression": "ToJson(abc)",
+      "Failure": false,
+      "HasResult": true,
+      "Value": "\"abc\"",
+      "Type": "System.String",
+      "Critical": []
+    },
+    {
+      "Kind": "Dynamic",
+      "Expression": "FormatJsonAsText({\"a\":false})",
+      "Failure": false,
+      "HasResult": true,
+      "Value": "a: False",
+      "Type": "System.String",
+      "Critical": []
+    },
+    {
+      "Kind": "Dynamic",
+      "Expression": "UnknownFunction(1)",
+      "Failure": true,
+      "HasResult": false,
+      "Value": null,
+      "Type": null,
+      "Critical": [
+        " Exception during Resolve-DynamicPath (UnknownFunction(1)): Resolve-DynamicPath: unknown function 'unknownfunction' in 'UnknownFunction(1)'."
+      ]
+    },
+    {
+      "Kind": "Signal",
+      "Activity": "Log",
+      "Config": {
+        "Level": "Information",
+        "Message": "literal [Memory.Item.Value|]"
+      },
+      "Failure": false,
+      "HasResult": true,
+      "Value": {
+        "Activity": "Log",
+        "Passed": true,
+        "Level": "Information"
+      },
+      "Entries": [
+        {
+          "Level": "Information",
+          "Message": "literal [Memory.Item.Value|]"
+        }
+      ]
+    },
+    {
+      "Kind": "Signal",
+      "Activity": "Log",
+      "Config": {
+        "Level": "Warning",
+        "Message": "ready"
+      },
+      "Failure": false,
+      "HasResult": true,
+      "Value": {
+        "Activity": "Log",
+        "Passed": true,
+        "Level": "Warning"
+      },
+      "Entries": [
+        {
+          "Level": "Warning",
+          "Message": "ready"
+        }
+      ]
+    },
+    {
+      "Kind": "Signal",
+      "Activity": "Log",
+      "Config": {
+        "Level": "Critical",
+        "Message": "stop"
+      },
+      "Failure": true,
+      "HasResult": false,
+      "Value": null,
+      "Entries": [
+        {
+          "Level": "Critical",
+          "Message": "stop"
+        }
+      ]
+    },
+    {
+      "Kind": "Signal",
+      "Activity": "Log",
+      "Config": {
+        "Level": "information",
+        "Message": "bad"
+      },
+      "Failure": true,
+      "HasResult": false,
+      "Value": null,
+      "Entries": [
+        {
+          "Level": "Critical",
+          "Message": "Invalid SignalCondenser configuration or value path."
+        }
+      ]
+    },
+    {
+      "Kind": "Signal",
+      "Activity": "Assert",
+      "Config": {
+        "ValuePath": "*.#.Subject.@",
+        "Predicate": "IsString",
+        "Message": "must match"
+      },
+      "Failure": false,
+      "HasResult": true,
+      "Value": {
+        "Activity": "Assert",
+        "Passed": true,
+        "Predicate": "IsString"
+      },
+      "Entries": [
+        {
+          "Level": "Information",
+          "Message": "Assertion passed."
+        }
+      ]
+    },
+    {
+      "Kind": "Signal",
+      "Activity": "Assert",
+      "Config": {
+        "ValuePath": "*.#.Subject.@",
+        "Predicate": "EqualsString",
+        "Expected": "ready",
+        "Message": "must match"
+      },
+      "Failure": false,
+      "HasResult": true,
+      "Value": {
+        "Activity": "Assert",
+        "Passed": true,
+        "Predicate": "EqualsString"
+      },
+      "Entries": [
+        {
+          "Level": "Information",
+          "Message": "Assertion passed."
+        }
+      ]
+    },
+    {
+      "Kind": "Signal",
+      "Activity": "Assert",
+      "Config": {
+        "ValuePath": "*.#.Subject.@",
+        "Predicate": "EqualsString",
+        "Expected": "READY",
+        "Message": "must match"
+      },
+      "Failure": true,
+      "HasResult": false,
+      "Value": null,
+      "Entries": [
+        {
+          "Level": "Critical",
+          "Message": "must match [Path=*.#.Subject.@; Predicate=EqualsString]"
+        }
+      ]
+    },
+    {
+      "Kind": "Signal",
+      "Activity": "Assert",
+      "Config": {
+        "ValuePath": "*.#.Absent.@",
+        "Predicate": "IsString",
+        "Message": "missing"
+      },
+      "Failure": true,
+      "HasResult": false,
+      "Value": null,
+      "Entries": [
+        {
+          "Level": "Critical",
+          "Message": "missing [Path=*.#.Absent.@; Predicate=IsString]"
+        }
+      ]
+    }
+  ],
+  "Count": 54,
+  "ProcessId": 97220,
+  "Runtime": "10.0.15",
+  "PowerShell": "7.6.10"
+}
