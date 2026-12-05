@@ -4,16 +4,15 @@ using System.Collections.Generic;
 using System.Data;
 using System.Linq;
 using System.Reflection;
-using System.Runtime.ExceptionServices;
 using System.Data.SqlTypes;
 using System.Numerics;
-using V = SovereignTrust.Foundation.Utilities.Values.NativeValues;
+using V = SignalGraph.ValueData;
 using static SovereignTrust.Adapters.Data.DataValues;
 
 namespace SovereignTrust.Adapters.Data;
 
-// The retained PowerShell helper and reader execution share the same native
-// scalar/type conversion; this class owns the source's result-envelope shapes.
+// Row and reader execution share native scalar/type conversion;
+// this class owns the result-envelope shapes.
 public static class AzureSqlJsonResult
 {
     public static string Convert(string operation, object value,
@@ -22,7 +21,7 @@ public static class AzureSqlJsonResult
         if (!new[] { "Write", "Query", "Delete", "Admin" }.Contains(operation, StringComparer.OrdinalIgnoreCase))
             throw new ArgumentException("Unsupported Azure SQL result operation.");
         object originalValue = value;
-        value = V.Unwrap(value);
+        
         object affected = defaultRowsAffected;
         var inputSets = new List<object>();
         if (value != null && Has(originalValue, "ResultSets"))
@@ -71,12 +70,12 @@ public static class AzureSqlJsonResult
         var emitted = DeclarationOutput(declared);
         if (emitted.Length == 0) return emitted;
         object assigned = emitted.Length == 1 ? emitted[0] : emitted;
-        return V.Unwrap(assigned) is DataTable ? new[] { assigned } : DeclarationOutput(assigned);
+        return assigned is DataTable ? new[] { assigned } : DeclarationOutput(assigned);
     }
 
     static object[] DeclarationOutput(object value)
     {
-        var basis = V.Unwrap(value);
+        var basis = value;
         if (basis == null) return Array.Empty<object>();
         if (basis is DataTable table) return table.Rows.Cast<object>().ToArray();
         return basis is IEnumerable sequence && basis is not string && basis is not IDictionary
@@ -87,16 +86,16 @@ public static class AzureSqlJsonResult
     // This is intentionally separate from foreach over null ResultSets (zero).
     static object[] PipelineItems(object value)
     {
-        var basis = V.Unwrap(value);
+        var basis = value;
         return basis is IEnumerable sequence && basis is not string && basis is not IDictionary
             ? sequence.Cast<object>().ToArray() : new[] { value };
     }
 
-    // SQL result-row metadata only. Do not discard ordinary CLR properties as
-    // NativeValues.Members intentionally does for scalar metadata adaptation.
+    // SQL rows also expose ordinary CLR properties and fields, whereas
+    // ValueData.Members enumerates dictionary data only.
     static IEnumerable<(string Name, Func<object> Read)> RowProperties(object row)
     {
-        var basis = V.Unwrap(row);
+        var basis = row;
         if (basis == null) yield break;
         if (basis is IDictionary dictionary)
         {
@@ -105,28 +104,7 @@ public static class AzureSqlJsonResult
             yield break;
         }
 
-        // Use the existing caller's public adapter when hosted by PowerShell.
-        // No assembly load, engine, runspace, pipeline or script is created.
-        var ps = AppDomain.CurrentDomain.GetAssemblies()
-            .FirstOrDefault(a => a.GetName().Name == "System.Management.Automation")
-            ?.GetType("System.Management.Automation.PSObject");
-        if (ps != null)
-        {
-            var wrapper = ps.GetMethod("AsPSObject", new[] { typeof(object) })
-                .Invoke(null, new[] { row });
-            var properties = (IEnumerable)ps.GetProperty("Properties").GetValue(wrapper);
-            foreach (var property in properties)
-            {
-                var descriptor = property;
-                string name = (string)descriptor.GetType().GetProperty("Name").GetValue(descriptor);
-                yield return (name, () => ReadProperty(descriptor.GetType()
-                    .GetProperty("Value"), descriptor));
-            }
-            yield break;
-        }
-
-        // Pure .NET default metadata mirrors the pinned source host's built-in
-        // scalar extensions. It cannot claim arbitrary user ETS equivalence.
+        // Retain the established native scalar extensions and CLR members.
         if (basis is DateTime date)
             yield return ("DateTime", () => date.ToLongDateString() + " " + date.ToLongTimeString());
         if (basis is Guid id) yield return ("Guid", () => id.ToString());
@@ -137,35 +115,27 @@ public static class AzureSqlJsonResult
             yield return (field.Name, () => field.GetValue(basis));
     }
 
-    // Only the source-equivalent property-get boundary is adapted here. The
-    // pinned PowerShell binder masks member-get failures except these three
-    // assignable categories. Unwrap our reflection envelope exactly once;
-    // metadata lookup, conversion, enumeration and caller failures still escape.
+    // Native row getter failures produce null. Metadata lookup, conversion,
+    // enumeration and caller failures remain outside this narrow boundary.
     static object ReadProperty(PropertyInfo property, object owner)
     {
-        try { return V.Unwrap(property.GetValue(owner)); }
+        try { return property.GetValue(owner); }
         catch (TargetInvocationException reflection) when (reflection.InnerException != null)
         {
-            var failure = reflection.InnerException;
-            var sma = AppDomain.CurrentDomain.GetAssemblies()
-                .FirstOrDefault(assembly => assembly.GetName().Name == "System.Management.Automation");
-            foreach (var name in new[] { "TerminateException", "MethodException", "PropertyNotFoundException" })
-                if (sma?.GetType("System.Management.Automation." + name)?.IsInstanceOfType(failure) == true)
-                    ExceptionDispatchInfo.Capture(failure).Throw();
             return null;
         }
     }
 
-    // The original helper uses the dictionary's comparer, or the caller's
-    // PS property collection. Keep that lookup policy local to this helper.
+    // Keep each dictionary's comparer and case-insensitive CLR member lookup
+    // local to this result helper.
     static bool Has(object host, string name)
     {
-        if (V.Unwrap(host) is IDictionary dictionary) return dictionary.Contains(name);
+        if (host is IDictionary dictionary) return dictionary.Contains(name);
         return RowProperties(host).Any(property => property.Name.Equals(name, StringComparison.OrdinalIgnoreCase));
     }
     static object Get(object host, string name, object fallback = null)
     {
-        if (V.Unwrap(host) is IDictionary dictionary)
+        if (host is IDictionary dictionary)
             return dictionary.Contains(name) ? dictionary[name] : fallback;
         foreach (var property in RowProperties(host))
             if (property.Name.Equals(name, StringComparison.OrdinalIgnoreCase)) return property.Read();
@@ -178,7 +148,7 @@ public static class AzureSqlJsonResult
     // properties. Ordinary DataTable cells and reader values keep SqlResults.Value.
     static object PipelineRowValue(object row)
     {
-        var basis = V.Unwrap(row);
+        var basis = row;
         if (basis == null || basis is DBNull || basis is INullable nullable && nullable.IsNull ||
             basis is SqlDecimal or byte[] or DateTime or DateTimeOffset or decimal or BigInteger or
                 long or ulong or int or uint or short or ushort or byte or sbyte or
@@ -204,7 +174,7 @@ public static class AzureSqlJsonResult
     static object ResultSet(object value, string defaultName)
     {
         object originalValue = value;
-        value = V.Unwrap(value);
+        
         if (value is DataTable table)
             return D("Name", string.IsNullOrEmpty(table.TableName) ? defaultName : table.TableName,
                 "Columns", table.Columns.Cast<DataColumn>().Select(Column).ToArray(),
@@ -236,7 +206,7 @@ public static class AzureSqlJsonResult
         foreach (var row in rows)
             foreach (var property in RowProperties(row))
                 if (!columnTypes.ContainsKey(property.Name))
-                    columnTypes.Add(property.Name, SqlResults.TypeName(V.Unwrap(property.Read())?.GetType() ?? typeof(string)));
+                    columnTypes.Add(property.Name, SqlResults.TypeName(property.Read()?.GetType() ?? typeof(string)));
         int ordinal = 0;
         var inferred = columnTypes.Select(pair => (object)D("Name", pair.Key,
             "SourceName", pair.Key, "Type", pair.Value, "Ordinal", ordinal++,

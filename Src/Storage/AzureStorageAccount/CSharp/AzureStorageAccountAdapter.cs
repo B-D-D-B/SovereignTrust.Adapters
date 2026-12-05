@@ -8,7 +8,7 @@ using System.Security.Cryptography;
 using System.Xml;
 using SignalGraph;
 using SovereignTrust.Foundation.Wrappers.Adapters;
-using V = SovereignTrust.Foundation.Utilities.Values.NativeValues;
+using V = SignalGraph.ValueData;
 using static SovereignTrust.Adapters.Storage.StorageValues;
 
 namespace SovereignTrust.Adapters.Storage;
@@ -17,7 +17,7 @@ public sealed class AzureStorageAccountAdapter : IAdapterInvoker
     readonly MappedStorageInvocation invoke;
     object jacket;
     public Signal Signal { get; } = SignalGraph.Signal.Start("Storage_AzureStorageAccount");
-    public AzureStorageAccountAdapter(MappedStorageInvocation invoke) { this.invoke = invoke; }
+    public AzureStorageAccountAdapter(MappedStorageInvocation invoke) { this.invoke = invoke;}
     public Signal Construct(object configuration)
     {
         var op = SignalGraph.Signal.Start("Storage_AzureStorageAccount.Construct");
@@ -134,7 +134,6 @@ public sealed class AzureStorageAccountAdapter : IAdapterInvoker
                     if (response.HasResult())
                     {
                         var content = response.GetResult(true);
-                        if (V.IsMetadataObject(content)) content = V.Json(content, true);
                         if (detailed)
                         {
                             if (!Text(content).Equals(target, StringComparison.OrdinalIgnoreCase)) throw new IOException("REST read returned a different Config.TargetPath.");

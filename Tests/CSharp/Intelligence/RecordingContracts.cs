@@ -7,7 +7,7 @@ using SignalGraph;
 using SovereignTrust.Adapters.Intelligence;
 using SovereignTrust.Adapters.Transport;
 using SovereignTrust.Foundation.Wrappers.Adapters;
-using V=SovereignTrust.Foundation.Utilities.Values.NativeValues;
+using V = SignalGraph.ValueData;
 namespace IntelligenceFixtures;
 public sealed class RecordedHttp:IIntelligenceHttpTransport {public readonly List<IntelligenceHttpRequest> Requests=new();public int Status=200;public object Reply="{\"status\":\"completed\",\"output\":[{\"type\":\"message\",\"role\":\"assistant\",\"content\":[{\"type\":\"output_text\",\"text\":\"fixture answer\"}]}]}";public bool Throw;public IntelligenceHttpResponse Send(IntelligenceHttpRequest r,CancellationToken token){Requests.Add(r);if(Throw)throw new IOException("synthetic-private-marker");return new(){StatusCode=Status,Content=Reply};}}
 public sealed class FixtureContext {

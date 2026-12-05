@@ -8,7 +8,7 @@ using System.Text.Json;
 using Microsoft.Data.SqlClient;
 using Microsoft.Extensions.Logging;
 using SignalGraph;
-using V=SovereignTrust.Foundation.Utilities.Values.NativeValues;
+using V = SignalGraph.ValueData;
 
 public sealed record CheckResult(string Id,bool Pass,string Error=null);
 public static class DataChecks
@@ -17,7 +17,7 @@ public static class DataChecks
     public static void Need(bool condition,string message="Assertion failed"){if(!condition)throw new InvalidOperationException(message);}
     public static void Check(string id,Action body){try{body();Results.Add(new(id,true));}catch(Exception e){Results.Add(new(id,false,e.ToString()));Console.WriteLine("FAIL "+id+" "+e);}}
     public static Dictionary<string,object> D(params object[] values){var d=new Dictionary<string,object>(StringComparer.Ordinal);for(int i=0;i<values.Length;i+=2)d.Add((string)values[i],values[i+1]);return d;}
-    public static object Read(object value,string path)=>V.Required(value,path);
+    public static object Read(object value,string path)=>Paths.Required(value,path);
     public static string Entries(Signal value)=>string.Join(";",value.GetEntries().Select(e=>e.Message));
     public static void InstallResolver(string sdk){AssemblyLoadContext.Default.Resolving+=(context,name)=>{if(name.Name=="Microsoft.Extensions.Logging.Abstractions")return typeof(ILogger).Assembly;string path=Path.Combine(sdk,name.Name+".dll");return File.Exists(path)?context.LoadFromAssemblyPath(Path.GetFullPath(path)):null;};}
     public static void Sdk()

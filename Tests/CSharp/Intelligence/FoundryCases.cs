@@ -1,7 +1,7 @@
 using System;
 using System.Linq;
 using System.Text.Json;
-using V=SovereignTrust.Foundation.Utilities.Values.NativeValues;
+using V = SignalGraph.ValueData;
 namespace IntelligenceFixtures;
 public static partial class Cases {
  static object FLegacy()=>D("ApiKind","OpenAIResponses","DefaultModelKey","worker","Profiles",new[]{D("ModelKey","worker","Model","fixture-model","ReasoningEffort","medium")},"Addresses",new[]{"https://fixture.openai.azure.com/openai/v1/responses"},"Resource",new[]{"dummy-key"});

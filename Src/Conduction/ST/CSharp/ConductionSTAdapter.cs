@@ -4,7 +4,7 @@ using SignalGraph;
 using SovereignTrust.Adapters.Transport;
 using SovereignTrust.Foundation.Wrappers.Adapters;
 using static SovereignTrust.Adapters.Lifecycle.LifecycleValues;
-using V = SovereignTrust.Foundation.Utilities.Values.NativeValues;
+using V = SignalGraph.ValueData;
 namespace SovereignTrust.Adapters.Lifecycle;
 public sealed partial class ConductionSTAdapter : IAdapterInvoker
 {
@@ -12,7 +12,7 @@ public sealed partial class ConductionSTAdapter : IAdapterInvoker
     public object MappedAdapter{get;}
     public Signal Signal{get;set;}
     public ConductionSTAdapter(MappedTransportInvocation mapped,CondenserTransportInvocation condenser):this(null,mapped,condenser){}
-    public ConductionSTAdapter(object mappedAdapter,MappedTransportInvocation mapped,CondenserTransportInvocation condenser){MappedAdapter=mappedAdapter;this.mapped=mapped;this.condenser=condenser;}
+    public ConductionSTAdapter(object mappedAdapter,MappedTransportInvocation mapped,CondenserTransportInvocation condenser){MappedAdapter=mappedAdapter;this.mapped = mapped;this.condenser = condenser;}
     public Signal Construct(object dictionary)
     {
         var op=SignalGraph.Signal.Start("Conduction_ST");try{if(dictionary==null)return op.LogMessage("Critical","Cannot construct Conduction_ST — provided dictionary is null.");dictionary=Normalize(dictionary);Signal=SignalGraph.Signal.Start("Conduction_ST");Signal.SetJacketResult(dictionary);op.LogMessage("Information","Conduction_ST constructed successfully with provided jacket.");}catch(Exception error){op.LogMessage("Critical","Conduction jacket is invalid. "+error.Message,null,error);}return op;

@@ -2,7 +2,7 @@ using System;
 using System.Linq;
 using SignalGraph;
 using SovereignTrust.Adapters.Transport;
-using V = SovereignTrust.Foundation.Utilities.Values.NativeValues;
+using V = SignalGraph.ValueData;
 using static TransportCaseData;
 
 public static class QueueCases
@@ -29,14 +29,14 @@ public static class QueueCases
         Program.Check("MutationFailure.FilteredSession.PublicFaultAndPropagation", () =>
         {
             var probeValue = new OwnedJournalFaultDictionary("owned");
-            var identity = probeValue["Id"]; var observed = V.Members(V.Unwrap(probeValue)).First(p => string.Equals(p.Key, "Id", StringComparison.OrdinalIgnoreCase)).Value; Program.Need(ReferenceEquals(observed, identity) && observed is string text && text == "owned" && probeValue.Reads == 1 && probeValue.Count == 1, "Actual adapter public members precondition preserves Id/value/reference and reads once");
+            var identity = probeValue["Id"]; var observed = V.Members(probeValue).First(p => string.Equals(p.Key, "Id", StringComparison.OrdinalIgnoreCase)).Value; Program.Need(ReferenceEquals(observed, identity) && observed is string text && text == "owned" && probeValue.Reads == 1 && probeValue.Count == 1, "Actual adapter public members precondition preserves Id/value/reference and reads once");
             var probe = Signal.Start("Owned.MutationFailure.Probe"); probe.SetResult(probeValue); probe.CreateGraph();
             var failed = Mutations.AddPathToDictionary(probe, "*.#.Data", D("Name", "Owned"));
             Program.Need(failed.Failure() && failed.Entries.Any(e => ReferenceEquals(e.Exception, probeValue.Fault)), "Actual selected public Mutation must return the owned failure");
             Program.Need(probeValue.Count == 1 && (string)probeValue["Id"] == "owned", "Failed mutation does not alter carrier");
             var input = V.String(fixture, "RunPathDetail.HandleOwnedPathMessage.MessageText").Replace("__RUN_ID__", Program.RunId);
             var payload = V.Parse(input); string channel = V.String(payload, "Result.channel.id"), path = V.String(payload, "Result.data.options.0.value"), resource = path.Split('.')[1];
-            V.Write(payload, "Result.data.options.0.value", path + "[Name=\"Owned\"]"); input = V.Json(payload);
+            Paths.Write(payload, "Result.data.options.0.value", path + "[Name=\"Owned\"]"); input = V.Json(payload);
             var plan = Plan(D("MessageText", input, "ResultDetail", true)); string before = V.Json(plan);
             var r = new RecordingTransport { EnvelopeMode = true, EnvelopeCase = "FilteredMutationFailure", SessionId = channel, EnvelopeResource = resource };
             var adapter = new StorageQueueAdapter(r.Mapped); Good(adapter.Construct(Queue));
@@ -72,8 +72,8 @@ public static class QueueCases
             {
                 var input = V.String(fixture, mode == "Question" ? "RejectUnsupportedRoute.HandleQuestionDetail.MessageText" : "RunPathDetail.HandleOwnedPathMessage.MessageText").Replace("__RUN_ID__", Program.RunId);
                 var payload = V.Parse(input); string channel = V.String(payload, "Result.channel.id"), path = V.String(payload, "Result.data.options.0.value"), resource = path.Split('.')[1];
-                if (mode == "Filtered") { V.Write(payload, "Result.data.options.0.value", path + "[Name=\"Owned\"]"); input = V.Json(payload); }
-                if (mode == "Unwrapped") input = V.Json(V.Read(payload, "Result"));
+                if (mode == "Filtered") { Paths.Write(payload, "Result.data.options.0.value", path + "[Name=\"Owned\"]"); input = V.Json(payload); }
+                if (mode == "Unwrapped") input = V.Json(Paths.Read(payload, "Result"));
                 var config = D("MessageText", input); if (mode != "Default") config["ResultDetail"] = mode == "InvalidString" ? (object)"false" : mode == "InvalidNull" ? null : mode != "False";
                 var plan = Plan(config); string before = V.Json(plan);
                 var r = new RecordingTransport { EnvelopeMode = true, EnvelopeCase = mode, SessionId = channel, EnvelopeResource = resource, SelectedPlan = D("Name", "Owned.Envelope.Plan", "Phases", new object[] { D("Name", "OwnedPhase", "Steps", new object[] { D("Name", "OwnedCompletion") }) }) };

@@ -6,7 +6,7 @@ using System.Net.Http;
 using System.Net.Http.Headers;
 using System.Text;
 using System.Text.RegularExpressions;
-using V = SovereignTrust.Foundation.Utilities.Values.NativeValues;
+using V = SignalGraph.ValueData;
 using static SovereignTrust.Adapters.Data.DataValues;
 
 namespace SovereignTrust.Adapters.Data;

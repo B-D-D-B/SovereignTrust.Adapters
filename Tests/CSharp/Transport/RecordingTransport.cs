@@ -27,14 +27,14 @@ public sealed class RecordingTransport
             switch (adapter)
             {
                 case "Session.System":
-                    Program.Need(activity == "RequestOrRegister" && SovereignTrust.Foundation.Utilities.Values.NativeValues.String(plan, "Path") == "*.#." + SessionId, "Session route");
+                    Program.Need(activity == "RequestOrRegister" && SignalGraph.ValueData.String(plan, "Path") == "*.#." + SessionId, "Session route");
                     if (EnvelopeCase == "FilteredMutationFailure") { SessionMutationFault = new OwnedJournalFaultDictionary(SessionId); op.SetResult(SessionMutationFault); } else op.SetResult(D("Id", EnvelopeCase == "WrongSession" ? "wrong" : SessionId)); op.CreateGraph(); Session = op; return op;
                 case "Condenser.Memory":
                     MemoryPointerType = item.GetPointer()?.GetType().FullName;
                     Program.Need(item.GetPointer() is Graph, "Caller must create typed Graph before memory; no fixture replacement");
                     var graph = (Graph)item.GetPointer(); SessionRegistrationSame = ReferenceEquals(graph.Grid["Session"], Session); Program.Need(SessionRegistrationSame, "Session Signal registration identity");
-                    var mapping = Items(Get(plan, "Steps")); Program.Need(mapping.Length == 1 && SovereignTrust.Foundation.Utilities.Values.NativeValues.String(mapping[0], "Container") == "plans" && SovereignTrust.Foundation.Utilities.Values.NativeValues.String(mapping[0], "Resource") == EnvelopeResource + ".Json" && SovereignTrust.Foundation.Utilities.Values.NativeValues.String(mapping[0], "Path") == "C2Plan", "Source selected plan mapping");
-                    MemoryEntered = true; if (EnvelopeCase == "Filtered") { var value = item.GetJacket() is Signal j ? j.GetResult() : null; var sentData = graph.Grid["Data"]; var sessionData = ((Graph)Session.GetPointer()).Grid["Data"]; FilterReferenceSame = sentData is Signal ds && sessionData is Signal dt && ReferenceEquals(ds.GetResult(), value) && ReferenceEquals(dt.GetResult(), value) && SovereignTrust.Foundation.Utilities.Values.NativeValues.String(value, "Name") == "Owned"; Program.Need(FilterReferenceSame, "Live filter Graph Signal identity"); }
+                    var mapping = Items(Get(plan, "Steps")); Program.Need(mapping.Length == 1 && SignalGraph.ValueData.String(mapping[0], "Container") == "plans" && SignalGraph.ValueData.String(mapping[0], "Resource") == EnvelopeResource + ".Json" && SignalGraph.ValueData.String(mapping[0], "Path") == "C2Plan", "Source selected plan mapping");
+                    MemoryEntered = true; if (EnvelopeCase == "Filtered") { var value = item.GetJacket() is Signal j ? j.GetResult() : null; var sentData = graph.Grid["Data"]; var sessionData = ((Graph)Session.GetPointer()).Grid["Data"]; FilterReferenceSame = sentData is Signal ds && sessionData is Signal dt && ReferenceEquals(ds.GetResult(), value) && ReferenceEquals(dt.GetResult(), value) && SignalGraph.ValueData.String(value, "Name") == "Owned"; Program.Need(FilterReferenceSame, "Live filter Graph Signal identity"); }
                     if (EnvelopeCase == "MemoryFailure") return op.LogMessage("Critical", "Owned memory failure");
                     if (EnvelopeCase != "MissingPlan") graph.RegisterResultAsSignal("Plan", SelectedPlan); op.SetResult(true); return op;
                 case "Conduction.System":
@@ -59,7 +59,7 @@ public sealed class OwnedJournalFaultDictionary : System.Collections.Hashtable
 {
     public readonly InvalidOperationException Fault = new InvalidOperationException("Owned Journal enumeration failure");
     public int Reads; readonly int allowedReads;
-    public OwnedJournalFaultDictionary(string id, int allowedReads = 1) { this["Id"] = id; this.allowedReads = allowedReads; }
+    public OwnedJournalFaultDictionary(string id, int allowedReads = 1) { this["Id"] = id; this.allowedReads = allowedReads;}
     public override System.Collections.IDictionaryEnumerator GetEnumerator()
     {
         Reads++; if (Reads > allowedReads) throw Fault; return base.GetEnumerator();

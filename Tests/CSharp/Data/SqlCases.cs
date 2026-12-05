@@ -5,7 +5,7 @@ using System.Linq;
 using Microsoft.Data.SqlClient;
 using SignalGraph;
 using SovereignTrust.Adapters.Data;
-using V=SovereignTrust.Foundation.Utilities.Values.NativeValues;
+using V = SignalGraph.ValueData;
 using static DataChecks;
 
 public static class SqlCases

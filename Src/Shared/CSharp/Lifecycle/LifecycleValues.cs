@@ -4,12 +4,12 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text.RegularExpressions;
 using SignalGraph;
-using V = SovereignTrust.Foundation.Utilities.Values.NativeValues;
+using V = SignalGraph.ValueData;
 namespace SovereignTrust.Adapters.Lifecycle;
 internal static class LifecycleValues
 {
     internal static Signal Read(object value,string path,string level="Critical") => Paths.ResolvePathFromDictionary(value,path,level,null);
-    internal static object Get(object value,string key,object fallback=null) => V.Members(V.Unwrap(value)).FirstOrDefault(p=>p.Key.Equals(key,StringComparison.OrdinalIgnoreCase)) is var p && p.Key!=null ? V.Unwrap(p.Value):fallback;
+    internal static object Get(object value,string key,object fallback=null) => V.Members(value).FirstOrDefault(p=>p.Key.Equals(key,StringComparison.OrdinalIgnoreCase)) is var p && p.Key!=null ? p.Value:fallback;
     internal static string Text(object value)=>value is bool b ? b?"True":"False":V.Text(value);
     internal static string S(object value,string key,string fallback="")=>Text(Get(value,key,fallback));
     internal static Dictionary<string,object> D(params object[] pairs){var d=new Dictionary<string,object>(StringComparer.Ordinal);for(int i=0;i<pairs.Length;i+=2)d.Add((string)pairs[i],pairs[i+1]);return d;}

@@ -9,7 +9,7 @@ using SovereignTrust.Foundation.Classes.Adapters.Condenser;
 using SovereignTrust.Foundation.Wrappers.Adapters;
 using SovereignTrust.Foundation.Utilities.Adapters.Token;
 using SovereignTrust.Foundation.Utilities.Adapters.Condenser.Token;
-using V=SovereignTrust.Foundation.Utilities.Values.NativeValues;
+using V = SignalGraph.ValueData;
 
 public static class Wave3Suite
 {
@@ -47,7 +47,7 @@ public static class Wave3Suite
         });}
         var values=new[]{V.Dictionary("Value",false),V.Dictionary("Value",0),V.Dictionary("Value",""),V.Dictionary("Value",null),V.Dictionary("Value",1.25),V.Dictionary("Value",new object[0]),V.Dictionary("Value",new object[]{false}),V.Dictionary("Value",new object[]{new object[]{1,2},new object[]{3}})};
         int n=0;foreach(var value in values){var number=n++;Check("typed-token/"+number,()=>{((Graph)item.Pointer).RegisterResultAsSignal("Typed",value);var expanded=TokenExpansion.ExpandString("[Memory.Item.*.#.Typed.@.Value|]",owner,conduction,item,V.Dictionary(),true);Same(expanded,((IDictionary)value)["Value"]??"[Memory.Item.*.#.Typed.@.Value|]");});}
-        Check("missing-and-null-distinct",()=>{var d=V.Dictionary("Null",null);Require(V.TryRead(d,"Null",out var v)&&v==null);Require(!V.TryRead(d,"Absent",out _));});
+        Check("missing-and-null-distinct",()=>{var d=V.Dictionary("Null",null);Require(Paths.TryRead(d,"Null",out var v)&&v==null);Require(!Paths.TryRead(d,"Absent",out _));});
         Check("native-random-array-count",()=>{
             foreach(var array in new[]{Array.Empty<object>(),new object[]{false},new object[]{0,1,2}})
             {
@@ -92,22 +92,22 @@ public static class Wave3Suite
             var jacket=S(V.Dictionary("Text",deferred?"[Memory.Item.*.#.One.@|]":"[Memory.Item.*.#.One.@/] [Memory.Item.*.#.Two.@/]"));item.Jacket=jacket;
             return TokenExpansion.InvokeFromContext(patternConduction,V.Dictionary("Path","%.@","HydrationStyle",deferred?"Deferred":""),item,pattern);
         }
-        Check("custom-regex-selective",()=>{var r=Pattern(@"\[Memory\.Item\.\*\.\#\.One\.@/\]");Require(!r.Failure());Same(V.Read(r.Result,"Text"),"ready [Memory.Item.*.#.Two.@/]");});
-        Check("custom-regex-nomatch",()=>{var r=Pattern("(?!)");Require(!r.Failure());Same(V.Read(r.Result,"Text"),"[Memory.Item.*.#.One.@/] [Memory.Item.*.#.Two.@/]");});
+        Check("custom-regex-selective",()=>{var r=Pattern(@"\[Memory\.Item\.\*\.\#\.One\.@/\]");Require(!r.Failure());Same(Paths.Read(r.Result,"Text"),"ready [Memory.Item.*.#.Two.@/]");});
+        Check("custom-regex-nomatch",()=>{var r=Pattern("(?!)");Require(!r.Failure());Same(Paths.Read(r.Result,"Text"),"[Memory.Item.*.#.One.@/] [Memory.Item.*.#.Two.@/]");});
         Check("custom-regex-invalid",()=>{var r=Pattern("[");Require(r.Failure()&&!r.HasResult());});
-        Check("deferred-overrides-regex",()=>{var r=Pattern("[",true);Require(!r.Failure());Same(V.Read(r.Result,"Text"),"ready");});
+        Check("deferred-overrides-regex",()=>{var r=Pattern("[",true);Require(!r.Failure());Same(Paths.Read(r.Result,"Text"),"ready");});
         Check("canonical-xml-predicate-quoted-dot",()=>{
             var xml=FormatCondenser.Format("<root><item id='a.b'><value>one</value></item><item id='x'><value>two</value></item></root>","Xml");
-            var d=V.Dictionary("Document",xml);Same(V.Read(d,"Document^root.item[id='a.b'].value"),"one");Same(V.Read(d,"Document^/root/item[@id='x']/value"),"two");
+            var d=V.Dictionary("Document",xml);Same(Paths.Read(d,"Document^root.item[id='a.b'].value"),"one");Same(Paths.Read(d,"Document^/root/item[@id='x']/value"),"two");
         });
         Check("canonical-xml-fallback",()=>{
             ((Graph)item.Pointer).RegisterResultAsSignal("Xml",FormatCondenser.Format("<root><item id='x'>two</item></root>","Xml"));
-            Same(TokenFunctions.Memory("Memory.Item.*.#.Xml.@^root.item[id='x']",conduction,item,V.Dictionary(),out var found),V.Read(V.Dictionary("d",((Graph)item.Pointer).Grid["Xml"].Result),"d^root.item[id='x']"));Require(found);
+            Same(TokenFunctions.Memory("Memory.Item.*.#.Xml.@^root.item[id='x']",conduction,item,V.Dictionary(),out var found),Paths.Read(V.Dictionary("d",((Graph)item.Pointer).Grid["Xml"].Result),"d^root.item[id='x']"));Require(found);
             Same(TokenFunctions.Memory("Memory.Item.*.#.Xml.@^root.item[id='absent']=fallback",conduction,item,V.Dictionary(),out found),"fallback");Require(found);
         });
-        Check("quoted-path-read-write",()=>{var d=V.Dictionary();V.Write(d,"'a.b'.\"c.d\"",false);Same(V.Required(d,"'a.b'.\"c.d\""),false);Require(!V.TryRead(d,"'missing.key'",out _));});
-        Check("alternative-paths",()=>Same(V.Required(V.Dictionary("yes",false),"missing,yes"),false));
-        Check("provisional-symbol-rejected",()=>{bool rejected=false;try{V.Read(V.Dictionary(":",true),":");}catch(FormatException){rejected=true;}Require(rejected);});
+        Check("quoted-path-read-write",()=>{var d=V.Dictionary();Paths.Write(d,"'a.b'.\"c.d\"",false);Same(Paths.Required(d,"'a.b'.\"c.d\""),false);Require(!Paths.TryRead(d,"'missing.key'",out _));});
+        Check("alternative-paths",()=>Same(Paths.Required(V.Dictionary("yes",false),"missing,yes"),false));
+        Check("provisional-symbol-rejected",()=>{bool rejected=false;try{Paths.Read(V.Dictionary(":",true),":");}catch(FormatException){rejected=true;}Require(rejected);});
         Check("typed-text-helpers",()=>{
             ((Graph)item.Pointer).RegisterResultAsSignal("Helper",V.Dictionary("File","image.png","Display","AlphaBeta gamma","Quotes","'alpha,\"beta\"'","Object",V.Dictionary("First","A")));
             object D(string fn,string field)=>TokenFunctions.Dynamic(fn+"([Memory.Item.*.#.Helper.@."+field+"~])",owner,conduction,item,V.Dictionary());
@@ -121,7 +121,7 @@ public static class Wave3Suite
         Check("legacy-tail-keeps-inner-spaces",()=>Same(TokenFunctions.Dynamic("Replace(alpha, beta,beta,gamma)"),"alpha, gamma"));
         Check("deferred-style-case-source",()=>{
             var jacket=S(V.Dictionary("Text","[Memory.Item.*.#.One.@|]"));item.Jacket=jacket;
-            var r=TokenExpansion.InvokeFromContext(patternConduction,V.Dictionary("Path","%.@","HydrationStyle","deferred"),item,"[");Require(!r.Failure());Same(V.Read(r.Result,"Text"),"ready");
+            var r=TokenExpansion.InvokeFromContext(patternConduction,V.Dictionary("Path","%.@","HydrationStyle","deferred"),item,"[");Require(!r.Failure());Same(Paths.Read(r.Result,"Text"),"ready");
         });
         Check("map-return-item-live-identity",()=>{var r=new MapCondenser(owner).Invoke("Map","",conduction,V.Dictionary("ReturnItemSignal",true),item);Require(!r.Failure()&&ReferenceEquals(r.Result,item));});
         Check("null-source-adapter-failures",()=>{
@@ -168,12 +168,12 @@ public static class Wave3Suite
             var transform=new TransformCondenser(owner);var subject=Item();subject.SetResult(V.Dictionary("Value",1));
             var r=transform.Invoke("Transform","Clone",conduction,V.Dictionary("Path","@"),subject);Require(!r.Failure()&&r.HasResult());
             bool psHost=AppDomain.CurrentDomain.GetAssemblies().Any(a=>a.GetName().Name=="System.Management.Automation");
-            Require(psHost?V.IsMetadataObject(r.Result):r.Result is IDictionary,"Object clone host representation");
+            Require(psHost?false:r.Result is IDictionary,"Object clone host representation");
             foreach(var array in new object[][]{Array.Empty<object>(),new object[]{1,2}})
             {subject.SetResult(array);r=transform.Invoke("Transform","Clone",conduction,V.Dictionary("Path","@"),subject);Require(!r.Failure()&&r.HasResult()&&r.Result is object[] copy&&copy.Length==array.Length);}
             subject=Item();subject.SetResult(null);r=transform.Invoke("Transform","Clone",conduction,V.Dictionary("Path","@"),subject);Require(r.Failure()&&!r.HasResult());
         });
-        Check("clone-immutable",()=>{var original=V.Dictionary("a",new object[]{1,2});((Graph)item.Pointer).RegisterResultAsSignal("Original",original);var result=new TransformCondenser(owner).Invoke("Transform","Clone",conduction,V.Dictionary("Path","*.#.Original.@"),item);Require(!result.Failure());V.Write(result.Result,"a.0",9);Same(original,V.Dictionary("a",new object[]{1,2}));});
+        Check("clone-immutable",()=>{var original=V.Dictionary("a",new object[]{1,2});((Graph)item.Pointer).RegisterResultAsSignal("Original",original);var result=new TransformCondenser(owner).Invoke("Transform","Clone",conduction,V.Dictionary("Path","*.#.Original.@"),item);Require(!result.Failure());Paths.Write(result.Result,"a.0",9);Same(original,V.Dictionary("a",new object[]{1,2}));});
         foreach(var arrays in new[]{"Replace","Union","Concat","Merge"})Check("merge-array/"+arrays,()=>{var basis=V.Dictionary("a",new object[]{1,2},"keep",true);var overlay=V.Dictionary("a",new object[]{2,3},"keep",null);var before=V.Json(basis);var result=(IDictionary)MergeCondenser.Merge(basis,overlay,arrays,"Ignore");Same(result["a"],arrays switch{"Replace"=>new object[]{2,3},"Union"=>new object[]{1,2,3},"Concat"=>new object[]{1,2,2,3},_=>new object[]{2,3}});Require((bool)result["keep"]!);Require(V.Json(basis)==before);});
         Check("merge-null",()=>{var r=(IDictionary)MergeCondenser.Merge(V.Dictionary("a",1),V.Dictionary("a",null),"Replace","Merge");Require(r.Contains("a")&&r["a"]==null);});
         Check("inject-collision-immutable",()=>{var input=V.Dictionary("a",false);((Graph)item.Pointer).RegisterResultAsSignal("Target",input);var r=new TransformCondenser(owner).Invoke("Transform","Inject",conduction,V.Dictionary("Path","*.#.Target.@.a","Config",V.Dictionary("Content",true,"IfPresent","Error")),item);Require(r.Failure()&&!r.HasResult());Require(((IDictionary)input)["a"] is false);});

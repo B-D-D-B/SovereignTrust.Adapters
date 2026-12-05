@@ -6,12 +6,12 @@ using System.Reflection;
 using System.Runtime.Loader;
 using System.Text.Json;
 using SignalGraph;
-using V=SovereignTrust.Foundation.Utilities.Values.NativeValues;
+using V = SignalGraph.ValueData;
 namespace IntelligenceFixtures;
 public static partial class Cases {
  public static Signal Conduction,Item;public static string Root,Resource,Cli;static readonly List<object> Checks=new(),Observations=new();static int Bad;static FixtureContext C;
  public static Dictionary<string,object> D(params object[] p){var d=new Dictionary<string,object>(StringComparer.Ordinal);for(int i=0;i<p.Length;i+=2)d.Add((string)p[i],p[i+1]);return d;}
- public static object G(object x,string k)=>V.Member(x,k,out var value)?V.Unwrap(value):null;static object Read(object x,string p)=>V.Read(x,p);static void Need(bool condition,string message){if(!condition)throw new InvalidOperationException(message);}
+ public static object G(object x,string k)=>Paths.TryMember(x,k,out var value)?value:null;static object Read(object x,string p)=>Paths.Read(x,p);static void Need(bool condition,string message){if(!condition)throw new InvalidOperationException(message);}
  static void Check(string id,Action body){try{body();Checks.Add(new{Id=id,Pass=true});}catch(Exception e){Bad++;Checks.Add(new{Id=id,Pass=false,Error=e.ToString()});Console.WriteLine("FAIL "+id+" "+e.Message);}File.WriteAllText(Path.Combine(Root,"checks.json"),JsonSerializer.Serialize(Checks,new JsonSerializerOptions{WriteIndented=true}));}
  static Signal Call(string id,string activity,object plan,Signal item=null){C.Calls.Clear();var s=C.Invoke("AI",activity,Conduction,plan,item??Item);Observe(id,s);return s;}
  static void Observe(string id,Signal s){object value=s!=null&&s.HasResult()?s.GetResult():null;Observations.Add(new{Id=id,NullSignal=s==null,Failure=s?.Failure(),HasResult=s?.HasResult(),ResultType=value?.GetType().FullName,Result=value is string or bool or int or long?value:null,Entries=s?.Entries.Select(e=>new{e.Level,e.Message,ExceptionType=e.Exception?.GetType().FullName}).ToArray(),Calls=C.Calls.ToArray(),Http=C.Http.Requests.Select(r=>new{r.Uri,r.Method,r.Body,r.Headers,r.ConnectionTimeoutSeconds,r.OperationTimeoutSeconds,r.MaximumRetryCount,r.MaximumRedirection}).ToArray()});File.WriteAllText(Path.Combine(Root,"observations.json"),JsonSerializer.Serialize(Observations,new JsonSerializerOptions{WriteIndented=true}));}

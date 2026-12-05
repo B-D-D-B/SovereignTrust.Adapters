@@ -5,7 +5,7 @@ using System.Linq;
 using Microsoft.Data.SqlClient;
 using SignalGraph;
 using SovereignTrust.Adapters.Data;
-using V=SovereignTrust.Foundation.Utilities.Values.NativeValues;
+using V = SignalGraph.ValueData;
 using static DataChecks;
 
 public static class HelperCases
@@ -50,7 +50,7 @@ public static class HelperCases
 public sealed class NativeGetterRow
 {
     private int count;private readonly bool fail;
-    public NativeGetterRow(bool fail){this.fail=fail;}
+    public NativeGetterRow(bool fail){this.fail = fail;}
     public object OwnedValue {get{count++;if(fail)throw new InvalidOperationException("OwnedClrGetterFailure");return count;}}
     public int ReadCount()=>count;
 }

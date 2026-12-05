@@ -9,7 +9,7 @@ using System.Text.RegularExpressions;
 using System.Xml;
 using SignalGraph;
 using SovereignTrust.Foundation.Wrappers.Adapters;
-using V = SovereignTrust.Foundation.Utilities.Values.NativeValues;
+using V = SignalGraph.ValueData;
 using static SovereignTrust.Adapters.Transport.TransportValues;
 
 namespace SovereignTrust.Adapters.Transport;
@@ -18,7 +18,7 @@ public sealed class StorageQueueAdapter : IAdapterInvoker
     readonly MappedTransportInvocation mapped;
     object jacket;
     public Signal Signal { get; } = SignalGraph.Signal.Start("Queue_AzureStorageQueue");
-    public StorageQueueAdapter(MappedTransportInvocation mapped) { this.mapped = mapped; }
+    public StorageQueueAdapter(MappedTransportInvocation mapped) { this.mapped = mapped;}
     public Signal Construct(object configuration)
     {
         var op = SignalGraph.Signal.Start("Queue_AzureStorageQueue.Construct");
@@ -66,13 +66,13 @@ public sealed class StorageQueueAdapter : IAdapterInvoker
     }
     static XmlDocument Xml(object response)
     {
-        response = V.Unwrap(response); if (response is XmlDocument document) return document; if (response is XmlElement element) return element.OwnerDocument;
+        if (response is XmlDocument document) return document; if (response is XmlElement element) return element.OwnerDocument;
         if (response is string text) { if (text.Length > 0 && text[0] == '\uFEFF') text = text[1..]; var result = new XmlDocument(); result.LoadXml(text); return result; }
         throw new ArgumentException("Unsupported Queue XML response type: " + response?.GetType().FullName);
     }
     object RestPlan(object plan, string method = null, string suffix = "", string query = null)
     {
-        var clone = Clone(plan); V.Write(clone, "Config.Uri", S(jacket, "Addresses") + "/" + S(jacket, "Resource") + suffix); V.Write(clone, "Config.Host", "https://storage.azure.com/"); V.Write(clone, "Config.CacheAccessToken", true); if (method != null) V.Write(clone, "Config.Method", method); if (query != null) V.Write(clone, "Config.QueryString", query); return clone;
+        var clone = Clone(plan); Paths.Write(clone, "Config.Uri", S(jacket, "Addresses") + "/" + S(jacket, "Resource") + suffix); Paths.Write(clone, "Config.Host", "https://storage.azure.com/"); Paths.Write(clone, "Config.CacheAccessToken", true); if (method != null) Paths.Write(clone, "Config.Method", method); if (query != null) Paths.Write(clone, "Config.QueryString", query); return clone;
     }
     public Signal Invoke(string slot, string activity, Signal conduction, object plan, Signal item)
     {
@@ -87,15 +87,15 @@ public sealed class StorageQueueAdapter : IAdapterInvoker
                 case "peekbatch": return Invoke(slot, "ReadBatch", conduction, plan, item);
                 case "readbatch":
                     var depth = Int(Get(config, "PeekDepth", 1)); var visibility = Int(Get(plan, "Visibilitytimeout", 10)); if (depth < 1 || depth > 32 || visibility < 1) return Fail(op, "Invalid ReadBatch depth or visibility timeout.");
-                    var read = RestPlan(plan); V.Write(read, "Config.Querystring", "?numofmessages=" + depth + "&visibilitytimeout=" + visibility);
+                    var read = RestPlan(plan); Paths.Write(read, "Config.Querystring", "?numofmessages=" + depth + "&visibilitytimeout=" + visibility);
                     var response = Send(mapped, "Condenser.Rest", "Get", conduction, read, item); if (Merge(op, response)) return op; if (!response.HasResult()) return Fail(op, "ReadBatch returned no XML response.");
                     XmlDocument xml; try { xml = Xml(response.GetResult()); } catch (Exception error) { return Fail(op, "ReadBatch response is not valid XML: " + error.Message); }
                     var root = xml.SelectSingleNode("/QueueMessagesList"); if (root == null) return Fail(op, "ReadBatch response is not a QueueMessagesList.");
                     var messages = new List<object>(); foreach (XmlNode node in root.SelectNodes("QueueMessage")) { var id = node.SelectSingleNode("MessageId")?.InnerText ?? ""; var receipt = node.SelectSingleNode("PopReceipt")?.InnerText ?? ""; if (string.IsNullOrWhiteSpace(id) || string.IsNullOrWhiteSpace(receipt)) return Fail(op, "ReadBatch message identity is incomplete."); messages.Add(D("MessageId", id, "PopReceipt", receipt, "MessageText", node.SelectSingleNode("MessageText")?.InnerText ?? "")); } op.SetResult(messages.ToArray()); break;
                 case "writeitem":
                     var content = Get(config, "MessageText"); string messageText;
-                    if (content is Hashtable || V.IsMetadataObject(content)) messageText = Json(content); else { messageText = Text(content); if (string.IsNullOrWhiteSpace(messageText)) return Fail(op, "WriteItem requires Config.MessageText."); }
-                    var write = RestPlan(plan, "Post"); V.Write(write, "Config.ContentType", "application/xml; charset=utf-8"); V.Write(write, "Config.Body", "<QueueMessage><MessageText>" + Convert.ToBase64String(Encoding.UTF8.GetBytes(messageText)) + "</MessageText></QueueMessage>");
+                    if (content is Hashtable) messageText = Json(content); else { messageText = Text(content); if (string.IsNullOrWhiteSpace(messageText)) return Fail(op, "WriteItem requires Config.MessageText."); }
+                    var write = RestPlan(plan, "Post"); Paths.Write(write, "Config.ContentType", "application/xml; charset=utf-8"); Paths.Write(write, "Config.Body", "<QueueMessage><MessageText>" + Convert.ToBase64String(Encoding.UTF8.GetBytes(messageText)) + "</MessageText></QueueMessage>");
                     var written = Send(mapped, "Condenser.Rest", "Post", conduction, write, item); if (Merge(op, written)) return op; if (!written.HasResult()) return Fail(op, "WriteItem returned no response.");
                     XmlDocument created; try { created = Xml(written.GetResult()); } catch (Exception error) { return Fail(op, "WriteItem response is not valid XML: " + error.Message); }
                     var message = created.SelectSingleNode("/QueueMessagesList/QueueMessage"); if (message?.SelectSingleNode("MessageId") == null || message.SelectSingleNode("PopReceipt") == null) return Fail(op, "WriteItem response did not contain message identity.");

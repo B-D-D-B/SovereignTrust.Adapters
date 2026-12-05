@@ -4,7 +4,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text.RegularExpressions;
 using SignalGraph;
-using V = SovereignTrust.Foundation.Utilities.Values.NativeValues;
+using V = SignalGraph.ValueData;
 using static SovereignTrust.Adapters.Storage.StorageValues;
 
 namespace SovereignTrust.Adapters.Storage;

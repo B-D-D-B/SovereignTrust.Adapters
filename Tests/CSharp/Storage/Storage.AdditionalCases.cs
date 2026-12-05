@@ -4,12 +4,12 @@ using System.Linq;
 using System.Collections;
 using SignalGraph;
 using SovereignTrust.Adapters.Storage;
-using V = SovereignTrust.Foundation.Utilities.Values.NativeValues;
+using V = SignalGraph.ValueData;
 using static Program;
 public static class AdditionalCases
 {
     static object D(params object[] pairs)=>V.Dictionary(pairs);
-    static object G(object value,string path)=>V.Read(value,path);
+    static object G(object value,string path)=>Paths.Read(value,path);
     static void Good(Signal s)=>Need(s.Success(),string.Join(";",s.Entries.Select(e=>e.Message)));
     static void Bad(Signal s)=>Need(s.Failure(),"Expected failure");
     public static void Run(string root)

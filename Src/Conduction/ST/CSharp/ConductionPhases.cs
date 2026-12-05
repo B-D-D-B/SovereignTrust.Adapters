@@ -4,7 +4,7 @@ using System.Linq;
 using System.Threading;
 using SignalGraph;
 using static SovereignTrust.Adapters.Lifecycle.LifecycleValues;
-using V = SovereignTrust.Foundation.Utilities.Values.NativeValues;
+using V = SignalGraph.ValueData;
 namespace SovereignTrust.Adapters.Lifecycle;
 public sealed partial class ConductionSTAdapter
 {
@@ -12,7 +12,7 @@ public sealed partial class ConductionSTAdapter
     {
         var op=SignalGraph.Signal.Start("Invoke-ConductionPhaseSet "+S(plan,"Name"),conduction);var excluded=V.Truth(Get(plan,"ExcludeFromTelemetry",false));Signal previous=null;
         foreach(var phaseSignal in Items(item.GetJacketResult()).Cast<Signal>()){
-            var repeat=Convert.ToInt32(V.Read(phaseSignal,"%.@.RepeatCount",0));var delay=Convert.ToInt32(V.Read(phaseSignal,"%.@.RepeatDelayMS",0));int count=0;
+            var repeat=Convert.ToInt32(Paths.Read(phaseSignal,"%.@.RepeatCount",0));var delay=Convert.ToInt32(Paths.Read(phaseSignal,"%.@.RepeatDelayMS",0));int count=0;
             while(true){count++;var phase=((Signal)phaseSignal.GetJacket()).GetResult();var signal=SignalGraph.Signal.Start("Invoke-ConductionPhase: '"+S(phase,"Name")+"' for plan: '"+S(plan,"Name")+"'. Run: "+count,conduction);signal.SetJacket(conduction);signal.SetControl(conduction.GetControl(true));
                 if(!excluded){signal.AddTag("ConductionPhase");foreach(var pair in D("SignalType","ConductionPhase","ConductionId",conduction.Id,"OperationId",conduction.Id,"SuboperationId",signal.Id,"ConductionPhaseId",signal.Id,"PlanId",conduction.GetProperty("PlanId"),"PlanName",conduction.GetProperty("PlanName"),"PhaseId",Get(phase,"Id"),"PhaseName",Get(phase,"Name"),"State","Started","StartedAt",DateTime.UtcNow))signal.AddProperty(pair.Key,pair.Value);signal.MergeSignal(previous);Telemetry(conduction,signal);}
                 phaseSignal.SetResult(item);previous=RunPhase(signal,phaseSignal,plan);

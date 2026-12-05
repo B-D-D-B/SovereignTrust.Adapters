@@ -4,7 +4,7 @@ using System.Linq;
 using System.Net.Http;
 using SignalGraph;
 using SovereignTrust.Foundation.Wrappers.Adapters;
-using V = SovereignTrust.Foundation.Utilities.Values.NativeValues;
+using V = SignalGraph.ValueData;
 using static SovereignTrust.Adapters.Data.DataValues;
 
 namespace SovereignTrust.Adapters.Data;
@@ -35,15 +35,15 @@ public sealed class AzureDataExplorerAdapter : IAdapterInvoker
             if(activity.Equals("WriteItem",StringComparison.OrdinalIgnoreCase)) {
                 if(config==null)return Fail(op,"InvalidConfig");foreach(string f in new[]{"TableName","MappingName","ContentKey"})if(Has(config,f))return Fail(op,"Legacy Config."+f+" is not supported; use Config.ADX."+f+".");
                 var adx=Get(config,"ADX");if(!Has(adx,"TableName")||!Has(adx,"MappingName"))return Fail(op,"Legacy ADX path resolution failed.");
-                var rows=V.Required(item,"*.#."+S(adx,"ContentKey","Content")+".@");if(rows is string json)rows=V.Parse(json);
+                var rows=Paths.Required(item,"*.#."+S(adx,"ContentKey","Content")+".@");if(rows is string json)rows=V.Parse(json);
                 string body=string.Join("\n",A(rows).Select(row=>V.Json(row)));
                 var clone=V.Clone(plan);var cfg=Get(clone,"Config");string host=string.Join(" ",A(Get(configuration,"Addresses")).Select(Text));
-                V.SetMember(cfg,"Uri",host+"/v1/rest/ingest/"+S(configuration,"Resource")+"/"+S(adx,"TableName"));V.SetMember(cfg,"Method","Post");V.SetMember(cfg,"Host",host);V.SetMember(cfg,"CacheAccessToken",true);V.SetMember(cfg,"Body",body);V.SetMember(cfg,"Querystring","?streamFormat=json&mappingName="+S(adx,"MappingName"));
+                Paths.WriteMember(cfg,"Uri",host+"/v1/rest/ingest/"+S(configuration,"Resource")+"/"+S(adx,"TableName"));Paths.WriteMember(cfg,"Method","Post");Paths.WriteMember(cfg,"Host",host);Paths.WriteMember(cfg,"CacheAccessToken",true);Paths.WriteMember(cfg,"Body",body);Paths.WriteMember(cfg,"Querystring","?streamFormat=json&mappingName="+S(adx,"MappingName"));
                 if(mapped==null)throw new InvalidOperationException("Mapped REST invocation unavailable.");op.MergeSignal(mapped("Condenser.Rest","Get",conduction,clone,item));return op;
             }
             if(activity.Equals("WriteBatch",StringComparison.OrdinalIgnoreCase)) {
-                string id=Text(V.Read(item,"%.@.MessageId")),receipt=Text(V.Read(item,"%.@.PopReceipt"));var clone=V.Clone(plan);string host=string.Join(" ",A(Get(configuration,"Addresses",1)).Select(Text));
-                V.SetMember(clone,"QueryString","/"+id+"?popreceipt="+Uri.EscapeDataString(receipt));V.SetMember(clone,"Uri",host+"/"+S(configuration,"Resource","1"));V.SetMember(clone,"Host",host);V.SetMember(clone,"CacheAccessToken",true);
+                string id=Text(Paths.Read(item,"%.@.MessageId")),receipt=Text(Paths.Read(item,"%.@.PopReceipt"));var clone=V.Clone(plan);string host=string.Join(" ",A(Get(configuration,"Addresses",1)).Select(Text));
+                Paths.WriteMember(clone,"QueryString","/"+id+"?popreceipt="+Uri.EscapeDataString(receipt));Paths.WriteMember(clone,"Uri",host+"/"+S(configuration,"Resource","1"));Paths.WriteMember(clone,"Host",host);Paths.WriteMember(clone,"CacheAccessToken",true);
                 if(mapped==null)throw new InvalidOperationException("Mapped REST invocation unavailable.");if(op.MergeSignalAndVerifyFailure(mapped("Condenser.Rest","Delete",conduction,clone,item)))return op;
                 var unresolved=SignalGraph.Signal.Start("StorageQueue.AckItem.Unresolved",item);op.MergeSignal(unresolved);if(unresolved.Success()){op.SetResult(unresolved.GetResult(true));op.LogMessage("Information","✅ "+slot+"."+activity+" succeeded.");}else op.LogMessage("Warning",slot+"."+activity+" did not succeed.");return op;
             }

@@ -4,7 +4,7 @@ using System.Linq;
 using System.Text.Json;
 using SignalGraph;
 using SovereignTrust.Foundation.Wrappers.Adapters;
-using V = SovereignTrust.Foundation.Utilities.Values.NativeValues;
+using V = SignalGraph.ValueData;
 using static SovereignTrust.Adapters.Transport.TransportValues;
 
 namespace SovereignTrust.Adapters.Transport;
@@ -14,14 +14,14 @@ public sealed class ApplicationInsightsAdapter : IAdapterInvoker
     readonly CondenserTransportInvocation condenser;
     object jacket;
     public Signal Signal { get; } = SignalGraph.Signal.Start("Satellite_AzureApplicationInsights");
-    public ApplicationInsightsAdapter(MappedTransportInvocation mapped, CondenserTransportInvocation condenser) { this.mapped = mapped; this.condenser = condenser; }
+    public ApplicationInsightsAdapter(MappedTransportInvocation mapped, CondenserTransportInvocation condenser) { this.mapped = mapped;this.condenser = condenser;}
     public Signal Construct(object configuration)
     {
         var op = SignalGraph.Signal.Start("Satellite_AzureApplicationInsights.Construct");
         try { jacket = TransportResourceRoutes.Normalize(configuration, "AzureApplicationInsights"); Attach(Signal, jacket); op.LogMessage("Information", "Satellite_AzureApplicationInsights constructed successfully with provided jacket."); }
         catch (Exception error) { Fail(op, "Telemetry jacket is invalid. " + error.Message); } return op;
     }
-    static bool Whole(object value) => V.Unwrap(value) is byte or sbyte or short or ushort or int or uint or long or ulong;
+    static bool Whole(object value) => value is byte or sbyte or short or ushort or int or uint or long or ulong;
     public Signal Invoke(string slot, string activity, Signal conduction, object plan, Signal item)
     {
         var op = SignalGraph.Signal.Start("Satellite_AzureApplicationInsights.Invoke:" + slot + "." + activity, conduction);
@@ -53,7 +53,7 @@ public sealed class ApplicationInsightsAdapter : IAdapterInvoker
                 case "handleresponse":
                     var raw = Get(config, "RawResponse"); var sentValue = Get(config, "ItemsSent"); var handledKey = S(config, "HandledResultKey"); if (raw == null || sentValue == null || string.IsNullOrWhiteSpace(handledKey) || item.GetPointer() == null) return Fail(op, "HandleResponse requires a receipt, sent count, handled key and item graph.");
                     if (raw is string text) { try { raw = V.Parse(text); } catch { return Fail(op, "HandleResponse receipt is not valid JSON."); } }
-                    if (raw is not IDictionary && !V.IsMetadataObject(raw)) return Fail(op, "HandleResponse receipt must be an object.");
+                    if (raw is not IDictionary) return Fail(op, "HandleResponse receipt must be an object.");
                     if (!Has(raw, "itemsReceived") || !Has(raw, "itemsAccepted")) return Fail(op, "HandleResponse receipt lacks required counts.");
                     var receivedValue = Get(raw, "itemsReceived"); var acceptedValue = Get(raw, "itemsAccepted"); if (!Whole(sentValue) || !Whole(receivedValue) || !Whole(acceptedValue)) return Fail(op, "HandleResponse counts must be whole nonnegative integers.");
                     long sentCount, received, accepted; try { sentCount = Convert.ToInt64(sentValue); received = Convert.ToInt64(receivedValue); accepted = Convert.ToInt64(acceptedValue); } catch (OverflowException) { return Fail(op, "HandleResponse count exceeds supported range."); }

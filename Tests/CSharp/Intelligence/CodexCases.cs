@@ -5,12 +5,12 @@ using System.Net;
 using System.Text.Json;
 using SignalGraph;
 using SovereignTrust.Adapters.Intelligence;
-using V=SovereignTrust.Foundation.Utilities.Values.NativeValues;
+using V = SignalGraph.ValueData;
 namespace IntelligenceFixtures;
 public static partial class Cases {
  static object CJacket(string workspace)=>D("Name","OwnedFixture","DefaultModelKey","fixture","Profiles",new[]{"fixture","fixture-output-first","fixture-never-read","fixture-descendant","fixture-stdout-flood","fixture-stderr-flood"}.Select(m=>(object)D("ModelKey",m,"Model",m,"ReasoningEffort","medium")).ToArray(),"CodexCLI",D("ExecutablePath",Cli,"Workspace",workspace,"AuthenticationMode","ApiKey","ApiKey","owned-synthetic-key","TimeoutSeconds",2,"MaxEventBytes",65536,"MaxStderrBytes",65536,"MaxFinalBytes",256,"AllowedLocalImageRoots",new[]{Resource}));
  static void Codex(){var workspace=Path.Combine(Resource,"workspace");Directory.CreateDirectory(workspace);var jacket=CJacket(workspace);var policy=(System.Collections.IDictionary)G(jacket,"CodexCLI");
- Check("Construct.LiveOwner",()=>{var s=C.Construct(jacket);Success(s);Need(ReferenceEquals(V.Unwrap(s.GetResult()),V.Unwrap(C.Owner)),"Construct self identity");});
+ Check("Construct.LiveOwner",()=>{var s=C.Construct(jacket);Success(s);Need(ReferenceEquals(s.GetResult(),C.Owner),"Construct self identity");});
  Check("Scalar.StdinAndFinal",()=>{var text="  leading\ninner\ntrailing  ";var s=Call("Scalar","SendMessage",D("Config",D("Prompt",text)));Success(s);using var json=JsonDocument.Parse((string)s.GetResult());Need(json.RootElement.GetProperty("choices")[0].GetProperty("message").GetProperty("content").GetString()==text,"Whitespace preserved");});
  Check("PolicyAndActivityNoProcess",()=>{Failure(Call("Policy","SendMessage",D("ExecutablePath",Cli,"Config",D("Prompt","p"))));Failure(Call("Case","sendmessage",D("Config",D("Prompt","p"))));Failure(Call("Original","SendMessageOriginal",D("Config",D("Prompt","p"))));});
  Check("Schema.LiteralAndFinal",()=>{var schema=D("type","object","properties",D("answer",D("type","string")),"required",new[]{"answer"},"additionalProperties",false);foreach(var mode in new[]{"schema-valid","schema-invalid","malformed-schema-final"}){var s=Call(mode,"SendMessage",D("Config",D("Prompt","[fixture:"+mode+"]","OutputSchema",schema)));if(mode=="schema-valid")Success(s);else Failure(s);}});

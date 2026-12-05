@@ -7,7 +7,7 @@ using System.Globalization;
 using System.Linq;
 using System.Numerics;
 using Microsoft.Data.SqlClient;
-using V = SovereignTrust.Foundation.Utilities.Values.NativeValues;
+using V = SignalGraph.ValueData;
 using static SovereignTrust.Adapters.Data.DataValues;
 
 namespace SovereignTrust.Adapters.Data;
@@ -15,7 +15,7 @@ internal static class SqlResults
 {
     internal static object Value(object value)
     {
-        value=V.Unwrap(value);
+        
         if(value==null || value is DBNull || value is INullable n && n.IsNull)return null;
         if(value is SqlDecimal sd)return sd.ToString();
         if(value is byte[] bytes)return Convert.ToBase64String(bytes);

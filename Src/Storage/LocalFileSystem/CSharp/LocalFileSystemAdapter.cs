@@ -3,7 +3,7 @@ using System.IO;
 using System.Linq;
 using System.Xml;
 using SignalGraph;
-using V = SovereignTrust.Foundation.Utilities.Values.NativeValues;
+using V = SignalGraph.ValueData;
 
 namespace SovereignTrust.Adapters.Storage;
 public sealed class LocalFileSystemAdapter

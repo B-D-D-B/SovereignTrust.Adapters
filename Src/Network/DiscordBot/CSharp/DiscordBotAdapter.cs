@@ -4,7 +4,7 @@ using System.Linq;
 using System.Threading;
 using SignalGraph;
 using SovereignTrust.Foundation.Wrappers.Adapters;
-using V = SovereignTrust.Foundation.Utilities.Values.NativeValues;
+using V = SignalGraph.ValueData;
 using static SovereignTrust.Adapters.Transport.TransportValues;
 
 namespace SovereignTrust.Adapters.Transport;
@@ -13,7 +13,7 @@ public sealed class DiscordBotAdapter : IAdapterInvoker
     readonly MappedTransportInvocation mapped;
     object jacket;
     public Signal Signal { get; } = SignalGraph.Signal.Start("Network_DiscordBot");
-    public DiscordBotAdapter(MappedTransportInvocation mapped) { this.mapped = mapped; }
+    public DiscordBotAdapter(MappedTransportInvocation mapped) { this.mapped = mapped;}
     public Signal Construct(object configuration)
     {
         var op = SignalGraph.Signal.Start("Network_DiscordBot.Construct"); if (configuration == null) return Fail(op, "Cannot construct Network_DiscordBot — provided dictionary is null."); jacket = configuration; Attach(Signal, jacket); op.LogMessage("Information", "Network_DiscordBot constructed successfully with provided jacket."); return op;
@@ -54,12 +54,12 @@ public sealed class DiscordBotAdapter : IAdapterInvoker
                         if (replyPath != null)
                         {
                             var ids = Items(Read(item, Text(replyPath))).Select(v => Get(v, "id")).ToArray();
-                            foreach (var message in Items(response.GetResult())) if (V.TryRead(message, "message_reference.message_id", out var reply) && ids.Any(id => string.Equals(Text(id), Text(reply), StringComparison.OrdinalIgnoreCase))) { op.SetResult(message); return op; }
+                            foreach (var message in Items(response.GetResult())) if (Paths.TryRead(message, "message_reference.message_id", out var reply) && ids.Any(id => string.Equals(Text(id), Text(reply), StringComparison.OrdinalIgnoreCase))) { op.SetResult(message); return op; }
                         }
                         if (poll) Thread.Sleep(delay); op.SetResult(response.GetResult()); if (!poll) break;
                     }
                     break;
-                case "handlemessage": if (V.TryRead(item, S(plan, "Path"), out var value) && value != null) op.SetResult(value); break;
+                case "handlemessage": if (Paths.TryRead(item, S(plan, "Path"), out var value) && value != null) op.SetResult(value); break;
                 default: Warn(op, "Unsupported Activity: " + activity); break;
             }
         }

@@ -3,14 +3,14 @@ using System.Linq;
 using SignalGraph;
 using SovereignTrust.Adapters.Transport;
 using SovereignTrust.Foundation.Classes.Conduction;
-using V = SovereignTrust.Foundation.Utilities.Values.NativeValues;
+using V = SignalGraph.ValueData;
 using static TransportCaseData;
 
 public static class DiscordCases
 {
     public static void Run()
     {
-        foreach (int width in new[] { 0, 1, 2000, 2001, 4000 }) Program.Check("Send." + width, () => { var r = new RecordingTransport(); var a = new DiscordBotAdapter(r.Mapped); Good(a.Construct(Discord)); var item = Item(D("Id", "channel")); var op = new Conductor().InvokeBusiness(a, "Owned", "SendMessage", r.Conduction, Plan(D("Content", new string('a', width))), item); Good(op); Program.Need(op.HasResult() && Items(op.GetResult()).Length == Math.Max(1, (width + 1999) / 2000)); Program.Need(r.Calls.Count == Math.Max(1, (width + 1999) / 2000)); Program.Need(r.Calls.All(c => ReferenceEquals(c.Conduction, r.Conduction) && ReferenceEquals(c.Item, item) && c.Activity == "Post")); var combined = string.Concat(r.Calls.Select(c => V.Text(V.Read(V.Parse(V.String(c.Plan, "Config.Body")), "content")))); Program.Need(combined == new string('a', width)); });
+        foreach (int width in new[] { 0, 1, 2000, 2001, 4000 }) Program.Check("Send." + width, () => { var r = new RecordingTransport(); var a = new DiscordBotAdapter(r.Mapped); Good(a.Construct(Discord)); var item = Item(D("Id", "channel")); var op = new Conductor().InvokeBusiness(a, "Owned", "SendMessage", r.Conduction, Plan(D("Content", new string('a', width))), item); Good(op); Program.Need(op.HasResult() && Items(op.GetResult()).Length == Math.Max(1, (width + 1999) / 2000)); Program.Need(r.Calls.Count == Math.Max(1, (width + 1999) / 2000)); Program.Need(r.Calls.All(c => ReferenceEquals(c.Conduction, r.Conduction) && ReferenceEquals(c.Item, item) && c.Activity == "Post")); var combined = string.Concat(r.Calls.Select(c => V.Text(Paths.Read(V.Parse(V.String(c.Plan, "Config.Body")), "content")))); Program.Need(combined == new string('a', width)); });
         Program.Check("Split.EmptyBeforeBadWidth", () => { var a = new DiscordBotAdapter(null); Program.Need(a.SplitContent(null, 0).SequenceEqual(new[] { "" })); Program.Need(a.SplitContent("abcde", 2).SequenceEqual(new[] { "ab", "cd", "e" })); bool thrown = false; try { a.SplitContent("x", 0); } catch (ArgumentException) { thrown = true; } Program.Need(thrown); });
         Program.Check("Split.Utf16", () => { var a = new DiscordBotAdapter(null); string text = "a\ud83d\ude00b"; var chunks = a.SplitContent(text, 2); Program.Need(chunks.Length == 2 && string.Concat(chunks) == text && chunks[0][1] == '\ud83d'); });
         foreach (string behavior in new[] { "Failure", "Throw" }) Program.Check("FailureNoSecondSend." + behavior, () => { var r = new RecordingTransport { Behavior = behavior }; var a = new DiscordBotAdapter(r.Mapped); a.Construct(Discord); var op = a.Invoke("Owned", "SendMessage", r.Conduction, Plan(D("Content", new string('a', 2001))), Item(D("Id", "channel"))); Bad(op); Program.Need(!op.HasResult() && r.Calls.Count == 1); });

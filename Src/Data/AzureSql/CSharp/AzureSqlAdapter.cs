@@ -6,7 +6,7 @@ using System.Text;
 using Microsoft.Data.SqlClient;
 using SignalGraph;
 using SovereignTrust.Foundation.Wrappers.Adapters;
-using V = SovereignTrust.Foundation.Utilities.Values.NativeValues;
+using V = SignalGraph.ValueData;
 using static SovereignTrust.Adapters.Data.DataValues;
 
 namespace SovereignTrust.Adapters.Data;

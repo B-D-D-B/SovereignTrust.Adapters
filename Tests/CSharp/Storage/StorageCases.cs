@@ -6,14 +6,14 @@ using System.Text;
 using System.Xml;
 using SignalGraph;
 using SovereignTrust.Adapters.Storage;
-using V = SovereignTrust.Foundation.Utilities.Values.NativeValues;
+using V = SignalGraph.ValueData;
 using static Program;
 
 public static class StorageCases
 {
     static object D(params object[] values) => V.Dictionary(values);
     static object P(object config) => D("Config", config);
-    static object G(object value, string path) => V.Read(value, path);
+    static object G(object value, string path) => Paths.Read(value, path);
     static Signal Call(SovereignTrust.Foundation.Wrappers.Adapters.IAdapterInvoker adapter, FixtureRuntime runtime, string activity, object config)
         => adapter.Invoke("Test", activity, runtime.Context, P(config), runtime.Context);
     static void Good(Signal signal) => Need(signal.Success(), string.Join(";", signal.Entries.Select(e => e.Message)));

@@ -1,4 +1,4 @@
-using V=SovereignTrust.Foundation.Utilities.Values.NativeValues;
+using V = SignalGraph.ValueData;
 using System;
 using System.Linq;
 using System.Text.Json;

@@ -5,7 +5,7 @@ using System.Text;
 using System.Text.RegularExpressions;
 using SignalGraph;
 using SovereignTrust.Foundation.Wrappers.Adapters;
-using V = SovereignTrust.Foundation.Utilities.Values.NativeValues;
+using V = SignalGraph.ValueData;
 using static SovereignTrust.Adapters.Storage.StorageValues;
 
 namespace SovereignTrust.Adapters.Storage;
@@ -14,7 +14,7 @@ public sealed class AzureKeyVaultAdapter : IAdapterInvoker
     readonly MappedStorageInvocation invoke;
     object jacket;
     public Signal Signal { get; } = SignalGraph.Signal.Start("Storage_AzureKeyVault");
-    public AzureKeyVaultAdapter(MappedStorageInvocation invoke) { this.invoke = invoke; }
+    public AzureKeyVaultAdapter(MappedStorageInvocation invoke) { this.invoke = invoke;}
     public Signal Construct(object configuration)
     {
         var op = SignalGraph.Signal.Start("Storage_AzureKeyVault.Construct");

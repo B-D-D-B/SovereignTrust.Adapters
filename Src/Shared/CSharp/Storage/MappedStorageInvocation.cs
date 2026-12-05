@@ -6,7 +6,7 @@ using System.Linq;
 using System.Text;
 using System.Text.RegularExpressions;
 using SignalGraph;
-using V = SovereignTrust.Foundation.Utilities.Values.NativeValues;
+using V = SignalGraph.ValueData;
 
 namespace SovereignTrust.Adapters.Storage;
 
@@ -24,7 +24,7 @@ internal static class StorageValues
         for (var i = 0; i < pairs.Length; i += 2) result.Add((string)pairs[i], pairs[i + 1]);
         return result;
     }
-    public static bool Structured(object value) => value is IDictionary || value is object[] || V.IsMetadataObject(value);
+    public static bool Structured(object value) => value is IDictionary || value is object[];
     public static Signal Fail(Signal signal, string message) => signal.LogMessage("Critical", message);
     public static string Suffix(string path, string suffix) => !string.IsNullOrEmpty(suffix) && !path.EndsWith(suffix, StringComparison.OrdinalIgnoreCase) ? path + suffix : path;
     public static string EncodedPath(string path) => string.Join("/", path.Split('/').Select(Uri.EscapeDataString));

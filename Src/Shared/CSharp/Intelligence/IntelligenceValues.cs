@@ -5,16 +5,16 @@ using System.Globalization;
 using System.Linq;
 using Newtonsoft.Json.Linq;
 using SignalGraph;
-using V=SovereignTrust.Foundation.Utilities.Values.NativeValues;
+using V = SignalGraph.ValueData;
 using SovereignTrust.Foundation.Classes.Adapters.Condenser;
 namespace SovereignTrust.Adapters.Intelligence;
 internal static class Iv {
  internal static readonly string[] ReasoningEfforts={"none","minimal","low","medium","high","xhigh","max"};
- internal static object U(object x)=>V.Unwrap(x is JValue j?j.Value:x);
- internal static object G(object x,string key){x=U(x);if(x==null)return null;if(x is IDictionary d)return U(d[key]);if(x is JObject o)return U(o.GetValue(key,StringComparison.OrdinalIgnoreCase));return V.Member(x,key,out var value)?U(value):null;}
- internal static bool H(object x,string key){x=U(x);if(x is IDictionary d)return d.Contains(key);if(x is JObject o)return o.Properties().Any(p=>p.Name.Equals(key,StringComparison.OrdinalIgnoreCase));return V.Member(x,key,out _);}
+ internal static object U(object x)=>x is JValue j?j.Value:x;
+ internal static object G(object x,string key){x=U(x);if(x==null)return null;if(x is IDictionary d)return U(d[key]);if(x is JObject o)return U(o.GetValue(key,StringComparison.OrdinalIgnoreCase));return Paths.TryMember(x,key,out var value)?U(value):null;}
+ internal static bool H(object x,string key){x=U(x);if(x is IDictionary d)return d.Contains(key);if(x is JObject o)return o.Properties().Any(p=>p.Name.Equals(key,StringComparison.OrdinalIgnoreCase));return Paths.TryMember(x,key,out _);}
  internal static string[] Keys(object x){x=U(x);if(x is IDictionary d)return d.Keys.Cast<object>().Select(k=>k as string??throw new ArgumentException("field")).ToArray();if(x is JObject o)return o.Properties().Select(p=>p.Name).ToArray();return V.Members(x).Select(p=>p.Key).ToArray();}
- internal static bool Object(object x)=>U(x) is IDictionary or JObject || V.IsMetadataObject(U(x));
+ internal static bool Object(object x)=>U(x) is IDictionary or JObject;
  internal static object[] A(object x){x=U(x);if(x==null)return new object[]{null};if(x is string||x is IDictionary||x is JObject)return new[]{x};if(x is IEnumerable en)return en.Cast<object>().Select(U).ToArray();return new[]{x};}
  internal static string T(object x)=>V.Text(U(x));
  internal static string S(object x,string key)=>T(G(x,key));
@@ -24,8 +24,8 @@ internal static class Iv {
  internal static bool Nonempty(object x)=>U(x) is string s&&!string.IsNullOrWhiteSpace(s);
  internal static string Required(object x){if(!Nonempty(x))throw new ArgumentException("string");return (string)U(x);}
  internal static void Fields(object x,string[] allowed,string[] required){if(!Object(x))throw new ArgumentException("object");var keys=Keys(x);if(keys.Any(k=>!allowed.Contains(k,StringComparer.Ordinal))||required.Any(k=>!keys.Contains(k,StringComparer.Ordinal)))throw new ArgumentException("field");}
- internal static Signal Path(object x,string path,string level="Critical"){var s=SignalGraph.Signal.Start("Resolve-PathFromDictionary",x);try{if(V.TryRead(x,path,out var value)&&value!=null)s.SetResult(value);else s.LogMessage(level,"No supplied path resolved: "+path);}catch(Exception e){s.LogMessage("Critical",e.Message,null,e);}return s;}
- internal static object Read(object x,string path)=>V.Read(x,path);
+ internal static Signal Path(object x,string path,string level="Critical"){var s=SignalGraph.Signal.Start("Resolve-PathFromDictionary",x);try{if(Paths.TryRead(x,path,out var value)&&value!=null)s.SetResult(value);else s.LogMessage(level,"No supplied path resolved: "+path);}catch(Exception e){s.LogMessage("Critical",e.Message,null,e);}return s;}
+ internal static object Read(object x,string path)=>Paths.Read(x,path);
  internal static void Attach(Signal s,object x){var j=SignalGraph.Signal.Start(s.Name+".Jacket");j.SetResult(x);s.SetJacket(j);}
  internal static object Clone(object p)=>MemoryCondenser.ClonePlan(p);
  internal static bool Put(Signal op,object host,string path,object value){var s=Mutations.AddPathToDictionary(host,path,value);op.MergeSignal(s);return !s.Failure();}

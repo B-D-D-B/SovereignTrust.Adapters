@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using SignalGraph;
 using SovereignTrust.Foundation.Classes.Conduction;
 using SovereignTrust.Foundation.Wrappers.Adapters;
-using V = SovereignTrust.Foundation.Utilities.Values.NativeValues;
+using V = SignalGraph.ValueData;
 
 public sealed class RecordingMappedRest : IAdapterInvoker
 {

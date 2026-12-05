@@ -8,7 +8,7 @@ using System.Text;
 using System.Text.RegularExpressions;
 using Microsoft.Data.SqlClient;
 using SignalGraph;
-using V = SovereignTrust.Foundation.Utilities.Values.NativeValues;
+using V = SignalGraph.ValueData;
 using static SovereignTrust.Adapters.Data.DataValues;
 
 namespace SovereignTrust.Adapters.Data;
@@ -17,7 +17,7 @@ internal static class SqlInput
     static readonly CultureInfo C=CultureInfo.InvariantCulture;
     internal static object ConvertColumn(object value,string type)
     {
-        value=V.Unwrap(value); if(value==null) return null;
+        if(value==null) return null;
         string text=value is IFormattable f?f.ToString(null,C):Text(value);
         return type.ToLowerInvariant() switch {
             "string" or "nvarchar" or "varchar" or "text"=>Text(value),
@@ -33,7 +33,7 @@ internal static class SqlInput
     {
         bool has=Has(config,"Content"),path=Has(config,"ContentPath"); if(has==path) throw new ArgumentException("Exactly one content source required.");
         object content=Get(config,"Content");
-        if(path) { if(Get(config,"ContentPath") is not string p || string.IsNullOrWhiteSpace(p) || !V.TryRead(item,p,out content)) throw new ArgumentException("ContentPath failed."); }
+        if(path) { if(Get(config,"ContentPath") is not string p || string.IsNullOrWhiteSpace(p) || !Paths.TryRead(item,p,out content)) throw new ArgumentException("ContentPath failed."); }
         string format=S(config,"InputFormat","Object"),mode=S(config,"PayloadMode","Records");
         if(!new[]{"Object","Json","Csv"}.Contains(format,StringComparer.OrdinalIgnoreCase) || !new[]{"Records","Document"}.Contains(mode,StringComparer.OrdinalIgnoreCase)) throw new ArgumentException("Invalid write format.");
         var delimiter=Get(config,"Delimiter",","); if(delimiter is not string delim || delim.Length!=1) throw new ArgumentException("Invalid delimiter.");
@@ -76,7 +76,7 @@ internal static class SqlInput
     }
     internal static object ParameterValue(object value,SqlDbType type)
     {
-        value=V.Unwrap(value); if(value==null || value is DBNull)return DBNull.Value;
+        if(value==null || value is DBNull)return DBNull.Value;
         try {
             if(type is SqlDbType.Binary or SqlDbType.VarBinary or SqlDbType.Image or SqlDbType.Timestamp) return value is byte[] bytes?bytes:value is string str?Convert.FromBase64String(str):throw new ArgumentException();
             if(Structured(value) || value is IEnumerable && value is not string)throw new ArgumentException();
@@ -110,7 +110,7 @@ internal static class SqlInput
     {
         if(value==null)return;var ds=new List<object>();
         if(Structured(value) && !(Has(value,"Name")&&Has(value,"SqlDbType"))) {
-            foreach(var kv in V.Members(value)) {object v=V.Unwrap(kv.Value);string t=v switch{string=>"NVarChar",bool=>"Bit",byte=>"TinyInt",short=>"SmallInt",int=>"Int",long=>"BigInt",decimal=>"Decimal",float=>"Real",double=>"Float",Guid=>"UniqueIdentifier",DateTime=>"DateTime2",DateTimeOffset=>"DateTimeOffset",TimeSpan=>"Time",byte[]=>"VarBinary",_=>throw new ArgumentException("Scalar parameter shorthand requires nonnull supported value.")};ds.Add(D("Name",kv.Key,"SqlDbType",t,"Value",v));}
+            foreach(var kv in V.Members(value)) {object v=kv.Value;string t=v switch{string=>"NVarChar",bool=>"Bit",byte=>"TinyInt",short=>"SmallInt",int=>"Int",long=>"BigInt",decimal=>"Decimal",float=>"Real",double=>"Float",Guid=>"UniqueIdentifier",DateTime=>"DateTime2",DateTimeOffset=>"DateTimeOffset",TimeSpan=>"Time",byte[]=>"VarBinary",_=>throw new ArgumentException("Scalar parameter shorthand requires nonnull supported value.")};ds.Add(D("Name",kv.Key,"SqlDbType",t,"Value",v));}
         }else if(Structured(value))ds.Add(value);else if(value is IEnumerable && value is not string)ds.AddRange(A(value));else throw new ArgumentException("Invalid parameters.");
         var names=new HashSet<string>(StringComparer.OrdinalIgnoreCase);foreach(var d in ds){var p=Parameter(d);if(!names.Add(p.ParameterName))throw new ArgumentException("Duplicate parameter.");command.Parameters.Add(p);}
     }
