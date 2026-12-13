@@ -10,14 +10,23 @@ public static class QueueCases
     const string Receipt = "<QueueMessagesList><QueueMessage><MessageId>one</MessageId><PopReceipt>p+/=</PopReceipt><MessageText>YQ==</MessageText></QueueMessage></QueueMessagesList>";
     public static void Run()
     {
-        foreach (var activity in new[] { "ReadBatch", "PeekBatch" }) Program.Check(activity + ".ConsumingRequest", () => { var r = new RecordingTransport { Response = Receipt }; var a = new StorageQueueAdapter(r.Mapped); Good(a.Construct(Queue)); var plan = Plan(D("PeekDepth", 2)); string before = V.Json(plan); var op = a.Invoke("Owned", activity, r.Conduction, plan, Item(D())); Good(op); Program.Need(Items(op.GetResult()).Length == 1 && V.String(Items(op.GetResult())[0], "MessageId") == "one"); Program.Need(V.String(r.Calls.Single().Plan, "Config.Querystring") == "?numofmessages=2&visibilitytimeout=10" && before == V.Json(plan)); });
+        Program.Check("Handle.OptionalTextAndWarningMetadataContinue", () => {
+            var r = new RecordingTransport(); var a = new StorageQueueAdapter(r.Mapped); a.Construct(Queue);
+            var previous = Signal.Logger; var logger = new DiscordCases.PathLog(); Signal.Logger = logger;
+            try {
+                var op = a.Invoke("Owned", "HandleMessage", r.Conduction, Plan(D("MessageText", "{\"Result\":{}}", "ResultDetail", false)), Item(D()));
+                Good(op); Program.Need(op.HasResult() && r.Calls.Count == 0 && op.Entries.Count(e => e.Level == SignalLevel.Information) == 1 && op.Entries.Count(e => e.Level == SignalLevel.Warning) == 3);
+                Program.Need(logger.Events.SequenceEqual(new[] { Microsoft.Extensions.Logging.LogLevel.Information, Microsoft.Extensions.Logging.LogLevel.Warning, Microsoft.Extensions.Logging.LogLevel.Warning, Microsoft.Extensions.Logging.LogLevel.Warning }));
+            } finally { Signal.Logger = previous; }
+        });
+        foreach (var activity in new[] { "ReadBatch", "PeekBatch" }) Program.Check(activity + ".ConsumingRequest", () => { var r = new RecordingTransport { Response = Receipt }; var a = new StorageQueueAdapter(r.Mapped); Good(a.Construct(Queue)); var plan = Plan(D("PeekDepth", 2)); string before = V.Json(plan); var op = a.Invoke("Owned", activity, r.Conduction, plan, Item(D())); Good(op); Program.Need(Items(op.GetResult()).Length == 1 && SignalGraph.ValueData.Text(SignalPath.Resolve(source: Items(op.GetResult())[0], path: "MessageId").Result) == "one"); Program.Need(SignalGraph.ValueData.Text(SignalPath.Resolve(source: r.Calls.Single().Plan, path: "Config.Querystring").Result) == "?numofmessages=2&visibilitytimeout=10" && before == V.Json(plan)); });
         foreach (var raw in new[] { "<QueueMessagesList />", "bad", "<Wrong />", "<QueueMessagesList><QueueMessage /></QueueMessagesList>" }) Program.Check("Read.Shape." + raw, () => { var r = new RecordingTransport { Response = raw }; var a = new StorageQueueAdapter(r.Mapped); a.Construct(Queue); var op = a.Invoke("Owned", "ReadBatch", r.Conduction, Plan(D()), Item(D())); if (raw == "<QueueMessagesList />") { Good(op); Program.Need(op.HasResult() && Items(op.GetResult()).Length == 0); } else Bad(op); Program.Need(r.Calls.Count == 1); });
         foreach (int depth in new[] { 0, 33 }) Program.Check("Read.RejectDepth." + depth, () => { var r = new RecordingTransport(); var a = new StorageQueueAdapter(r.Mapped); a.Construct(Queue); Bad(a.Invoke("Owned", "ReadBatch", r.Conduction, Plan(D("PeekDepth", depth)), Item(D()))); Program.Need(r.Calls.Count == 0); });
-        Program.Check("Write.Utf8AndResponse", () => { var r = new RecordingTransport { Response = Receipt }; var a = new StorageQueueAdapter(r.Mapped); a.Construct(Queue); var op = a.Invoke("Owned", "WriteItem", r.Conduction, Plan(D("MessageText", "a<&😀")), Item(D())); Good(op); Program.Need(V.String(op.GetResult(), "PopReceipt") == "p+/=" && V.String(r.Calls.Single().Plan, "Config.Body").Contains(Convert.ToBase64String(System.Text.Encoding.UTF8.GetBytes("a<&😀")))); });
-        Program.Check("Ack.PreciseEscapeAndTrue", () => { var r = new RecordingTransport { Behavior = "NoResult" }; var a = new StorageQueueAdapter(r.Mapped); a.Construct(Queue); var op = a.Invoke("Owned", "AckItem", r.Conduction, Plan(D("MessageId", "one", "PopReceipt", "p+/=")), Item(D())); Good(op); Program.Need(op.GetResult() is true && V.String(r.Calls.Single().Plan, "Config.QueryString") == "?popreceipt=p%2B%2F%3D"); });
-        Program.Check("Defer.NoUpdate", () => { var r = new RecordingTransport(); var a = new StorageQueueAdapter(r.Mapped); a.Construct(Queue); var op = a.Invoke("Owned", "DeferItem", r.Conduction, Plan(D()), Item(D("MessageId", "one", "PopReceipt", "p"))); Good(op); Program.Need(!op.HasResult() && r.Calls.Count == 0 && op.Entries.Any(e => e.Level.ToString() == "Warning")); });
-        Program.Check("Grammar.EquivalentForms", () => { var a = new StorageQueueAdapter(null); foreach (var path in new[] { "Enroll[Name=\"A B\",Type=Json]", "Enroll(Name='A B',Type=Json)", "Enroll -Name \"A B\" -Type Json" }) { var parsed = a.ParsePathWithOptionalFilter(path); Program.Need(V.String(parsed, "Path") == "Enroll" && V.String(Items(Get(parsed, "Filters"))[0], "Name") == "A B"); } });
-        Program.Check("Grammar.InvalidAndDuplicate", () => { var a = new StorageQueueAdapter(null); foreach (var value in new[] { "Name=", "Name='bad", "=x" }) { bool bad = false; try { a.ConvertKvpBlockToObject(value); } catch (ArgumentException) { bad = true; } Program.Need(bad); } Program.Need(V.String(a.ConvertKvpBlockToObject("Name=a,name=b"), "Name") == "b"); });
+        Program.Check("Write.Utf8AndResponse", () => { var r = new RecordingTransport { Response = Receipt }; var a = new StorageQueueAdapter(r.Mapped); a.Construct(Queue); var op = a.Invoke("Owned", "WriteItem", r.Conduction, Plan(D("MessageText", "a<&😀")), Item(D())); Good(op); Program.Need(SignalGraph.ValueData.Text(SignalPath.Resolve(source: op.GetResult(), path: "PopReceipt").Result) == "p+/=" && SignalGraph.ValueData.Text(SignalPath.Resolve(source: r.Calls.Single().Plan, path: "Config.Body").Result).Contains(Convert.ToBase64String(System.Text.Encoding.UTF8.GetBytes("a<&😀")))); });
+        Program.Check("Ack.PreciseEscapeAndTrue", () => { var r = new RecordingTransport { Behavior = "NoResult" }; var a = new StorageQueueAdapter(r.Mapped); a.Construct(Queue); var op = a.Invoke("Owned", "AckItem", r.Conduction, Plan(D("MessageId", "one", "PopReceipt", "p+/=")), Item(D())); Good(op); Program.Need(op.GetResult() is true && SignalGraph.ValueData.Text(SignalPath.Resolve(source: r.Calls.Single().Plan, path: "Config.QueryString").Result) == "?popreceipt=p%2B%2F%3D"); });
+        Program.Check("Defer.NoUpdate", () => { var r = new RecordingTransport(); var a = new StorageQueueAdapter(r.Mapped); a.Construct(Queue); var op = a.Invoke("Owned", "DeferItem", r.Conduction, Plan(D()), Item(D("MessageId", "one", "PopReceipt", "p"))); Good(op); Program.Need(!op.HasResult() && r.Calls.Count == 0 && op.Entries.Any(e => e.Level == SignalLevel.Warning)); });
+        Program.Check("Grammar.EquivalentForms", () => { var a = new StorageQueueAdapter(null); foreach (var path in new[] { "Enroll[Name=\"A B\",Type=Json]", "Enroll(Name='A B',Type=Json)", "Enroll -Name \"A B\" -Type Json" }) { var parsed = a.ParsePathWithOptionalFilter(path); Program.Need(SignalGraph.ValueData.Text(SignalPath.Resolve(source: parsed, path: "Path").Result) == "Enroll" && SignalGraph.ValueData.Text(SignalPath.Resolve(source: Items(Get(parsed, "Filters"))[0], path: "Name").Result) == "A B"); } });
+        Program.Check("Grammar.InvalidAndDuplicate", () => { var a = new StorageQueueAdapter(null); foreach (var value in new[] { "Name=", "Name='bad", "=x" }) { bool bad = false; try { a.ConvertKvpBlockToObject(value); } catch (ArgumentException) { bad = true; } Program.Need(bad); } Program.Need(SignalGraph.ValueData.Text(SignalPath.Resolve(source: a.ConvertKvpBlockToObject("Name=a,name=b"), path: "Name").Result) == "b"); });
         Program.Check("Handle.DetailRejectBeforeSession", () => { var r = new RecordingTransport(); var a = new StorageQueueAdapter(r.Mapped); a.Construct(Queue); var op = a.Invoke("Owned", "HandleMessage", r.Conduction, Plan(D("ResultDetail", true, "MessageText", "{}")), Item(D())); Bad(op); Program.Need(r.Calls.Count == 0); });
         Program.Check("Handle.UnknownDetailType", () => { var r = new RecordingTransport(); var a = new StorageQueueAdapter(r.Mapped); a.Construct(Queue); Bad(a.Invoke("Owned", "HandleMessage", r.Conduction, Plan(D("ResultDetail", "false", "MessageText", "{}")), Item(D()))); Program.Need(r.Calls.Count == 0); });
         Program.Check("Handle.PlainAndBase64", () => { foreach (var text in new[] { "{}", Convert.ToBase64String(System.Text.Encoding.UTF8.GetBytes("{}")) }) { var r = new RecordingTransport(); var a = new StorageQueueAdapter(r.Mapped); a.Construct(Queue); var op = a.Invoke("Owned", "HandleMessage", r.Conduction, Plan(D("MessageText", text)), Item(D())); Good(op); Program.Need(op.HasResult() && r.Calls.Count == 0); } });
@@ -25,7 +34,17 @@ public static class QueueCases
     }
     public static void Envelope()
     {
-        var fixture = V.Items(V.Parse(System.IO.File.ReadAllText(Program.QueueFixture))).Single(v => V.String(v, "Name") == "STTest-QueueHandle-Fixtures");
+        var fixture = V.Items(V.Parse(System.IO.File.ReadAllText(Program.QueueFixture))).Single(v => SignalGraph.ValueData.Text(SignalPath.Resolve(source: v, path: "Name").Result) == "STTest-QueueHandle-Fixtures");
+        Program.Check("Handle.OriginalAmbiguousTitleCriticalBeforeSession", () => {
+            var input = SignalGraph.ValueData.Text(SignalPath.Resolve(source: fixture, path: "RunPathDetail.HandleOwnedPathMessage.MessageText").Result).Replace("__RUN_ID__", Program.RunId);
+            var r = new RecordingTransport(); var a = new StorageQueueAdapter(r.Mapped); a.Construct(Queue);
+            var previous = Signal.Logger; var logger = new DiscordCases.PathLog(); Signal.Logger = logger;
+            try {
+                var op = a.Invoke("Owned", "HandleMessage", r.Conduction, Plan(D("MessageText", input, "ResultDetail", true)), Item(D()));
+                Program.Need(op.Failure() && !op.HasResult() && r.Calls.Count == 0 && op.Entries.Count(e => e.Level == SignalLevel.Critical) == 1 && logger.Critical == 1);
+                Program.Need(op.Entries.Single(e => e.Level == SignalLevel.Critical).Message.Contains("id -SignalLevel Warning"));
+            } finally { Signal.Logger = previous; }
+        });
         Program.Check("MutationFailure.FilteredSession.PublicFaultAndPropagation", () =>
         {
             var probeValue = new OwnedJournalFaultDictionary("owned");
@@ -34,9 +53,10 @@ public static class QueueCases
             var failed = Mutations.AddPathToDictionary(probe, "*.#.Data", D("Name", "Owned"));
             Program.Need(failed.Failure() && failed.Entries.Any(e => ReferenceEquals(e.Exception, probeValue.Fault)), "Actual selected public Mutation must return the owned failure");
             Program.Need(probeValue.Count == 1 && (string)probeValue["Id"] == "owned", "Failed mutation does not alter carrier");
-            var input = V.String(fixture, "RunPathDetail.HandleOwnedPathMessage.MessageText").Replace("__RUN_ID__", Program.RunId);
-            var payload = V.Parse(input); string channel = V.String(payload, "Result.channel.id"), path = V.String(payload, "Result.data.options.0.value"), resource = path.Split('.')[1];
-            Paths.Write(payload, "Result.data.options.0.value", path + "[Name=\"Owned\"]"); input = V.Json(payload);
+            var input = SignalGraph.ValueData.Text(SignalPath.Resolve(source: fixture, path: "RunPathDetail.HandleOwnedPathMessage.MessageText").Result).Replace("__RUN_ID__", Program.RunId);
+            var payload = V.Parse(input); string channel = SignalGraph.ValueData.Text(SignalPath.Resolve(source: payload, path: "Result.channel.id").Result), path = SignalGraph.ValueData.Text(SignalPath.Resolve(source: payload, path: "Result.data.options.0.value").Result), resource = path.Split('.')[1];
+            SignalPath.Set(source: payload, path: "Result.channel.'id -SignalLevel Warning'", value: "Owned title");
+            SignalPath.Set(source: payload, path: "Result.data.options.0.value", value: path + "[Name=\"Owned\"]"); input = V.Json(payload);
             var plan = Plan(D("MessageText", input, "ResultDetail", true)); string before = V.Json(plan);
             var r = new RecordingTransport { EnvelopeMode = true, EnvelopeCase = "FilteredMutationFailure", SessionId = channel, EnvelopeResource = resource };
             var adapter = new StorageQueueAdapter(r.Mapped); Good(adapter.Construct(Queue));
@@ -54,8 +74,9 @@ public static class QueueCases
             var probeSession = Signal.Start("Owned.ThirdMutation.Session"); probeSession.SetResult(D("Id", "owned")); probeSession.CreateGraph();
             var failed = Mutations.AddPathToDictionary(probeSent, "*.#.Session", probeSession);
             Program.Need(failed.Failure() && probeFault.Reads == 1 && failed.Entries.Any(e => ReferenceEquals(e.Exception, probeFault.Fault)), "Actual third-call root capture must return the exact public nested fault");
-            var input = V.String(fixture, "RunPathDetail.HandleOwnedPathMessage.MessageText").Replace("__RUN_ID__", Program.RunId);
-            var payload = V.Parse(input); string channel = V.String(payload, "Result.channel.id"), resource = V.String(payload, "Result.data.options.0.value").Split('.')[1];
+            var input = SignalGraph.ValueData.Text(SignalPath.Resolve(source: fixture, path: "RunPathDetail.HandleOwnedPathMessage.MessageText").Result).Replace("__RUN_ID__", Program.RunId);
+            var payload = V.Parse(input); string channel = SignalGraph.ValueData.Text(SignalPath.Resolve(source: payload, path: "Result.channel.id").Result), resource = SignalGraph.ValueData.Text(SignalPath.Resolve(source: payload, path: "Result.data.options.0.value").Result).Split('.')[1];
+            SignalPath.Set(source: payload, path: "Result.channel.'id -SignalLevel Warning'", value: "Owned title"); input = V.Json(payload);
             var plan = Plan(D("MessageText", input, "ResultDetail", true)); string before = V.Json(plan);
             var r = new RecordingTransport { EnvelopeMode = true, EnvelopeCase = "NoFilterMutationFailure", SessionId = channel, EnvelopeResource = resource };
             var fault = new OwnedJournalFaultDictionary("owned", 0); var item = Item(D()); item.SetJacketResult(D("MessageText", "", "Nested", fault));
@@ -70,10 +91,11 @@ public static class QueueCases
         {
             Program.Check("Envelope." + mode, () =>
             {
-                var input = V.String(fixture, mode == "Question" ? "RejectUnsupportedRoute.HandleQuestionDetail.MessageText" : "RunPathDetail.HandleOwnedPathMessage.MessageText").Replace("__RUN_ID__", Program.RunId);
-                var payload = V.Parse(input); string channel = V.String(payload, "Result.channel.id"), path = V.String(payload, "Result.data.options.0.value"), resource = path.Split('.')[1];
-                if (mode == "Filtered") { Paths.Write(payload, "Result.data.options.0.value", path + "[Name=\"Owned\"]"); input = V.Json(payload); }
-                if (mode == "Unwrapped") input = V.Json(Paths.Read(payload, "Result"));
+                var input = SignalGraph.ValueData.Text(SignalPath.Resolve(source: fixture, path: mode == "Question" ? "RejectUnsupportedRoute.HandleQuestionDetail.MessageText" : "RunPathDetail.HandleOwnedPathMessage.MessageText").Result).Replace("__RUN_ID__", Program.RunId);
+                var payload = V.Parse(input); string channel = SignalGraph.ValueData.Text(SignalPath.Resolve(source: payload, path: "Result.channel.id").Result), path = SignalGraph.ValueData.Text(SignalPath.Resolve(source: payload, path: "Result.data.options.0.value").Result), resource = path.Split('.')[1];
+                SignalPath.Set(source: payload, path: "Result.channel.'id -SignalLevel Warning'", value: "Owned title"); input = V.Json(payload);
+                if (mode == "Filtered") { SignalPath.Set(source: payload, path: "Result.data.options.0.value", value: path + "[Name=\"Owned\"]"); input = V.Json(payload); }
+                if (mode == "Unwrapped") input = V.Json(SignalPath.Resolve(source: payload, path: "Result").Result);
                 var config = D("MessageText", input); if (mode != "Default") config["ResultDetail"] = mode == "InvalidString" ? (object)"false" : mode == "InvalidNull" ? null : mode != "False";
                 var plan = Plan(config); string before = V.Json(plan);
                 var r = new RecordingTransport { EnvelopeMode = true, EnvelopeCase = mode, SessionId = channel, EnvelopeResource = resource, SelectedPlan = D("Name", "Owned.Envelope.Plan", "Phases", new object[] { D("Name", "OwnedPhase", "Steps", new object[] { D("Name", "OwnedCompletion") }) }) };
@@ -87,8 +109,8 @@ public static class QueueCases
                 if (!negative)
                 {
                     Program.Need(op.HasResult() && r.SessionRegistrationSame && r.SelectedPlanReferenceSame);
-                    if (mode is "Detail" or "Filtered") Program.Need(V.String(op.GetResult(), "Route") == "path" && Get(op.GetResult(), "SessionResolved") is true && Get(op.GetResult(), "PlanLoaded") is true && Get(op.GetResult(), "ConductionCompleted") is true);
-                    else Program.Need(V.String(op.GetResult(), "Result.channel.id") == channel);
+                    if (mode is "Detail" or "Filtered") Program.Need(SignalGraph.ValueData.Text(SignalPath.Resolve(source: op.GetResult(), path: "Route").Result) == "path" && Get(op.GetResult(), "SessionResolved") is true && Get(op.GetResult(), "PlanLoaded") is true && Get(op.GetResult(), "ConductionCompleted") is true);
+                    else Program.Need(SignalGraph.ValueData.Text(SignalPath.Resolve(source: op.GetResult(), path: "Result.channel.id").Result) == channel);
                     Program.Need(ReferenceEquals(((Graph)r.Session.GetPointer()).Grid["OwnedCompletion"].GetResult(), r.CompletionMarker));
                     if (mode == "Filtered") Program.Need(r.FilterReferenceSame);
                 }

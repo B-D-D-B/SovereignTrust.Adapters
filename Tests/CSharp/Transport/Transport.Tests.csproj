@@ -6,7 +6,7 @@
     
   </PropertyGroup>
   <ItemGroup>
-    <Compile Include="Program.cs"/><Compile Include="RecordingTransport.cs"/><Compile Include="DiscordCases.cs"/><Compile Include="QueueCases.cs"/><Compile Include="SatelliteCases.cs"/><Compile Include="TransportCaseData.cs"/>
+    <Compile Include="Program.cs"/><Compile Include="DiscordReadabilityCases.cs"/><Compile Include="RouteCases.cs"/><Compile Include="ValueCases.cs"/><Compile Include="RecordingTransport.cs"/><Compile Include="DiscordCases.cs"/><Compile Include="QueueCases.cs"/><Compile Include="SatelliteCases.cs"/><Compile Include="TransportCaseData.cs"/>
     
     
     

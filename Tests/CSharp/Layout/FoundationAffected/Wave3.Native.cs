@@ -23,7 +23,7 @@ public static class Wave3Suite
     public sealed class Fixture : IAdapterInvoker
     {public static Fixture Start(NativeMappedFamily mapped,Conductor conductor)=>new();public Signal Invoke(string s,string a,Signal c,object p,Signal i)=>S();}
     static Conductor Owner()
-    {var c=new Conductor();c.MetadataConverter=o=>(IDictionary)o;c.InitializeMappedAdapters(_=>typeof(Fixture),null!,null!);return c;}
+    {var c=new Conductor();c.MetadataConverter=o=>(IDictionary)o;Require(!c.InitializeMappedAdapters(_=>typeof(Fixture),null!,null!).Failure());return c;}
     static Signal Item(){var s=S();s.CreateGraph();return s;}
     public static int Run(string receipt,string source)
     {
@@ -37,7 +37,7 @@ public static class Wave3Suite
         var oracle=JObject.Parse(File.ReadAllText(source));
         foreach(var test in oracle["Cases"]!.OfType<JObject>().Where(t=>(string?)t["Kind"]=="Dynamic"))
         {var expression=(string)test["Expression"]!;Check("source-dynamic/"+expression,()=>{
-            object? value=null;bool failed=false;try{value=TokenFunctions.Dynamic(expression);}catch{failed=true;}
+            var evaluated=TokenFunctions.Dynamic(expression); object? value=evaluated.Result;bool failed=evaluated.Failure();
             Require(failed==(bool)test["Failure"]!,"Source/native failure differs");if(failed)return;
             if(expression is "Guid()" or "NewGuid()")Require(value is string guid&&Guid.TryParse(guid,out _));
             else if(expression=="UtcNow()")Require(value is string utc&&DateTime.TryParse(utc,out _)&&utc.EndsWith('Z'));
@@ -46,44 +46,43 @@ public static class Wave3Suite
             if((string?)test["Type"]=="System.Int32")Require(value is int);
         });}
         var values=new[]{V.Dictionary("Value",false),V.Dictionary("Value",0),V.Dictionary("Value",""),V.Dictionary("Value",null),V.Dictionary("Value",1.25),V.Dictionary("Value",new object[0]),V.Dictionary("Value",new object[]{false}),V.Dictionary("Value",new object[]{new object[]{1,2},new object[]{3}})};
-        int n=0;foreach(var value in values){var number=n++;Check("typed-token/"+number,()=>{((Graph)item.Pointer).RegisterResultAsSignal("Typed",value);var expanded=TokenExpansion.ExpandString("[Memory.Item.*.#.Typed.@.Value|]",owner,conduction,item,V.Dictionary(),true);Same(expanded,((IDictionary)value)["Value"]??"[Memory.Item.*.#.Typed.@.Value|]");});}
-        Check("missing-and-null-distinct",()=>{var d=V.Dictionary("Null",null);Require(Paths.TryRead(d,"Null",out var v)&&v==null);Require(!Paths.TryRead(d,"Absent",out _));});
+        int n=0;foreach(var value in values){var number=n++;Check("typed-token/"+number,()=>{((Graph)item.Pointer).RegisterResultAsSignal("Typed",value);var expanded=TokenExpansion.ExpandString("[Memory.Item.*.#.Typed.@.Value|]",owner,conduction,item,V.Dictionary(),true).Result;Same(expanded,((IDictionary)value)["Value"]??"[Memory.Item.*.#.Typed.@.Value|]");});}
+        Check("missing-and-null-distinct",()=>{var d=V.Dictionary("Null",null);var found=SignalPath.Resolve(source:d,path:"Null");Require(!found.Failure() && found.PathOutcome.ResolutionStatus==PathResolutionStatus.Found && found.Result==null);var missing=SignalPath.Resolve(source:d,path:"Absent");var parent=Signal.Start("missing-owner");parent.MergeSignal(missing);parent.MergeSignal(missing);Require(missing.PathOutcome.ResolutionStatus==PathResolutionStatus.Missing && missing.Failure() && parent.Entries.Count==1 && ReferenceEquals(parent.Entries[0],missing.Entries[0]));});
         Check("native-random-array-count",()=>{
             foreach(var array in new[]{Array.Empty<object>(),new object[]{false},new object[]{0,1,2}})
             {
                 ((Graph)item.Pointer).RegisterResultAsSignal("Counted",array);
-                Same(TokenFunctions.Dynamic("Count([Memory.Item.*.#.Counted.@~])",owner,conduction,item,V.Dictionary()),array.Length);
+                Same(TokenFunctions.Dynamic("Count([Memory.Item.*.#.Counted.@~])",owner,conduction,item,V.Dictionary()).Result,array.Length);
             }
             ((Graph)item.Pointer).RegisterResultAsSignal("Counted",1.25);
-            bool rejected=false;try{TokenFunctions.Dynamic("Count([Memory.Item.*.#.Counted.@~])",owner,conduction,item,V.Dictionary());}catch(ArgumentException){rejected=true;}
-            Require(rejected);
+            Require(TokenFunctions.Dynamic("Count([Memory.Item.*.#.Counted.@~])",owner,conduction,item,V.Dictionary()).Failure());
         });
         Check("typed-null-missing-reference-rejected",()=>{
             ((Graph)item.Pointer).RegisterResultAsSignal("Null",V.Dictionary("Value",null));
             foreach(var path in new[]{"Memory.Item.*.#.Null.@.Value","Memory.Item.*.#.Absent.@"})
-            {bool rejected=false;try{TokenFunctions.Dynamic("IsNull(["+path+"~])",owner,conduction,item,V.Dictionary());}catch(ArgumentException){rejected=true;}Require(rejected);}
+            {Require(TokenFunctions.Dynamic("IsNull(["+path+"~])",owner,conduction,item,V.Dictionary()).Failure());}
         });
         Check("reference-cache-once",()=>{
             ((Graph)item.Pointer).RegisterResultAsSignal("Cached",false);int before=owner.DispatchCount;
-            Same(TokenFunctions.Dynamic("Equals([Memory.Item.*.#.Cached.@~],[memory.item.*.#.cached.@~])",owner,conduction,item,V.Dictionary()),true);
+            Same(TokenFunctions.Dynamic("Equals([Memory.Item.*.#.Cached.@~],[memory.item.*.#.cached.@~])",owner,conduction,item,V.Dictionary()).Result,true);
             Require(owner.DispatchCount-before==1,"Repeated source reference was resolved twice.");
         });
         Check("typed-collection-equality-shape",()=>{
             ((Graph)item.Pointer).RegisterResultAsSignal("Collection",new object[]{"one","TWO","two"});
-            Same(TokenFunctions.Dynamic("Equals([Memory.Item.*.#.Collection.@~],two)",owner,conduction,item,V.Dictionary()),new object[]{"TWO","two"});
-            Same(TokenFunctions.Dynamic("NotEquals([Memory.Item.*.#.Collection.@~],two)",owner,conduction,item,V.Dictionary()),new object[]{"one"});
+            Same(TokenFunctions.Dynamic("Equals([Memory.Item.*.#.Collection.@~],two)",owner,conduction,item,V.Dictionary()).Result,new object[]{"TWO","two"});
+            Same(TokenFunctions.Dynamic("NotEquals([Memory.Item.*.#.Collection.@~],two)",owner,conduction,item,V.Dictionary()).Result,new object[]{"one"});
         });
-        Check("quoted-reference-is-literal",()=>Same(TokenFunctions.Dynamic("Equals('[Memory.Item.*.#.Cached.@~]','[Memory.Item.*.#.Cached.@~]')"),true));
-        Check("plan-evaluation-rejected",()=>{foreach(var text in new[]{"NewGuid();System.IO.File.Delete('x')","[System.Environment]::Exit(0)","UnknownFunction(1)"}){bool rejected=false;try{TokenFunctions.Dynamic(text);}catch(ArgumentException){rejected=true;}catch(FormatException){rejected=true;}Require(rejected);}});
+        Check("quoted-reference-is-literal",()=>Same(TokenFunctions.Dynamic("Equals('[Memory.Item.*.#.Cached.@~]','[Memory.Item.*.#.Cached.@~]')").Result,true));
+        Check("plan-evaluation-rejected",()=>{foreach(var text in new[]{"NewGuid();System.IO.File.Delete('x')","[System.Environment]::Exit(0)","UnknownFunction(1)"}){Require(TokenFunctions.Dynamic(text).Failure());}});
         Check("changed-replacement-recrawl",()=>{
             ((Graph)item.Pointer).RegisterResultAsSignal("Inner","ready");
             ((Graph)item.Pointer).RegisterResultAsSignal("Outer",V.Dictionary("Value","[Memory.Item.*.#.Inner.@|]"));
-            var expanded=TokenExpansion.Crawl("[Memory.Item.*.#.Outer.@|]",owner,conduction,item,V.Dictionary(),true);
+            var expanded=TokenExpansion.Crawl("[Memory.Item.*.#.Outer.@|]",owner,conduction,item,V.Dictionary(),true).Result;
             Same(expanded,V.Dictionary("Value","ready"));
         });
         Check("embedded-object-array-source-shape",()=>{
             ((Graph)item.Pointer).RegisterResultAsSignal("Array",new object[]{false,0});
-            Same(TokenExpansion.ExpandString("before[Memory.Item.*.#.Array.@|]after",owner,conduction,item,V.Dictionary(),true),new object[]{false,0});
+            Same(TokenExpansion.ExpandString("before[Memory.Item.*.#.Array.@|]after",owner,conduction,item,V.Dictionary(),true).Result,new object[]{false,0});
         });
         var control=S();control.Jacket=owner.Signal;var patternConduction=S();patternConduction.Control=control;
         Signal Pattern(string pattern,bool deferred=false)
@@ -92,36 +91,36 @@ public static class Wave3Suite
             var jacket=S(V.Dictionary("Text",deferred?"[Memory.Item.*.#.One.@|]":"[Memory.Item.*.#.One.@/] [Memory.Item.*.#.Two.@/]"));item.Jacket=jacket;
             return TokenExpansion.InvokeFromContext(patternConduction,V.Dictionary("Path","%.@","HydrationStyle",deferred?"Deferred":""),item,pattern);
         }
-        Check("custom-regex-selective",()=>{var r=Pattern(@"\[Memory\.Item\.\*\.\#\.One\.@/\]");Require(!r.Failure());Same(Paths.Read(r.Result,"Text"),"ready [Memory.Item.*.#.Two.@/]");});
-        Check("custom-regex-nomatch",()=>{var r=Pattern("(?!)");Require(!r.Failure());Same(Paths.Read(r.Result,"Text"),"[Memory.Item.*.#.One.@/] [Memory.Item.*.#.Two.@/]");});
+        Check("custom-regex-selective",()=>{var r=Pattern(@"\[Memory\.Item\.\*\.\#\.One\.@/\]");Require(!r.Failure());Same(SignalPath.Resolve(source: r.Result, path: "Text").Result,"ready [Memory.Item.*.#.Two.@/]");});
+        Check("custom-regex-nomatch",()=>{var r=Pattern("(?!)");Require(!r.Failure());Same(SignalPath.Resolve(source: r.Result, path: "Text").Result,"[Memory.Item.*.#.One.@/] [Memory.Item.*.#.Two.@/]");});
         Check("custom-regex-invalid",()=>{var r=Pattern("[");Require(r.Failure()&&!r.HasResult());});
-        Check("deferred-overrides-regex",()=>{var r=Pattern("[",true);Require(!r.Failure());Same(Paths.Read(r.Result,"Text"),"ready");});
+        Check("deferred-overrides-regex",()=>{var r=Pattern("[",true);Require(!r.Failure());Same(SignalPath.Resolve(source: r.Result, path: "Text").Result,"ready");});
         Check("canonical-xml-predicate-quoted-dot",()=>{
             var xml=FormatCondenser.Format("<root><item id='a.b'><value>one</value></item><item id='x'><value>two</value></item></root>","Xml");
-            var d=V.Dictionary("Document",xml);Same(Paths.Read(d,"Document^root.item[id='a.b'].value"),"one");Same(Paths.Read(d,"Document^/root/item[@id='x']/value"),"two");
+            var d=V.Dictionary("Document",xml);Same(SignalPath.Resolve(source: d, path: "Document^root.item[id='a.b'].value").Result,"one");Same(SignalPath.Resolve(source: d, path: "Document^/root/item[@id='x']/value").Result,"two");
         });
         Check("canonical-xml-fallback",()=>{
             ((Graph)item.Pointer).RegisterResultAsSignal("Xml",FormatCondenser.Format("<root><item id='x'>two</item></root>","Xml"));
-            Same(TokenFunctions.Memory("Memory.Item.*.#.Xml.@^root.item[id='x']",conduction,item,V.Dictionary(),out var found),Paths.Read(V.Dictionary("d",((Graph)item.Pointer).Grid["Xml"].Result),"d^root.item[id='x']"));Require(found);
-            Same(TokenFunctions.Memory("Memory.Item.*.#.Xml.@^root.item[id='absent']=fallback",conduction,item,V.Dictionary(),out found),"fallback");Require(found);
+            Same(TokenFunctions.Memory("Memory.Item.*.#.Xml.@^root.item[id='x']",conduction,item,V.Dictionary(),out var found).Result,SignalPath.Resolve(source: V.Dictionary("d",((Graph)item.Pointer).Grid["Xml"].Result), path: "d^root.item[id='x']").Result);Require(found);
+            Same(TokenFunctions.Memory("Memory.Item.*.#.Xml.@^root.item[id='absent']=fallback",conduction,item,V.Dictionary(),out found).Result,"fallback");Require(found);
         });
-        Check("quoted-path-read-write",()=>{var d=V.Dictionary();Paths.Write(d,"'a.b'.\"c.d\"",false);Same(Paths.Required(d,"'a.b'.\"c.d\""),false);Require(!Paths.TryRead(d,"'missing.key'",out _));});
-        Check("alternative-paths",()=>Same(Paths.Required(V.Dictionary("yes",false),"missing,yes"),false));
-        Check("provisional-symbol-rejected",()=>{bool rejected=false;try{Paths.Read(V.Dictionary(":",true),":");}catch(FormatException){rejected=true;}Require(rejected);});
+        Check("quoted-path-read-write",()=>{var d=V.Dictionary();SignalPath.Set(source: d, path: "'a.b'.\"c.d\"", value: false);Same(SignalPath.Resolve(source: d, path: "'a.b'.\"c.d\"", missingSeverity: SignalLevel.Critical).Result,false);var missing=SignalPath.Resolve(source: d,path: "'missing.key'");Require(missing.PathOutcome.ResolutionStatus==PathResolutionStatus.Missing&&missing.Failure()&&missing.Entries.Single().Level==SignalLevel.Critical);Require(missing.Result==null);});
+        Check("alternative-paths",()=>Same(SignalPath.Resolve(source: V.Dictionary("yes",false), path: "missing,yes", missingSeverity: SignalLevel.Critical).Result,false));
+        Check("provisional-symbol-rejected",()=>{var result=SignalPath.Resolve(source:V.Dictionary(":",true),path:":");Require(result.PathOutcome.ResolutionStatus==PathResolutionStatus.InvalidPath && result.Failure() && result.Result==null);});
         Check("typed-text-helpers",()=>{
             ((Graph)item.Pointer).RegisterResultAsSignal("Helper",V.Dictionary("File","image.png","Display","AlphaBeta gamma","Quotes","'alpha,\"beta\"'","Object",V.Dictionary("First","A")));
-            object D(string fn,string field)=>TokenFunctions.Dynamic(fn+"([Memory.Item.*.#.Helper.@."+field+"~])",owner,conduction,item,V.Dictionary());
+            object D(string fn,string field)=>TokenFunctions.Dynamic(fn+"([Memory.Item.*.#.Helper.@."+field+"~])",owner,conduction,item,V.Dictionary()).Result;
             Same(D("GetFileExtension","File"),"png");Same(D("GetInitials","Display"),"AB");Same(D("RemoveQuotes","Quotes"),"alpha,beta");Same(D("FormatJsonAsText","Object"),"First: A");
         });
-        Check("source-initials-capitals-only",()=>Same(TokenFunctions.Dynamic("GetInitials(lower case XY)"),"XY"));
-        Check("source-boolean-string-conversion",()=>{Same(TokenFunctions.Dynamic("If(1,yes,no)"),"no");Same(TokenFunctions.Dynamic("If(anything,yes,no)"),"no");Same(TokenFunctions.Dynamic("If(' true ',yes,no)"),"yes");});
-        Check("legacy-json-collection-helpers",()=>{Same(TokenFunctions.Dynamic("Join([1,2],';')"),"1;2");Same(TokenFunctions.Dynamic("JoinValues({\"First\":\"A\",\"Second\":\"B\"},';')"),"A;B");Same(TokenFunctions.Dynamic("In([1,2],[2,3])"),true);});
-        Check("source-localutc-string",()=>Same(TokenFunctions.Dynamic("LocalToUtc(2024-12-01,17:30,UTC)"),"2024-12-01T17:30:00Z"));
-        Check("source-literal-escaping-preserved",()=>Same(TokenFunctions.Dynamic("ToJson('a`nb')"),"\"a`nb\""));
-        Check("legacy-tail-keeps-inner-spaces",()=>Same(TokenFunctions.Dynamic("Replace(alpha, beta,beta,gamma)"),"alpha, gamma"));
+        Check("source-initials-capitals-only",()=>Same(TokenFunctions.Dynamic("GetInitials(lower case XY)").Result,"XY"));
+        Check("source-boolean-string-conversion",()=>{Same(TokenFunctions.Dynamic("If(1,yes,no)").Result,"no");Same(TokenFunctions.Dynamic("If(anything,yes,no)").Result,"no");Same(TokenFunctions.Dynamic("If(' true ',yes,no)").Result,"yes");});
+        Check("legacy-json-collection-helpers",()=>{Same(TokenFunctions.Dynamic("Join([1,2],';')").Result,"1;2");Same(TokenFunctions.Dynamic("JoinValues({\"First\":\"A\",\"Second\":\"B\"},';')").Result,"A;B");Same(TokenFunctions.Dynamic("In([1,2],[2,3])").Result,true);});
+        Check("source-localutc-string",()=>Same(TokenFunctions.Dynamic("LocalToUtc(2024-12-01,17:30,UTC)").Result,"2024-12-01T17:30:00Z"));
+        Check("source-literal-escaping-preserved",()=>Same(TokenFunctions.Dynamic("ToJson('a`nb')").Result,"\"a`nb\""));
+        Check("legacy-tail-keeps-inner-spaces",()=>Same(TokenFunctions.Dynamic("Replace(alpha, beta,beta,gamma)").Result,"alpha, gamma"));
         Check("deferred-style-case-source",()=>{
             var jacket=S(V.Dictionary("Text","[Memory.Item.*.#.One.@|]"));item.Jacket=jacket;
-            var r=TokenExpansion.InvokeFromContext(patternConduction,V.Dictionary("Path","%.@","HydrationStyle","deferred"),item,"[");Require(!r.Failure());Same(Paths.Read(r.Result,"Text"),"ready");
+            var r=TokenExpansion.InvokeFromContext(patternConduction,V.Dictionary("Path","%.@","HydrationStyle","deferred"),item,"[");Require(!r.Failure());Same(SignalPath.Resolve(source: r.Result, path: "Text").Result,"ready");
         });
         Check("map-return-item-live-identity",()=>{var r=new MapCondenser(owner).Invoke("Map","",conduction,V.Dictionary("ReturnItemSignal",true),item);Require(!r.Failure()&&ReferenceEquals(r.Result,item));});
         Check("null-source-adapter-failures",()=>{
@@ -132,10 +131,10 @@ public static class Wave3Suite
             var r=new HydrationCondenser(owner).Invoke("Hydration","Invoke",conduction,V.Dictionary("HydrationPlan",""),item);
             Require(!r.Failure()&&r.Result is false);
         });
-        Check("nested-token",()=>{((Graph)item.Pointer).RegisterResultAsSignal("Name","Typed");Same(TokenExpansion.ExpandString("[Memory.Item.*.#.[Memory.Item.*.#.Name.@/].@.Value|]",owner,conduction,item,V.Dictionary(),true),((IDictionary)values[^1])["Value"]);});
-        Check("embedded-bool",()=>{((Graph)item.Pointer).RegisterResultAsSignal("False",false);Same(TokenExpansion.ExpandString("x[Memory.Item.*.#.False.@|]y",owner,conduction,item,V.Dictionary(),true),"xFalsey");});
+        Check("nested-token",()=>{((Graph)item.Pointer).RegisterResultAsSignal("Name","Typed");Same(TokenExpansion.ExpandString("[Memory.Item.*.#.[Memory.Item.*.#.Name.@/].@.Value|]",owner,conduction,item,V.Dictionary(),true).Result,((IDictionary)values[^1])["Value"]);});
+        Check("embedded-bool",()=>{((Graph)item.Pointer).RegisterResultAsSignal("False",false);Same(TokenExpansion.ExpandString("x[Memory.Item.*.#.False.@|]y",owner,conduction,item,V.Dictionary(),true).Result,"xFalsey");});
         foreach(var pair in new[]{("Equals([Memory.Item.*.#.False.@~],false)",(object)false),("Equals([Memory.Item.*.#.False.@~],[Memory.Item.*.#.False.@~])",(object)true)})
-            Check("typed-equality/"+pair.Item1,()=>Same(TokenFunctions.Dynamic(pair.Item1,owner,conduction,item,V.Dictionary()),pair.Item2));
+            Check("typed-equality/"+pair.Item1,()=>Same(TokenFunctions.Dynamic(pair.Item1,owner,conduction,item,V.Dictionary()).Result,pair.Item2));
         Check("source-stub-explicit",()=>{foreach(var name in new[]{"Generator","Navigator","Conduction"}){var r=owner.InvokeFamily("Token",name,"Get",conduction,V.Dictionary("Path",name+".x"),item);Require(r.Failure()&&!r.HasResult());}});
         Check("json-native-values",()=>{var d=(IDictionary)FormatCondenser.Format("{\"b\":false,\"n\":1.25,\"a\":[]}","Json");Require(d["b"] is bool b&&!b);Require(d["n"] is double num&&num==1.25);Require(d["a"] is object[] a&&a.Length==0);});
         foreach(var test in new[]{
@@ -173,7 +172,7 @@ public static class Wave3Suite
             {subject.SetResult(array);r=transform.Invoke("Transform","Clone",conduction,V.Dictionary("Path","@"),subject);Require(!r.Failure()&&r.HasResult()&&r.Result is object[] copy&&copy.Length==array.Length);}
             subject=Item();subject.SetResult(null);r=transform.Invoke("Transform","Clone",conduction,V.Dictionary("Path","@"),subject);Require(r.Failure()&&!r.HasResult());
         });
-        Check("clone-immutable",()=>{var original=V.Dictionary("a",new object[]{1,2});((Graph)item.Pointer).RegisterResultAsSignal("Original",original);var result=new TransformCondenser(owner).Invoke("Transform","Clone",conduction,V.Dictionary("Path","*.#.Original.@"),item);Require(!result.Failure());Paths.Write(result.Result,"a.0",9);Same(original,V.Dictionary("a",new object[]{1,2}));});
+        Check("clone-immutable",()=>{var original=V.Dictionary("a",new object[]{1,2});((Graph)item.Pointer).RegisterResultAsSignal("Original",original);var result=new TransformCondenser(owner).Invoke("Transform","Clone",conduction,V.Dictionary("Path","*.#.Original.@"),item);Require(!result.Failure());SignalPath.Set(source: result.Result, path: "a.0", value: 9);Same(original,V.Dictionary("a",new object[]{1,2}));});
         foreach(var arrays in new[]{"Replace","Union","Concat","Merge"})Check("merge-array/"+arrays,()=>{var basis=V.Dictionary("a",new object[]{1,2},"keep",true);var overlay=V.Dictionary("a",new object[]{2,3},"keep",null);var before=V.Json(basis);var result=(IDictionary)MergeCondenser.Merge(basis,overlay,arrays,"Ignore");Same(result["a"],arrays switch{"Replace"=>new object[]{2,3},"Union"=>new object[]{1,2,3},"Concat"=>new object[]{1,2,2,3},_=>new object[]{2,3}});Require((bool)result["keep"]!);Require(V.Json(basis)==before);});
         Check("merge-null",()=>{var r=(IDictionary)MergeCondenser.Merge(V.Dictionary("a",1),V.Dictionary("a",null),"Replace","Merge");Require(r.Contains("a")&&r["a"]==null);});
         Check("inject-collision-immutable",()=>{var input=V.Dictionary("a",false);((Graph)item.Pointer).RegisterResultAsSignal("Target",input);var r=new TransformCondenser(owner).Invoke("Transform","Inject",conduction,V.Dictionary("Path","*.#.Target.@.a","Config",V.Dictionary("Content",true,"IfPresent","Error")),item);Require(r.Failure()&&!r.HasResult());Require(((IDictionary)input)["a"] is false);});

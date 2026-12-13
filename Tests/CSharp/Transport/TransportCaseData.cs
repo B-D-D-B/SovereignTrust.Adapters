@@ -6,7 +6,7 @@ using V = SignalGraph.ValueData;
 public static class TransportCaseData
 {
     public static Dictionary<string, object> D(params object[] values) { var d = new Dictionary<string, object>(StringComparer.Ordinal); for (int i = 0; i < values.Length; i += 2) d.Add((string)values[i], values[i + 1]); return d; }
-    public static object Get(object value, string name) => Paths.Read(value, name);
+    public static object Get(object value, string name) { var child = SignalPath.Resolve(source: value, path: name); Program.Need(!child.Failure(), "Fixture path must succeed: " + name); return child.Result; }
     public static object[] Items(object value) => V.Items(value);
     public static object Plan(object config) => D("Config", config, "Visibilitytimeout", 10, "Path", "Body");
     public static object Discord => D("Addresses", "https://offline.invalid/discord", "Resource", "synthetic-public-token");

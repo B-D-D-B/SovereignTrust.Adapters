@@ -27,29 +27,29 @@ public sealed class RecordingTransport
             switch (adapter)
             {
                 case "Session.System":
-                    Program.Need(activity == "RequestOrRegister" && SignalGraph.ValueData.String(plan, "Path") == "*.#." + SessionId, "Session route");
+                    Program.Need(activity == "RequestOrRegister" && SignalGraph.ValueData.Text(SignalPath.Resolve(source: plan, path: "Path").Result) == "*.#." + SessionId, "Session route");
                     if (EnvelopeCase == "FilteredMutationFailure") { SessionMutationFault = new OwnedJournalFaultDictionary(SessionId); op.SetResult(SessionMutationFault); } else op.SetResult(D("Id", EnvelopeCase == "WrongSession" ? "wrong" : SessionId)); op.CreateGraph(); Session = op; return op;
                 case "Condenser.Memory":
                     MemoryPointerType = item.GetPointer()?.GetType().FullName;
                     Program.Need(item.GetPointer() is Graph, "Caller must create typed Graph before memory; no fixture replacement");
                     var graph = (Graph)item.GetPointer(); SessionRegistrationSame = ReferenceEquals(graph.Grid["Session"], Session); Program.Need(SessionRegistrationSame, "Session Signal registration identity");
-                    var mapping = Items(Get(plan, "Steps")); Program.Need(mapping.Length == 1 && SignalGraph.ValueData.String(mapping[0], "Container") == "plans" && SignalGraph.ValueData.String(mapping[0], "Resource") == EnvelopeResource + ".Json" && SignalGraph.ValueData.String(mapping[0], "Path") == "C2Plan", "Source selected plan mapping");
-                    MemoryEntered = true; if (EnvelopeCase == "Filtered") { var value = item.GetJacket() is Signal j ? j.GetResult() : null; var sentData = graph.Grid["Data"]; var sessionData = ((Graph)Session.GetPointer()).Grid["Data"]; FilterReferenceSame = sentData is Signal ds && sessionData is Signal dt && ReferenceEquals(ds.GetResult(), value) && ReferenceEquals(dt.GetResult(), value) && SignalGraph.ValueData.String(value, "Name") == "Owned"; Program.Need(FilterReferenceSame, "Live filter Graph Signal identity"); }
-                    if (EnvelopeCase == "MemoryFailure") return op.LogMessage("Critical", "Owned memory failure");
+                    var mapping = Items(Get(plan, "Steps")); Program.Need(mapping.Length == 1 && SignalGraph.ValueData.Text(SignalPath.Resolve(source: mapping[0], path: "Container").Result) == "plans" && SignalGraph.ValueData.Text(SignalPath.Resolve(source: mapping[0], path: "Resource").Result) == EnvelopeResource + ".Json" && SignalGraph.ValueData.Text(SignalPath.Resolve(source: mapping[0], path: "Path").Result) == "C2Plan", "Source selected plan mapping");
+                    MemoryEntered = true; if (EnvelopeCase == "Filtered") { var value = item.GetJacket() is Signal j ? j.GetResult() : null; var sentData = graph.Grid["Data"]; var sessionData = ((Graph)Session.GetPointer()).Grid["Data"]; FilterReferenceSame = sentData is Signal ds && sessionData is Signal dt && ReferenceEquals(ds.GetResult(), value) && ReferenceEquals(dt.GetResult(), value) && SignalGraph.ValueData.Text(SignalPath.Resolve(source: value, path: "Name").Result) == "Owned"; Program.Need(FilterReferenceSame, "Live filter Graph Signal identity"); }
+                    if (EnvelopeCase == "MemoryFailure") return op.LogMessage(SignalLevel.Critical, "Owned memory failure");
                     if (EnvelopeCase != "MissingPlan") graph.RegisterResultAsSignal("Plan", SelectedPlan); op.SetResult(true); return op;
                 case "Conduction.System":
                     Program.Need(activity == "Invoke" && ReferenceEquals(plan, SelectedPlan) && ReferenceEquals(item, Session), "Selected plan and Session identity");
-                    ConductionEntered = true; if (EnvelopeCase == "ConductionFailure") return op.LogMessage("Critical", "Owned conduction failure");
+                    ConductionEntered = true; if (EnvelopeCase == "ConductionFailure") return op.LogMessage(SignalLevel.Critical, "Owned conduction failure");
                     ((Graph)Session.GetPointer()).RegisterResultAsSignal("OwnedCompletion", CompletionMarker); SelectedPlanReferenceSame = true; op.SetResult(true); return op;
                 default: throw new InvalidOperationException("OFFLINE DENY unexpected envelope route " + adapter);
             }
         }
-        if (Behavior == "Throw") throw new InvalidOperationException("Synthetic callback exception"); if (Behavior == "Failure") return op.LogMessage("Critical", "Synthetic callback failed"); if (Behavior == "NoResult") return op;
+        if (Behavior == "Throw") throw new InvalidOperationException("Synthetic callback exception"); if (Behavior == "Failure") return op.LogMessage(SignalLevel.Critical, "Synthetic callback failed"); if (Behavior == "NoResult") return op;
         switch (adapter) { case "Condenser.Rest": op.SetResult(Response); break; case "Token.Memory": op.SetResult(Body); break; case "Session.System": op.SetResult(D("Id", SessionId)); break; case "Condenser.Memory": ((Graph)item.GetPointer()).RegisterResultAsSignal("Plan", SelectedPlan); op.SetResult(true); break; case "Conduction.System": op.SetResult(true); break; default: throw new InvalidOperationException("OFFLINE DENY unexpected mapped route " + adapter); } return op;
     }
     public Signal Condenser(string slot, string activity, Signal conduction, object plan, Signal item)
     {
-        Calls.Add(new("Condenser", slot, activity, conduction, plan, item)); var op = Signal.Start("Owned.Condenser"); if (Behavior == "Throw") throw new InvalidOperationException("Synthetic callback exception"); if (Behavior == "Failure") return op.LogMessage("Critical", "Synthetic callback failed");
+        Calls.Add(new("Condenser", slot, activity, conduction, plan, item)); var op = Signal.Start("Owned.Condenser"); if (Behavior == "Throw") throw new InvalidOperationException("Synthetic callback exception"); if (Behavior == "Failure") return op.LogMessage(SignalLevel.Critical, "Synthetic callback failed");
         if (slot == "Token" && activity == "Parse") op.SetResult(SelectedPlan); else if (slot == "Conduction" && activity == "ST") { if (!OmitHandled) ((Graph)item.GetPointer()).RegisterResultAsSignal("TelemetryHandled_" + Activity, Handled); op.SetResult(true); } else throw new InvalidOperationException("OFFLINE DENY unexpected condenser route"); return op;
     }
 }

@@ -21,7 +21,7 @@ public sealed class RecordingMappedRest : IAdapterInvoker
             if (response is Signal signal) return signal;
             result.SetResult(response);
         }
-        catch (Exception error) { result.LogMessage("Critical", error.GetType().Name + ": " + error.Message); }
+        catch (Exception error) { result.LogMessage(SignalLevel.Critical, error.GetType().Name + ": " + error.Message); }
         return result;
     }
 }
@@ -33,7 +33,9 @@ public sealed class FixtureRuntime
     public Signal Context { get; } = Signal.Start("StorageFixture.Context");
     public FixtureRuntime()
     {
-        Conductor.InitializeMappedAdapters(_ => throw new InvalidOperationException("External type resolution forbidden"), (instance, slot, activity, conduction, plan, item) => ((IAdapterInvoker)instance).Invoke(slot, activity, conduction, plan, item), null);
+        var initialized = Conductor.InitializeMappedAdapters(_ => throw new InvalidOperationException("External type resolution forbidden"), (instance, slot, activity, conduction, plan, item) => ((IAdapterInvoker)instance).Invoke(slot, activity, conduction, plan, item), null);
+        Context.MergeSignal(initialized);
+        Program.Need(!initialized.Failure(), "Canonical fixture initialization");
         var control = Signal.Start("StorageFixture.Control"); control.SetJacket(Conductor.Signal); control.SetPointer(Conductor.Memory);
         Context.SetControl(control); Context.SetJacket(control); Context.SetPointer(Conductor.Memory);
     }

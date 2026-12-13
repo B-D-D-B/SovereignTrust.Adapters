@@ -6,7 +6,7 @@
     
   </PropertyGroup>
   <ItemGroup>
-    <Compile Include="Program.cs"/><Compile Include="RecordingSqlProvider.cs"/><Compile Include="RecordingAdxHandler.cs"/><Compile Include="SqlCases.cs"/><Compile Include="AdxCases.cs"/><Compile Include="HelperCases.cs"/>
+    <Compile Include="Program.cs"/><Compile Include="SqlReadabilityCases.cs"/><Compile Include="AdxLegacyCases.cs"/><Compile Include="DataRouteCases.cs"/><Compile Include="DataValuesCases.cs"/><Compile Include="RecordingSqlProvider.cs"/><Compile Include="RecordingAdxHandler.cs"/><Compile Include="SqlCases.cs"/><Compile Include="AdxCases.cs"/><Compile Include="HelperCases.cs"/>
     
     
     
